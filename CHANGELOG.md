@@ -4,6 +4,27 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.6.1 — 8 December 2026
+
+**Polish, and every challenge counted.**
+
+- **Challenges:** every clear weekend and clear week earned is now a
+  milestone of its own ("3 clear weekends"), dated the Sunday that completed
+  it. Before, only the tiers counted (1, 5, 15, 40 weekends; 1, 3, 10, 25
+  weeks). Counts earned before this update arrive as already shown, so they
+  don't all appear on Check-in at once; tiers not yet shown still show.
+- **Check-in:** the Intention card moved above the month, so the weekday
+  letters now stop under the head together with the month line.
+- **Report:** "October 2026 in review" is now the size of Check-in's month
+  line (17 instead of 20), no longer larger than the page title. Printed, it
+  stays 20.
+- **Card corners** 14px (were 10px), the brand guide's 14–20px.
+- **Backups:** the file is `backup-<date>.json`, without the app's name, and
+  shares as "Backup". It no longer carries "logged at" times: a drinking day
+  logged on the day itself says so (`same_day`), which is all the "decided
+  on the day" milestones need; intentions are listed oldest first; the
+  backup's date has no time. Backups from 1.6.0 and earlier still restore.
+
 ## 1.6.0 — 14 November 2026
 
 **How-to clips for installing on iPhone.** Under the written install steps,

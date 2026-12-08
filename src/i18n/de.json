@@ -86,7 +86,7 @@
   "backup.err.unknownLevel": "{{day}}: unbekannte Stufe",
   "backup.errMatch": "Die Passphrasen stimmen nicht überein.",
   "backup.errShort": "Die Passphrase muss mindestens {{n}} Zeichen lang sein.",
-  "backup.fileTitle": "Clear-Tracker-Backup",
+  "backup.fileTitle": "Backup",
   "backup.insecure": "Backups nutzen die eingebaute Verschlüsselung Ihres Browsers, die nur unter der sicheren (https-)Adresse der App funktioniert – nicht unter einer lokalen Netzwerkadresse wie dieser.",
   "backup.intro": "Hier entsteht eine verschlüsselte Backup-Datei mit Ihren eingetragenen Tagen, Vorhaben und Einstellungen. Sie bleibt auf Ihrem Gerät, bis Sie wählen, wo Sie sie speichern.",
   "backup.neverSent": "Wird von Clear Tracker nie irgendwohin gesendet",

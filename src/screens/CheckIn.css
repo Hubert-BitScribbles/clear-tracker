@@ -39,7 +39,7 @@
 
 /* Month header */
 .ci-month-header {
-  display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 4px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 4px; margin-bottom: 12px;
 }
 .ci-month-nav { flex: 1 1 auto; min-width: 0; display: flex; justify-content: space-between; align-items: center; }
 .checkin .ci-arrow {
@@ -50,7 +50,7 @@
 .checkin .ci-today { font-size: calc(13 * var(--t)); font-weight: 600; color: var(--primary); padding: 12px 0; margin: -6px 0 -6px auto; min-width: 44px; }
 
 /* Month picker */
-.ci-picker { border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+.ci-picker { border-radius: var(--card-radius); padding: 14px; margin-bottom: 16px; }
 .ci-picker-year {
   display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 12px;
 }

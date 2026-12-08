@@ -194,7 +194,7 @@ button {
 .in-slider::-moz-range-thumb {
   width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--primary);
 }
-.in-callout { border-radius: 10px; padding: 14px; background: var(--primary-light); color: var(--text-primary); font-size: calc(12 * var(--t)); line-height: calc(18 * var(--t)); }
+.in-callout { border-radius: var(--card-radius); padding: 14px; background: var(--primary-light); color: var(--text-primary); font-size: calc(12 * var(--t)); line-height: calc(18 * var(--t)); }
 
 /* Toggle switch. The thumb position carries the state as well as colour. */
 /* 44px tall to tap (studio standard); the 52 × 32 track is drawn inside it,
@@ -285,3 +285,4 @@ body::before {
   .seg-nav-item[aria-current='page'], .tr-scope-pill[aria-pressed='true'],
   .ms-scope-pill[aria-checked='true'], .rv-kind-pill[aria-checked='true'] { border-bottom-color: CanvasText !important; }
 }
+

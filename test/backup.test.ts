@@ -24,8 +24,10 @@ describe('backups', () => {
     await P.restoreBackup(await decryptBackup(file, 'correct horse'));
     const after = await P.getBackupData();
     const byDate = (a: { entry_date: string }, b: { entry_date: string }) => a.entry_date.localeCompare(b.entry_date);
-    expect([...after.dayEntries].sort(byDate)).toEqual([...before.dayEntries].sort(byDate));
-    expect([...after.intentions].sort((a, b) => a.id.localeCompare(b.id))).toEqual([...before.intentions].sort((a, b) => a.id.localeCompare(b.id)));
+    // From 1.6.1 the "logged at" times stay out of the file; everything else is exact.
+    const noTimes = <T extends { created_at?: string; updated_at?: string }>({ created_at: _c, updated_at: _u, ...rest }: T) => rest;
+    expect([...after.dayEntries].sort(byDate).map(noTimes)).toEqual([...before.dayEntries].sort(byDate).map(noTimes));
+    expect([...after.intentions].sort((a, b) => a.id.localeCompare(b.id)).map(noTimes)).toEqual([...before.intentions].sort((a, b) => a.id.localeCompare(b.id)).map(noTimes));
     const set = Object.fromEntries(after.settings.map((s) => [s.key, s.value]));
     expect(set.savings_baseline_per_week).toBe('14');
     expect(set.audio_cues_enabled).toBe('false');
@@ -130,5 +132,33 @@ describe('restore rejects odd files (1.3.5)', () => {
     }
     expect(() => validatePayload({ ...ok, dayEntries: [day('2024-02-29')] })).not.toThrow(); // a real leap day
     expect(() => validatePayload({ ...ok, dayEntries: [], intentions: [{ ...ok.intentions[0], effective_date: '2026-10-07' }] })).toThrow(BackupError); // a Wednesday
+  });
+
+  it('1.6.1: no "logged at" times or app name; what they decided survives the round trip', async () => {
+    await P.resetDatabase();
+    // Two drinking days: one logged on the day, one logged three days later.
+    const day = (iso: string, at: string) => ({ id: iso, entry_date: iso, status: 'drinking' as const, amount: 'a-few' as const, created_at: at, updated_at: at });
+    const later = new Date(2026, 8, 13, 9).toISOString();
+    const onDay = new Date(2026, 8, 15, 21).toISOString();
+    const ints = [
+      { id: 'b', weekly_target: 5, effective_date: '2026-09-07', created_at: '2026-09-08T10:00:00Z', updated_at: '2026-09-08T10:00:00Z' },
+      { id: 'a', weekly_target: 4, effective_date: '2026-09-07', created_at: '2026-09-07T10:00:00Z', updated_at: '2026-09-07T10:00:00Z' },
+    ];
+    const payload = payloadFrom({ dayEntries: [day('2026-09-10', later), day('2026-09-15', onDay)], intentions: ints, settings: [] });
+    const text = JSON.stringify(payload);
+    expect(text).not.toMatch(/created_at|updated_at|T\d\d:\d\d/);
+    expect(payload.exportedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(payload.dayEntries.map((e) => e.same_day ?? false)).toEqual([false, true]);
+    expect(payload.intentions.map((i) => i.id)).toEqual(['a', 'b']); // oldest first
+    const { backupFileName } = await import('../src/data/backup');
+    expect(backupFileName('2026-12-08')).toBe('backup-2026-12-08.json');
+    await P.restoreBackup(validatePayload(JSON.parse(text)));
+    const after = await P.getBackupData();
+    const { localDateOf } = await import('../src/data/dates');
+    const sameDay = after.dayEntries.filter((e) => localDateOf(e.created_at) === e.entry_date).map((e) => e.entry_date);
+    expect(sameDay).toEqual(['2026-09-15']);
+    // The later choice for the same Monday is still the later one.
+    const [first, second] = [...after.intentions].sort((x, y) => x.created_at.localeCompare(y.created_at));
+    expect([first.id, second.id]).toEqual(['a', 'b']);
   });
 });

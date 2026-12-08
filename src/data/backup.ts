@@ -11,7 +11,7 @@
 // can't be made from a phone at http://192.168… during development.
 
 import type { DayEntryRow, IntentionRow } from './db';
-import { addDays, todayIso, weekdayOf } from './dates';
+import { addDays, localDateOf, todayIso, weekdayOf } from './dates';
 import { t } from '../i18n';
 
 export const FORMAT = 'clear-tracker-backup';
@@ -22,13 +22,31 @@ export const MIN_PASSPHRASE = 8;
 /** Settings that describe this device rather than the record stay out. */
 const NOT_BACKED_UP = new Set(['last_backup_at', 'onboarding_complete', 'backup_nudge_snooze_until']);
 
+/**
+ * A day as backed up (from 1.6.1): no "logged at" times. A drinking day
+ * logged on the day itself carries `same_day: true` instead, which is all
+ * the "decided on the day" milestones need. Backups from 1.6.0 and earlier
+ * carry `created_at`/`updated_at`, and still restore.
+ */
+export type BackupDay = Pick<DayEntryRow, 'id' | 'entry_date' | 'status' | 'amount'> & {
+  same_day?: true;
+  created_at?: string;
+  updated_at?: string;
+};
+/** An intention as backed up: oldest first, so two choices for the same Monday need no times. */
+export type BackupIntention = Pick<IntentionRow, 'id' | 'weekly_target' | 'effective_date'> & { created_at?: string; updated_at?: string };
+
 export interface BackupPayload {
   app: 'clear-tracker';
+  /** The day it was made, YYYY-MM-DD (a full time before 1.6.1). */
   exportedAt: string;
-  dayEntries: DayEntryRow[];
-  intentions: IntentionRow[];
+  dayEntries: BackupDay[];
+  intentions: BackupIntention[];
   settings: { key: string; value: string }[];
 }
+
+/** A backup's file name: the date only, never the app's name (1.6.1; was clear-tracker-backup-<date>.json). */
+export const backupFileName = (today = todayIso()) => `backup-${today}.json`;
 
 interface Envelope {
   format: typeof FORMAT;
@@ -77,9 +95,14 @@ export function payloadFrom(data: {
 }): BackupPayload {
   return {
     app: 'clear-tracker',
-    exportedAt: new Date().toISOString(),
-    dayEntries: data.dayEntries,
-    intentions: data.intentions,
+    exportedAt: todayIso(),
+    dayEntries: data.dayEntries.map((e) => ({
+      id: e.id, entry_date: e.entry_date, status: e.status, amount: e.amount,
+      ...(e.status === 'drinking' && localDateOf(e.created_at) === e.entry_date ? { same_day: true as const } : {}),
+    })),
+    intentions: [...data.intentions]
+      .sort((a, b) => a.effective_date.localeCompare(b.effective_date) || a.created_at.localeCompare(b.created_at))
+      .map((i) => ({ id: i.id, weekly_target: i.weekly_target, effective_date: i.effective_date })),
     settings: data.settings.filter((s) => !NOT_BACKED_UP.has(s.key)),
   };
 }

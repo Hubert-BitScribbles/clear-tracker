@@ -53,6 +53,17 @@ with sync_playwright() as p:
           pg.locator('.sub-head[data-under]').count() == 2 and pg.get_by_role('heading', name=heads.nth(0).inner_text()).count() == 1)
     pg.evaluate('window.scrollTo(0, 0)'); pg.wait_for_timeout(300)
     check('Trends: back at the top, no heading stopped', showing() == '' and pg.locator('.sub-head[data-under]').count() == 0)
+    # Check-in (1.6.1): the weekday letters stop under the head with the month line.
+    # (A shorter screen, as a page this short only scrolls that far on one.)
+    pg.set_viewport_size({"width": 390, "height": 560})
+    pg.goto(BASE + "/"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("(() => { const s = document.querySelector('.ci-cal-head'); window.scrollTo(0, s.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(s).top) + 200); })()"); pg.wait_for_timeout(400)
+    hb = pg.locator('.page-head').bounding_box(); mb = pg.locator('.ci-month-header').bounding_box(); wb = pg.locator('.ci-weekdays').bounding_box()
+    check('Check-in: month line and weekday letters stop under the head together',
+          pg.locator('.ci-cal-head[data-stuck]').count() == 1 and mb['y'] >= hb['y'] + hb['height'] - 1 and 0 < wb['y'] - mb['y'] < 80, (hb, mb, wb))
+    check('Check-in: the Intention card comes before the calendar',
+          pg.evaluate("!!(document.querySelector('.ci-align').compareDocumentPosition(document.querySelector('.ci-cal-head')) & Node.DOCUMENT_POSITION_FOLLOWING)"))
+    pg.set_viewport_size({"width": 390, "height": 844})
     pg.goto(BASE + "/settings#savings"); pg.reload(); pg.wait_for_timeout(1100)
     hb = pg.locator('.page-head').bounding_box(); tb = pg.locator('#savings').bounding_box()
     check('a link to a section lands below the head', tb['y'] >= hb['y'] + hb['height'], (hb, tb))

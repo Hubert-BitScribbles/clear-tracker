@@ -398,60 +398,6 @@ export function CheckIn() {
         </div>
       </div>
 
-      <div className="sub-head ci-month-header">
-        {/* The arrows stay either side of the month; with large text, Today moves to its own line. */}
-        <div className="ci-month-nav">
-          <button type="button" className="ci-arrow" onClick={() => goMonth(-1)} aria-label={t('chart.previousMonth')}>
-            ‹
-          </button>
-          <button
-            type="button"
-            className="ci-month-title"
-            onClick={() => setPickerOpen((o) => !o)}
-            aria-expanded={pickerOpen}
-          >
-            {monthYear(month, year)}
-          </button>
-          <button type="button" className="ci-arrow" onClick={() => goMonth(1)} aria-label={t('chart.nextMonth')}>
-            ›
-          </button>
-        </div>
-        <button type="button" className="ci-today" onClick={goToday}>
-          {t('checkin.today')}
-        </button>
-      </div>
-
-      {pickerOpen && (
-        <div className="card ci-picker">
-          <div className="ci-picker-year">
-            <button type="button" className="ci-arrow" onClick={() => setYear((y) => y - 1)} aria-label={t('checkin.previousYear')}>
-              ‹
-            </button>
-            <span className="ci-picker-year-label">{year}</span>
-            <button type="button" className="ci-arrow" onClick={() => setYear((y) => y + 1)} aria-label={t('checkin.nextYear')}>
-              ›
-            </button>
-          </div>
-          <div className="ci-picker-grid">
-            {MONTHS.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className="ci-picker-month"
-                aria-pressed={m === month}
-                aria-label={monthName(m)}
-                onClick={() => {
-                  setMonth(m);
-                  setPickerOpen(false);
-                }}
-              >
-                {monthName(m, 'short')}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       <Link to="/intention" className="card ci-align" aria-label={t('checkin.cardLabel', { week: week.label, count: target === null ? days(clearCount) : t('checkin.weekCount', { count: clearCount, target }), note: cardNote })}>
         <div className="ci-row-between ci-align-head">
           <h2 className="ci-align-title">{t('checkin.intention')}</h2>
@@ -476,10 +422,70 @@ export function CheckIn() {
         <p className="ci-align-note">{cardNote}</p>
       </Link>
 
-      <div className="ci-weekdays" aria-hidden="true">
-        {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-          <span key={d}>{weekdayLetter(d)}</span>
-        ))}
+      {/* The month line, the picker and the weekday letters stop under the
+          head together (1.6.1: the Intention card moved above them, so the
+          letters no longer scroll away under the month). */}
+      <div className="sub-head ci-cal-head">
+        <div className="ci-month-header">
+          {/* The arrows stay either side of the month; with large text, Today moves to its own line. */}
+          <div className="ci-month-nav">
+            <button type="button" className="ci-arrow" onClick={() => goMonth(-1)} aria-label={t('chart.previousMonth')}>
+              ‹
+            </button>
+            <button
+              type="button"
+              className="ci-month-title"
+              onClick={() => setPickerOpen((o) => !o)}
+              aria-expanded={pickerOpen}
+            >
+              {monthYear(month, year)}
+            </button>
+            <button type="button" className="ci-arrow" onClick={() => goMonth(1)} aria-label={t('chart.nextMonth')}>
+              ›
+            </button>
+          </div>
+          <button type="button" className="ci-today" onClick={goToday}>
+            {t('checkin.today')}
+          </button>
+        </div>
+
+        {pickerOpen && (
+          <div className="card ci-picker">
+            <div className="ci-picker-year">
+              <button type="button" className="ci-arrow" onClick={() => setYear((y) => y - 1)} aria-label={t('checkin.previousYear')}>
+                ‹
+              </button>
+              <span className="ci-picker-year-label">{year}</span>
+              <button type="button" className="ci-arrow" onClick={() => setYear((y) => y + 1)} aria-label={t('checkin.nextYear')}>
+                ›
+              </button>
+            </div>
+            <div className="ci-picker-grid">
+              {MONTHS.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className="ci-picker-month"
+                  aria-pressed={m === month}
+                  aria-label={monthName(m)}
+                  onClick={() => {
+                    setMonth(m);
+                    setPickerOpen(false);
+                  }}
+                >
+                  {monthName(m, 'short')}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="ci-weekdays" aria-hidden="true">
+          {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+            <span key={d}>{weekdayLetter(d)}</span>
+          ))}
+        </div>
+
       </div>
 
       <div className="ci-grid" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>

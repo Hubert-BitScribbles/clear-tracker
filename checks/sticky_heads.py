@@ -63,7 +63,6 @@ with sync_playwright() as p:
           pg.locator('.ci-cal-head[data-stuck]').count() == 1 and mb['y'] >= hb['y'] + hb['height'] - 1 and 0 < wb['y'] - mb['y'] < 80, (hb, mb, wb))
     check('Check-in: the Intention card comes before the calendar',
           pg.evaluate("!!(document.querySelector('.ci-align').compareDocumentPosition(document.querySelector('.ci-cal-head')) & Node.DOCUMENT_POSITION_FOLLOWING)"))
-    pg.screenshot(path='/tmp/ci-stuck.png')
     pg.set_viewport_size({"width": 390, "height": 844})
     pg.goto(BASE + "/settings#savings"); pg.reload(); pg.wait_for_timeout(1100)
     hb = pg.locator('.page-head').bounding_box(); tb = pg.locator('#savings').bounding_box()

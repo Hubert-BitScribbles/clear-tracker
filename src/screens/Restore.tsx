@@ -70,7 +70,11 @@ export function Restore() {
     </div>
   );
   const plural = (n: number) => t('restore.loggedDays', { count: n });
-  const exported = parsed?.exportedAt ? mediumDate(new Date(parsed.exportedAt)) : '—';
+  // A date from 1.6.1 (read as that local day, not UTC midnight); a full time before.
+  const ex = parsed?.exportedAt ?? '';
+  const exported = /^\d{4}-\d{2}-\d{2}$/.test(ex)
+    ? mediumDate(new Date(Number(ex.slice(0, 4)), Number(ex.slice(5, 7)) - 1, Number(ex.slice(8, 10))))
+    : ex ? mediumDate(new Date(ex)) : '—';
 
   if (!backupsAvailable()) {
     return (

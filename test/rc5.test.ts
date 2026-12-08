@@ -76,4 +76,29 @@ describe('the new-milestone line on Check-in', () => {
     expect(stored).not.toContain(all[0].title);
     expect(await P.getNewMilestones('2026-09-27')).toEqual([]);
   });
+  it('every clear weekend and week is a milestone, dated its Sunday; counts earned before 1.6.1 arrive as shown', async () => {
+    const P = await import('../src/data/database');
+    await P.resetDatabase();
+    await P.restoreFromBackup(days('2026-09-04', 24, 'clear') as never, []); // Fri Sep 4 – Sun Sep 27
+    await P.setChallenges({ weekendRuns: [{ from: '2026-09-04' }], weekRuns: [{ from: '2026-09-07' }], months: [] });
+    const earned = (await P.getTimeline('2026-09-27')).earned.filter((m) => m.kind === 'challenge');
+    expect(earned.filter((m) => m.id.startsWith('clear-weekends:')).map((m) => [m.id, m.title, m.date])).toEqual([
+      ['clear-weekends:1', 'A clear weekend', '2026-09-06'],
+      ['clear-weekends:2', '2 clear weekends', '2026-09-13'],
+      ['clear-weekends:3', '3 clear weekends', '2026-09-20'],
+      ['clear-weekends:4', '4 clear weekends', '2026-09-27'],
+    ]);
+    expect(earned.filter((m) => m.id.startsWith('clear-weeks:')).map((m) => m.title)).toEqual(['A clear week', '2 clear weeks', '3 clear weeks']);
+    // As after updating from 1.6.0: only the first weekend and week were shown.
+    await P.setSetting('milestones_seen_ids', JSON.stringify(['clear-weekends:1']));
+    const fresh = (await P.getNewMilestones('2026-09-27')).map((m) => m.id);
+    // Tiers not yet shown still show (weeks: 1, 3); the counts between don't.
+    expect(fresh.filter((id) => id.startsWith('clear-week')).sort()).toEqual(['clear-weeks:1', 'clear-weeks:3']);
+    await P.markMilestonesSeen(fresh);
+    // The next weekend after the update shows on its own.
+    await P.restoreFromBackup(days('2026-09-04', 31, 'clear') as never, []);
+    await P.setChallenges({ weekendRuns: [{ from: '2026-09-04' }], weekRuns: [{ from: '2026-09-07' }], months: [] });
+    const next = (await P.getNewMilestones('2026-10-04')).map((m) => m.id);
+    expect(next).toEqual(expect.arrayContaining(['clear-weekends:5', 'clear-weeks:4']));
+  });
 });

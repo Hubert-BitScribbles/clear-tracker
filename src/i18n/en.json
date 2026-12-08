@@ -86,7 +86,7 @@
   "backup.err.unknownLevel": "{{day}}: unknown level",
   "backup.errMatch": "Passphrases do not match.",
   "backup.errShort": "Passphrase must be at least {{n}} characters.",
-  "backup.fileTitle": "Clear Tracker backup",
+  "backup.fileTitle": "Backup",
   "backup.insecure": "Backups use your browser's built-in encryption, which only works on the app's secure (https) address — not on a local network address like this one.",
   "backup.intro": "This creates an encrypted backup file with your logged days, intentions and settings. It stays on your device until you choose where to save it.",
   "backup.neverSent": "Never sent anywhere by Clear Tracker",

@@ -12,7 +12,8 @@ import { firstThreeMonths, type FirstThreeMonths } from './baseline';
 import * as CH from './challenges';
 import * as T from './timeline';
 import { db, generateId, initDatabase, type DayEntryRow, type DayStatus, type DrinkAmount, type IntentionRow } from './db';
-import { mondayOf, todayIso } from './dates';
+import { addDays, mondayOf, todayIso, type Iso } from './dates';
+import type { BackupDay, BackupIntention } from './backup';
 import { announceChange } from './changes';
 
 export { initDatabase, generateId, todayIso };
@@ -362,8 +363,21 @@ export async function getNewMilestones(today = todayIso()): Promise<T.Earned[]> 
     return [];
   }
   const seen = new Set<string>(JSON.parse(raw));
+  // 1.6.1: every clear weekend and week became a milestone, not only the
+  // tiers. The counts in between that were already earned count as shown, so
+  // they don't all arrive at once after the update; unshown tiers still show.
+  if ((await getSetting(COUNTS_KEY, '')) === '') {
+    const tier = (id: string) => {
+      const [k, n] = id.split(':');
+      return (k === 'clear-weekends' ? CH.WEEKEND_TIERS : CH.WEEK_TIERS).includes(Number(n));
+    };
+    earned.filter((m) => /^clear-weeks?(ends)?:/.test(m.id) && !tier(m.id)).forEach((m) => seen.add(m.id));
+    await setSetting(SEEN_KEY, JSON.stringify([...seen]));
+    await setSetting(COUNTS_KEY, '1');
+  }
   return earned.filter((m) => !seen.has(m.id)).reverse();
 }
+const COUNTS_KEY = 'milestones_challenge_counts';
 /** Marks milestones as shown (opened or dismissed on Check-in). */
 export async function markMilestonesSeen(ids: string[]): Promise<void> {
   const raw = await getSetting(SEEN_KEY, '');
@@ -450,23 +464,34 @@ export async function getBackupData() {
  * (when it last backed up) is kept, and onboarding is marked done.
  */
 export async function restoreBackup(payload: {
-  dayEntries: DayEntryRow[];
-  intentions: IntentionRow[];
+  dayEntries: BackupDay[];
+  intentions: BackupIntention[];
   settings: { key: string; value: string }[];
 }): Promise<void> {
   await initDatabase();
   const t = now();
+  const base = Date.now();
   await db.transaction('rw', db.day_entries, db.intentions, db.settings, async () => {
     const keep = await db.settings.where('key').anyOf(['last_backup_at']).toArray();
     await Promise.all([db.day_entries.clear(), db.intentions.clear(), db.settings.clear()]);
-    await db.day_entries.bulkAdd(payload.dayEntries.map((e) => ({
-      id: e.id ?? generateId(), entry_date: e.entry_date, status: e.status,
-      amount: e.status === 'clear' ? null : e.amount, created_at: e.created_at ?? t, updated_at: e.updated_at ?? t,
-    })));
-    await db.intentions.bulkAdd(payload.intentions.map((i) => ({
-      id: i.id ?? generateId(), weekly_target: i.weekly_target, effective_date: i.effective_date,
-      created_at: i.created_at ?? t, updated_at: i.updated_at ?? t,
-    })));
+    await db.day_entries.bulkAdd(payload.dayEntries.map((e) => {
+      // Backups from 1.6.1 have no "logged at" times: a stand-in that keeps
+      // what they decided (logged on the day itself, or later).
+      const at = e.created_at ?? loggedAtStandIn(e.entry_date, e.status === 'drinking' && !e.same_day);
+      return {
+        id: e.id ?? generateId(), entry_date: e.entry_date, status: e.status,
+        amount: e.status === 'clear' ? null : e.amount, created_at: at, updated_at: e.updated_at ?? at,
+      };
+    }));
+    // Intentions come oldest first; without times, list order sets which of
+    // two choices for the same Monday is the later one.
+    await db.intentions.bulkAdd(payload.intentions.map((i, k) => {
+      const at = i.created_at ?? new Date(base + k).toISOString();
+      return {
+        id: i.id ?? generateId(), weekly_target: i.weekly_target, effective_date: i.effective_date,
+        created_at: at, updated_at: i.updated_at ?? at,
+      };
+    }));
     await db.settings.bulkPut([
       ...payload.settings.map((x) => ({ ...x, updated_at: t })),
       ...keep,
@@ -474,6 +499,12 @@ export async function restoreBackup(payload: {
     ]);
   });
   announceChange();
+}
+
+/** Midday (local) on the day, or the day after if it was logged later. */
+function loggedAtStandIn(day: Iso, later: boolean): string {
+  const d = later ? addDays(day, 1) : day;
+  return new Date(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)), 12).toISOString();
 }
 
 /**

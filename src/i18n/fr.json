@@ -86,7 +86,7 @@
   "backup.err.unknownLevel": "{{day}} : niveau inconnu",
   "backup.errMatch": "Les phrases secrètes ne correspondent pas.",
   "backup.errShort": "La phrase secrète doit compter au moins {{n}} caractères.",
-  "backup.fileTitle": "Sauvegarde Clear Tracker",
+  "backup.fileTitle": "Sauvegarde",
   "backup.insecure": "Les sauvegardes utilisent le chiffrement intégré de votre navigateur, qui ne fonctionne qu’à l’adresse sécurisée (https) de l’app – pas à une adresse de réseau local comme celle-ci.",
   "backup.intro": "Ceci crée un fichier de sauvegarde chiffré avec vos jours notés, vos intentions et vos réglages. Il reste sur votre appareil jusqu’à ce que vous choisissiez où l’enregistrer.",
   "backup.neverSent": "Jamais envoyée nulle part par Clear Tracker",

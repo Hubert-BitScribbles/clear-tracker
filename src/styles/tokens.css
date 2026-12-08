@@ -92,7 +92,7 @@
   --mark-dot: 7px;         /* clear day */
   --mark-tick: 4px;        /* drinking amount, 1–3 of these */
   --mark-stroke: 2px;      /* the "A few" outline */
-  --card-radius: 10px;
+  --card-radius: 14px; /* the brand guide's 14–20px (1.6.1; was 10px) */
   --card-border: 0.5px;
   --cell-radius: 9px;
   --chip-radius: 999px;

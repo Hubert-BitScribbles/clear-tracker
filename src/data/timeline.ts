@@ -6,7 +6,7 @@ import {
   clearTierEarnings, CLEAR_DAY_TIERS, currentWeekStreak, Data, fullyLoggedMonths, LOGGING_TIERS, loggingTierEarnings,
   longestLoggingRun, milestones as baseMilestones, STREAK_TIERS_WEEKS, streakTierFirsts, trackingAnniversaries,
 } from './compute';
-import { clearWeekends, clearWeeks, monthChallenge, WEEK_TIERS, WEEKEND_TIERS, type ChallengeSettings } from './challenges';
+import { clearWeekends, clearWeeks, monthChallenge, type ChallengeSettings } from './challenges';
 import { daysInMonth, isoOf, type Iso } from './dates';
 import {
   BACK_ON_TRACK_TIERS, backOnTrackWeeks, bestMonths, HONEST_LOGGING_TIERS, honestLoggingDates, KEPT_TO_A_FEW_TIERS,
@@ -81,12 +81,14 @@ export function earnedMilestones(d: Data, today: Iso, opts: TimelineOptions = {}
   for (const e of streakTierFirsts(d, today)) add(`week-streak:${e.tierWeeks}`, t('ms.streak', { n: e.tierWeeks }), e.reachedIso, 'streak');
   const c = opts.challenges;
   if (c) {
-    for (const e of tiersFrom(clearWeekends(d, today, c.weekendRuns), WEEKEND_TIERS)) {
-      add(`clear-weekends:${e.tier}`, e.tier === 1 ? t('ms.clearWeekend1') : t('ms.clearWeekendN', { n: e.tier }), e.reachedIso, 'challenge');
-    }
-    for (const e of tiersFrom(clearWeeks(d, today, c.weekRuns), WEEK_TIERS)) {
-      add(`clear-weeks:${e.tier}`, e.tier === 1 ? t('ms.clearWeek1') : t('ms.clearWeekN', { n: e.tier }), e.reachedIso, 'challenge');
-    }
+    // Every clear weekend and week earned is a milestone of its own, counted
+    // ("3 clear weekends"), dated the Sunday that completed it (1.6.1; before,
+    // only the tiers counted). The ids are the counts, so the tier ids from
+    // before keep their meaning.
+    clearWeekends(d, today, c.weekendRuns).forEach((sun, i) =>
+      add(`clear-weekends:${i + 1}`, i === 0 ? t('ms.clearWeekend1') : t('ms.clearWeekendN', { n: i + 1 }), sun, 'challenge'));
+    clearWeeks(d, today, c.weekRuns).forEach((sun, i) =>
+      add(`clear-weeks:${i + 1}`, i === 0 ? t('ms.clearWeek1') : t('ms.clearWeekN', { n: i + 1 }), sun, 'challenge'));
     for (const ym of c.months) {
       const s = monthChallenge(d, today, ym);
       if (s.state === 'earned') add(`clear-month:${ym}`, monthTitle(ym), s.date, 'challenge');

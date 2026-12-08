@@ -3,9 +3,8 @@ import { useDevice } from '../components/DeviceFields';
 import { platform } from '../lib/install';
 import { HelpLink } from '../components/HelpLink';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { backupsAvailable, encryptBackup, MIN_PASSPHRASE, payloadFrom } from '../data/backup';
+import { backupFileName, backupsAvailable, encryptBackup, MIN_PASSPHRASE, payloadFrom } from '../data/backup';
 import { getBackupData, setSetting } from '../data/database';
-import { todayIso } from '../data/dates';
 import './Flow.css';
 import { t } from '../i18n';
 
@@ -36,7 +35,7 @@ export function Backup() {
     setBusy(true);
     try {
       const text = await encryptBackup(payloadFrom(await getBackupData()), pass);
-      setFile(new File([text], `clear-tracker-backup-${todayIso()}.json`, { type: 'application/json' }));
+      setFile(new File([text], backupFileName(), { type: 'application/json' }));
       setStep(2);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

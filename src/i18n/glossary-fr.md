@@ -27,7 +27,7 @@ health services and help lines do. Plain and kind, never clinical.
 | Check-in | Journal | The tab where days are noted. |
 | Trends / Reports | Tendances / Bilans | « Bilan · août 2026 ». |
 | savings, baseline, estimate | économies, point de départ, estimation | |
-| Resources | Ressources d’aide | |
+| Support (was Resources, 1.7.0) | Soutien | Tab and page title from 1.7.0; reviewer to confirm |
 | Help | Aide | |
 | back up, backup, restore | sauvegarder, sauvegarde, restaurer | |
 | passphrase | phrase secrète | |

@@ -104,6 +104,8 @@
   --space-5: 24px;
   --content-max: 560px;
   --tabbar-height: 64px;
+  --status-height: 24px; /* "Saved on this iPhone", above the tabs (1.7.0) */
+  --bottom-bar: calc(var(--tabbar-height) + var(--status-height));
 
   --font-ui: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

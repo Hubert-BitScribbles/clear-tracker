@@ -1,6 +1,6 @@
 .review {
   max-width: var(--content-max); margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px) + 24px);
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + 24px);
 }
 .rv-page-title { font-size: calc(20 * var(--t)); font-weight: 700; margin-bottom: 4px; }
 .rv-header { display: flex; justify-content: center; align-items: center; margin-bottom: 4px; }

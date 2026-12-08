@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { HeadTools } from './HeadTools';
 
 /**
  * A page's title, its tabs (the segmented Trends | Reports and similar) and,
@@ -62,6 +63,7 @@ export function PageHead({ children, className }: { children: ReactNode; classNa
 
   return (
     <div ref={ref} className={className ? `page-head ${className}` : 'page-head'} data-stuck={stuck || undefined}>
+      <HeadTools />
       {children}
     </div>
   );

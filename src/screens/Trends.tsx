@@ -457,7 +457,7 @@ export function Trends() {
             )}
             <p className="tr-foot">
               {t('trends.estFoot')}{' '}
-              <Link className="tr-help" to="/settings/help?topic=estimates">{t('savings.howCalculated')}</Link>
+              <Link className="tr-help" to="/help?topic=estimates">{t('savings.howCalculated')}</Link>
             </p>
           </div>
 

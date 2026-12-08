@@ -6,7 +6,6 @@ import { platform } from '../lib/install';
 import { articles as en } from '../help/en';
 import { articles as de } from '../help/de';
 import { articles as fr } from '../help/fr';
-import { HelpNav } from './Resources';
 import './Support.css';
 import { language, rich, t } from '../i18n';
 
@@ -44,7 +43,6 @@ export function Help() {
     <main className="support">
       <PageHead>
         <h1 className="sp-title">{t('helpNav.help')}</h1>
-        <HelpNav active="help" />
       </PageHead>
       <label className="st-field-label sp-search-label" htmlFor="help-search">{t('help.searchLabel')}</label>
       <input id="help-search" className="sp-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -58,7 +56,7 @@ export function Help() {
         ))}
       </div>
       <p className="sp-checked">
-        {rich('help.footer', { link: (c) => <Link to="/settings/resources">{c}</Link> })}
+        {rich('help.footer', { link: (c) => <Link to="/support">{c}</Link> })}
       </p>
     </main>
   );

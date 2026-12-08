@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg.goto("http://localhost:5173/#/settings/about"); pg.wait_for_timeout(900)
         t=pg.locator('main').inner_text()
         check(f'{plat} About storage', ('seven days' in t) == (plat=='ios') and (('low on space' in t) == (plat!='ios')))
-        pg.goto("http://localhost:5173/#/settings/help?topic=install"); pg.reload(); pg.wait_for_timeout(900)
+        pg.goto("http://localhost:5173/#/help?topic=install"); pg.reload(); pg.wait_for_timeout(900)
         t=pg.locator('#help-install').inner_text()
         check(f'{plat} Help install: this device first, then others; right record note', 'Other devices' in t and {
               'ios':'Add to Home Screen' in t and 'own record' in t and 'search for' in t,

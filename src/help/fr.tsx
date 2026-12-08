@@ -27,7 +27,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <li><strong>Beaucoup</strong> – 5 ou plus</li>
           <li>puis retour à <strong>non noté</strong>.</li>
         </ul>
-        <p>Ce qui compte comme un verre varie d’un pays à l’autre, et l’app ne compte pas les tailles. Si cela vous aide à noter de la même façon à chaque fois, les <Link to="/settings/resources#drink">Ressources d’aide</Link> renvoient au guide de votre pays quand il en existe un.</p>
+        <p>Ce qui compte comme un verre varie d’un pays à l’autre, et l’app ne compte pas les tailles. Si cela vous aide à noter de la même façon à chaque fois, <Link to="/support#drink">Soutien</Link> renvoie au guide de votre pays quand il en existe un.</p>
         <p>Vous pouvez noter ou modifier les jours passés à tout moment{sp}; utilisez les flèches pour changer de mois. Les jours à venir ne peuvent pas être notés. Un jour que vous ne notez pas reste simplement non noté{sp}: rien ne suppose qu’il était sans alcool, ni le contraire.</p>
         <p><strong>Pourquoi « Clear » ?</strong> « Clear » veut dire « clair ». Le nom désigne les jours sans alcool, et un peu plus{sp}: un esprit plus clair, et un choix qui vous appartient. Clear Tracker ne juge pas les autres jours{sp}; chaque jour noté complète le tableau.</p>
       </>
@@ -38,7 +38,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Votre intention est le nombre de jours sans alcool que vous visez chaque semaine, de 1 à 7. Boire moins et arrêter complètement sont deux voies valables.</p>
-        <p>Si vous buvez beaucoup chaque jour, arrêter brusquement peut être dangereux. Parlez-en d’abord à un médecin, ou à l’une des lignes des <Link to="/settings/resources">Ressources d’aide</Link>.</p>
+        <p>Si vous buvez beaucoup chaque jour, arrêter brusquement peut être dangereux. Parlez-en d’abord à un médecin, ou à l’une des lignes de <Link to="/support">Soutien</Link>.</p>
         <p>Les semaines vont du lundi au dimanche. Une semaine est <strong>atteinte</strong> quand ses jours sans alcool atteignent votre intention, et <strong>dépassée</strong> quand ils la dépassent.</p>
         <p>Si vous modifiez votre intention, elle s’applique à cette semaine si rien n’y est encore noté, sinon à partir du lundi suivant. Les semaines passées gardent toujours l’intention en vigueur à ce moment-là.</p>
         <p>Les semaines avant votre première intention – des jours notés après coup, d’avant vos débuts – comptent comme jours notés, mais ne sont pas mesurées comme atteintes ou manquées.</p>

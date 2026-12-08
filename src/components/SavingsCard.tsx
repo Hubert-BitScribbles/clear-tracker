@@ -137,7 +137,7 @@ export function SavingsCard({ scope, scopeLabel, trend }: Props) {
       </p>
       <div className="sv-links">
         <Link className="sv-change" to="/settings#savings">{t('savings.changeBaseline')}</Link>
-        <Link className="sv-change" to="/settings/help?topic=estimates">{t('savings.howCalculated')}</Link>
+        <Link className="sv-change" to="/help?topic=estimates">{t('savings.howCalculated')}</Link>
       </div>
     </div>
   );

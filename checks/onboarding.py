@@ -87,7 +87,7 @@ with sync_playwright() as p:
 
     t = pg.locator('main').inner_text()
     check('ready: intention and region summarised, support explained', h1(pg) == "You're ready"
-          and 'Aiming for 5 clear days a week' in t and 'Canada · Ontario' in t and 'bottom of Check-in' in t, t[:300])
+          and 'Aiming for 5 clear days a week' in t and 'Canada · Ontario' in t and 'Support has its own tab' in t, t[:300])
     pg.get_by_role('button', name='Start tracking').click(); pg.wait_for_timeout(1200)
     check('Start tracking opens Check-in', pg.url.endswith('#/') and pg.locator('h1').inner_text() == 'Check-in', pg.url)
     saved = pg.evaluate("""async () => { const db = await import('/src/data/database.ts');
@@ -99,8 +99,8 @@ with sync_playwright() as p:
 
     # ---- Check-in links
     links = pg.get_by_role('navigation', name='Help and resources').get_by_role('link').evaluate_all("els => els.map(e => [e.textContent, e.getAttribute('href')])")
-    check('Check-in: "How logging works" and "Support resources"', links == [['How logging works', '#/settings/help?topic=start'],
-          ['Support resources', '#/settings/resources']], links)
+    check('Check-in: "How logging works" and "Support resources"', links == [['How logging works', '#/help?topic=start'],
+          ['Support resources', '#/support']], links)
     pg.get_by_role('link', name='How logging works').click(); pg.wait_for_timeout(900)
     check('…opens the Logging article', pg.locator('#help-start').get_attribute('open') is not None)
     pg.goto(BASE + '/'); pg.wait_for_timeout(800)
@@ -139,16 +139,16 @@ with sync_playwright() as p:
     for path, (text, topic) in expect.items():
         pg.goto(BASE + path); pg.reload(); pg.wait_for_timeout(900)
         href = pg.get_by_role('link', name=text, exact=True).get_attribute('href')
-        check(f'{path}: "{text}"', href == f'#/settings/help?topic={topic}', href)
+        check(f'{path}: "{text}"', href == f'#/help?topic={topic}', href)
     pg.goto(BASE + '/settings'); pg.wait_for_timeout(800)
     check('Settings: Region says what it decides, linking Resources',
-          pg.locator('#region + section').get_by_role('link', name='Resources').get_attribute('href') == '#/settings/resources')
+          pg.locator('#region + section').get_by_role('link', name='Support').get_attribute('href') == '#/support')
     # Once set up, onboarding steps aside: the installed app can open on the
     # tab's address, and going through again re-saves this week's intention.
     pg.goto(BASE + '/onboarding'); pg.reload(); pg.wait_for_timeout(1200)
     check('onboarding, when already set up, goes to Check-in', '/onboarding' not in pg.url and pg.locator('.onboarding').count() == 0, pg.url)
     # Contact: both buttons readable (text a different colour from the button).
-    pg.goto(BASE + '/settings/help?topic=contact'); pg.reload(); pg.wait_for_timeout(900)
+    pg.goto(BASE + '/help?topic=contact'); pg.reload(); pg.wait_for_timeout(900)
     cols = [pg.locator(sel).first.evaluate("e => { const c = getComputedStyle(e); return [e.textContent.trim(), c.color, c.backgroundColor]; }")
             for sel in ('.sp-action-strong', '.sp-action:not(.sp-action-strong)')]
     check('Contact: "Send feedback" and "Report a problem" have visible text', [c[0] for c in cols] == ['Send feedback', 'Report a problem']

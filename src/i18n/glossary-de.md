@@ -29,7 +29,7 @@ clinical; no exclamation marks.
 | Check-in | Check-in | Kept: short, and understood. |
 | Trends / Reports | Trends / Berichte | „August 2026 im Rückblick“. |
 | savings, baseline, estimate | Ersparnis, Ausgangswert, Schätzung | |
-| Resources | Hilfsangebote | |
+| Support (was Resources, 1.7.0) | Hilfsangebote | Kept from before; fits the tab |
 | Help | Hilfe | |
 | back up, backup, restore | sichern, Backup, wiederherstellen | „Backup erstellen“. |
 | passphrase | Passphrase | |

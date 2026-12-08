@@ -103,7 +103,7 @@ export function Challenges() {
         <MilestonesNav active="challenges" />
       </PageHead>
       <p className="ch-intro">{t('challenges.intro')}</p>
-      <p className="ch-intro">{rich('challenges.caution', { link: (c) => <Link to="/settings/resources">{c}</Link> })}</p>
+      <p className="ch-intro">{rich('challenges.caution', { link: (c) => <Link to="/support">{c}</Link> })}</p>
 
       {section('weekend')}
       {section('week')}

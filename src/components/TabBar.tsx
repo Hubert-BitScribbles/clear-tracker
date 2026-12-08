@@ -1,9 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import './TabBar.css';
 import { t, type Key } from '../i18n';
+import { StatusLine } from './StatusLine';
 
 // Tabs as in the native app/(tabs)/_layout.tsx: same titles, and icons drawn
-// to resemble its SF Symbols (calendar, chart.bar.fill, star.fill, gear).
+// to resemble its SF Symbols (calendar, chart.bar.fill, star.fill). From
+// 1.7.0 the fourth tab is Support (heart); Settings is the gear in each page head.
 // Native tints the active tab with the Expo template's colour; here it's
 // the app's --primary, so it also follows the theme and high contrast.
 
@@ -16,8 +18,8 @@ function starPoints(cx: number, cy: number, outer: number, inner: number): strin
   }).join(' ');
 }
 
-/** Gear outline with 8 teeth plus a centre hole (evenodd fill). */
-function gearPath(cx: number, cy: number): string {
+/** Gear outline with 8 teeth plus a centre hole (evenodd fill). Also the page heads' Settings button. */
+export function gearPath(cx: number, cy: number): string {
   const teeth = 8;
   const rOuter = 10;
   const rInner = 7.6;
@@ -61,19 +63,22 @@ const icons = {
     </>
   ),
   milestones: <polygon points={starPoints(12, 12.6, 10.2, 4.3)} strokeLinejoin="round" />,
-  settings: <path fillRule="evenodd" d={gearPath(12, 12)} />,
+  // Support (1.7.0, in Settings' place): a heart, for help lines and programmes.
+  support: <path d="M12 20.6 10.6 19.3C5.6 14.8 2.5 12 2.5 8.4 2.5 5.6 4.7 3.4 7.5 3.4c1.6 0 3.1.7 4.5 2 1.4-1.3 2.9-2 4.5-2 2.8 0 5 2.2 5 5 0 3.6-3.1 6.4-8.1 10.9L12 20.6Z" />,
 };
 
 const tabs = [
   { to: '/', label: 'tabs.checkin', icon: icons.calendar },
   { to: '/trends', label: 'tabs.trends', icon: icons.trends },
   { to: '/milestones', label: 'tabs.milestones', icon: icons.milestones },
-  { to: '/settings', label: 'tabs.settings', icon: icons.settings },
+  { to: '/support', label: 'tabs.support', icon: icons.support },
 ] as const satisfies readonly { to: string; label: Key; icon: unknown }[];
 
 export function TabBar() {
   return (
     <nav className="tabbar" aria-label={t('tabs.main')}>
+      {/* Fixed just above the tabs; inside the nav so it sits in a landmark. */}
+      <StatusLine />
       <ul>
         {tabs.map((tab) => (
           <li key={tab.to}>

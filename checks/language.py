@@ -32,7 +32,7 @@ with sync_playwright() as p:
     check('page language is German', pg.evaluate("document.documentElement.lang") == 'de-DE', pg.evaluate("document.documentElement.lang"))
     pg.goto(BASE + "/"); pg.wait_for_timeout(900)
     check('Check-in in German', pg.locator('h1').inner_text() == 'Check-in' and 'Alkoholfreie Tage im September' in pg.inner_text('main'), pg.inner_text('main')[:200])
-    pg.goto(BASE + "/settings/help"); pg.wait_for_timeout(900)
+    pg.goto(BASE + "/help"); pg.wait_for_timeout(900)
     check('Help in German', 'Tage eintragen' in pg.inner_text('main') and 'Hilfe durchsuchen' == pg.locator('label[for=help-search]').inner_text())
     pg.goto(BASE + "/settings/about"); pg.wait_for_timeout(900)
     check('About links to the German privacy page', pg.locator('a[href$="privacy-de.html"]').count() == 1)
@@ -85,7 +85,7 @@ with sync_playwright() as p:
 
     # A French-language device in Paris: France's lines and « week-end ».
     ctx, pg, errors = fresh(b, 'fr-FR', 'Europe/Paris')
-    pg.goto(BASE + "/settings/resources"); pg.reload(); pg.wait_for_timeout(900)
+    pg.goto(BASE + "/support"); pg.reload(); pg.wait_for_timeout(900)
     check('Paris: France guessed, the 15 and the 3114', 'Appeler le 15' in pg.inner_text('main') and '3114' in pg.inner_text('main'), pg.inner_text('main')[:300])
     pg.goto(BASE + "/milestones/challenges"); pg.wait_for_timeout(900)
     check('France: « Week-ends sans alcool »', 'Week-ends sans alcool' in pg.inner_text('main'))

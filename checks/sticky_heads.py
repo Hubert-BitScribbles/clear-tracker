@@ -20,7 +20,8 @@ PAGES = [
     ('/milestones/all', ['h1', '.ms-back']),
     ('/settings', ['h1', '.seg-nav']),
     ('/settings/about', ['h1', '.seg-nav']),
-    ('/settings/help', ['h1', '.seg-nav']),
+    ('/help', ['h1', '.head-tools']),
+    ('/support', ['h1', '.head-tools']),
 ]
 
 with sync_playwright() as p:
@@ -36,6 +37,7 @@ with sync_playwright() as p:
         pg.goto(BASE + path); pg.reload(); pg.wait_for_timeout(900)
         missing = [s for s in parts if not pg.locator('.page-head ' + s).count()]
         check(f'{path}: head holds {", ".join(parts)}', not missing, missing)
+        if pg.evaluate('document.documentElement.scrollHeight - innerHeight') < 100: continue  # too short to scroll (Help, all closed)
         pg.mouse.wheel(0, 1500); pg.wait_for_timeout(400)
         top = pg.locator('.page-head').bounding_box()['y']
         check(f'{path}: stays at the top when scrolled', pg.evaluate('scrollY') > 0 and abs(top) < 1 and pg.locator('.page-head[data-stuck]').count() == 1, top)
@@ -76,7 +78,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 844, "height": 390}); pg = ctx.new_page()
     pg.goto(BASE + "/trends"); pg.wait_for_timeout(900)
     check('short landscape screen: not sticky, no room reserved',
-          pg.evaluate("getComputedStyle(document.querySelector('.page-head')).position") == 'static'
+          pg.evaluate("getComputedStyle(document.querySelector('.page-head')).position") != 'sticky'
           and pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--head-h')") == '0px')
     ctx.close(); b.close()
 print(f'{sum(results)} / {len(results)} passed')

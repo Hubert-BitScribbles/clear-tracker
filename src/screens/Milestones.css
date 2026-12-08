@@ -5,7 +5,7 @@
   padding:
     calc(env(safe-area-inset-top, 0px) + 16px)
     16px
-    calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px) + 16px);
+    calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px) + 16px);
 }
 .ms-title { font-size: calc(20 * var(--t)); font-weight: 700; margin-bottom: 4px; }
 .ms-lede { font-size: calc(12 * var(--t)); line-height: calc(18 * var(--t)); margin-bottom: 16px; color: var(--text-muted); }

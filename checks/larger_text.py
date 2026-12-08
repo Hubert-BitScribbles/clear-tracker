@@ -42,14 +42,14 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # The default size is the size before 1.5.0, and --t follows the base size.
     ctx = b.new_context(viewport={"width": 390, "height": 844}); pg = ctx.new_page()
-    pg.goto(BASE + "/#/settings/help"); pg.wait_for_timeout(800)
+    pg.goto(BASE + "/#/help"); pg.wait_for_timeout(800)
     check('default: body text 16px, as before', pg.evaluate("getComputedStyle(document.body).fontSize") == '16px')
     pg.evaluate("document.documentElement.style.fontSize = '20px'")
     check('a 20px base size (a desktop browser setting) gives 20px body text',
           pg.evaluate("getComputedStyle(document.body).fontSize") == '20px', pg.evaluate("getComputedStyle(document.body).fontSize"))
     ctx.close()
     ctx = b.new_context(viewport={"width": 390, "height": 844}); pg = ctx.new_page(); pg.add_init_script(text_script(1.5))
-    pg.goto(BASE + "/#/settings/help"); pg.wait_for_timeout(800)
+    pg.goto(BASE + "/#/help"); pg.wait_for_timeout(800)
     check('--t at 1.5: body text 24px', pg.evaluate("getComputedStyle(document.body).fontSize") == '24px')
     css = pg.evaluate("[...document.styleSheets].flatMap(s => { try { return [...s.cssRules].map(r => r.cssText) } catch { return [] } }).join('\\n')")
     fixed = sorted(set(re.findall(r'(?:font-size|line-height): \d+(?:\.\d+)?(?:px|rem)', css)))

@@ -40,8 +40,11 @@ export function App() {
           <Route path="/milestones/challenges" element={<Challenges />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/about" element={<About />} />
-          <Route path="/settings/help" element={<Help />} />
-          <Route path="/settings/resources" element={<Resources />} />
+          <Route path="/help" element={<Help />} />
+          <Route path="/support" element={<Resources />} />
+          {/* Addresses before 1.7.0 (Help and Resources were under Settings). */}
+          <Route path="/settings/help" element={<MovedTo path="/help" />} />
+          <Route path="/settings/resources" element={<MovedTo path="/support" />} />
           <Route path="/settings/backup" element={<Backup />} />
           <Route path="/settings/restore" element={<Restore />} />
           {/* Addresses before 1.0.0-rc.5, kept so old links still work. */}
@@ -64,6 +67,12 @@ export function App() {
 /** Onboarding is full-screen: no tab bar until it's done. */
 function TabBarUnlessOnboarding() {
   return useLocation().pathname === '/onboarding' ? null : <TabBar />;
+}
+
+/** An old address: the same page at its new one, keeping ?topic= and #section. */
+function MovedTo({ path }: { path: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${path}${search}${hash}`} replace />;
 }
 
 // Screens a remote change shouldn't interrupt: they hold typing (a

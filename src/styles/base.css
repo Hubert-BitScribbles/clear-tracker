@@ -272,10 +272,12 @@ body::before {
 }
 /* A short landscape phone has no room to spare; print has no scrolling. */
 @media (max-height: 480px) {
-  .page-head, .sub-head { position: static; }
+  .sub-head { position: static; }
+  .page-head { position: relative; } /* not sticky; still holds Help and Settings */
 }
 @media print {
   .page-head, .sub-head { position: static; box-shadow: none; opacity: 1; }
+  .head-tools { display: none; }
   body::before { display: none; }
 }
 
@@ -286,3 +288,24 @@ body::before {
   .ms-scope-pill[aria-checked='true'], .rv-kind-pill[aria-checked='true'] { border-bottom-color: CanvasText !important; }
 }
 
+
+/* Help (?) and Settings (gear), top right of every page head (1.7.0). The
+   44px targets reach into the page's side margin so the icons line up with
+   the content edge; the title leaves room for them. */
+.head-tools {
+  position: absolute;
+  top: 2px;
+  right: calc(var(--page-x, 16px) - 10px);
+  display: flex;
+  z-index: 1;
+}
+.head-tool {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  color: var(--text-secondary);
+  border-radius: 50%;
+}
+.head-tool[aria-current='page'] { color: var(--primary); }
+.head-tool:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
+.page-head > h1 { padding-right: 92px; }
+@media print { .head-tools { display: none; } }

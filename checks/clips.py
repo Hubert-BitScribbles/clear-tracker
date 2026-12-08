@@ -100,7 +100,7 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         pg.goto(BASE + '/#/settings'); pg.wait_for_timeout(300)
         pg.evaluate("async () => (await import('/src/data/database.ts')).setSetting('onboarding_complete', 'true')")
-        pg.goto(BASE + '/#/settings/help?topic=install'); pg.reload(); pg.wait_for_timeout(900)
+        pg.goto(BASE + '/#/help?topic=install'); pg.reload(); pg.wait_for_timeout(900)
         n = pg.locator('.ic-toggle').count()
         check(f'Help → Installing, {"installed app: no clip" if installed else "browser tab: clip offered"}', n == (0 if installed else 1), n)
         ctx.close()

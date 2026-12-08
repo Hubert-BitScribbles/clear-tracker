@@ -111,8 +111,8 @@ export function About() {
       <div className="card ab-card">
         <p className="ab-body">
           {rich('about.supportBody', {
-            resources: (c) => <Link to="/settings/resources">{c}</Link>,
-            help: (c) => <Link to="/settings/help">{c}</Link>,
+            resources: (c) => <Link to="/support">{c}</Link>,
+            help: (c) => <Link to="/help">{c}</Link>,
           })}
         </p>
       </div>

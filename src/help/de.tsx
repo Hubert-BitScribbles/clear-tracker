@@ -23,7 +23,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <li><strong>Viel</strong> – 5 oder mehr</li>
           <li>dann zurück zu <strong>nicht eingetragen</strong>.</li>
         </ul>
-        <p>Was als ein Glas zählt, ist von Land zu Land verschieden, und die App zählt keine Größen. Wenn es Ihnen hilft, jedes Mal gleich einzutragen, finden Sie unter <Link to="/settings/resources#drink">Hilfsangebote</Link> den Leitfaden Ihres Landes, sofern es einen gibt.</p>
+        <p>Was als ein Glas zählt, ist von Land zu Land verschieden, und die App zählt keine Größen. Wenn es Ihnen hilft, jedes Mal gleich einzutragen, finden Sie unter <Link to="/support#drink">Hilfsangebote</Link> den Leitfaden Ihres Landes, sofern es einen gibt.</p>
         <p>Vergangene Tage können Sie jederzeit eintragen oder ändern; mit den Pfeilen wechseln Sie den Monat. Zukünftige Tage lassen sich nicht eintragen. Ein Tag, den Sie nicht eintragen, bleibt einfach offen: Die App nimmt weder an, dass er alkoholfrei war, noch das Gegenteil.</p>
         <p><strong>Warum „Clear“?</strong> „Clear“ heißt „klar“. Gemeint sind alkoholfreie Tage – und ein wenig mehr: ein klarerer Kopf und eine Entscheidung, die Ihre ist. Clear Tracker bewertet die anderen Tage nicht; jeder eingetragene Tag ergänzt das Bild.</p>
       </>
@@ -34,7 +34,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Ihr Vorhaben ist die Zahl der alkoholfreien Tage pro Woche, die Sie sich vornehmen, von 1 bis 7. Weniger trinken und ganz aufhören sind beides gute Wege.</p>
-        <p>Wenn Sie jeden Tag viel trinken, kann plötzliches Aufhören gefährlich sein. Sprechen Sie zuerst mit einer Ärztin oder einem Arzt oder mit einer der Stellen unter <Link to="/settings/resources">Hilfsangebote</Link>.</p>
+        <p>Wenn Sie jeden Tag viel trinken, kann plötzliches Aufhören gefährlich sein. Sprechen Sie zuerst mit einer Ärztin oder einem Arzt oder mit einer der Stellen unter <Link to="/support">Hilfsangebote</Link>.</p>
         <p>Wochen gehen von Montag bis Sonntag. Eine Woche ist <strong>erreicht</strong>, wenn ihre alkoholfreien Tage Ihr Vorhaben erreichen, und <strong>übertroffen</strong>, wenn es mehr sind.</p>
         <p>Ändern Sie Ihr Vorhaben, gilt es schon für diese Woche, solange darin noch nichts eingetragen ist, sonst ab dem nächsten Montag. Vergangene Wochen behalten immer das Vorhaben, das damals galt.</p>
         <p>Wochen vor Ihrem ersten Vorhaben – Tage, die Sie für die Zeit davor nachgetragen haben – zählen als eingetragene Tage, werden aber nicht als erreicht oder verpasst gewertet.</p>

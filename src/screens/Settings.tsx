@@ -222,19 +222,6 @@ export function Settings() {
         </Link>
       </section>
 
-      <h2 className="sub-head st-sec">{t('settings.helpResources')}</h2>
-      <section className="card st-card">
-        <Link className="st-link" to="/settings/help">
-          <span className="st-label">{t('settings.help')}</span>
-          <span className="st-chevron" aria-hidden="true">›</span>
-        </Link>
-        <div className="st-divider" />
-        <Link className="st-link" to="/settings/resources">
-          <span className="st-label">{t('settings.resources')}</span>
-          <span className="st-chevron" aria-hidden="true">›</span>
-        </Link>
-      </section>
-
       {/* Erase on its own at the bottom, away from Back up and Restore
           (studio standard: destructive actions apart from the ones used most). */}
       <section className="card st-card st-erase-card">
@@ -360,7 +347,7 @@ function RegionCard({ onChange }: { onChange: () => void }) {
   return (
     <section className="card st-card st-block">
       <p className="st-sub st-sub-first">
-        {rich('regionCard.decides', { link: (c) => <Link to="/settings/resources">{c}</Link> })}{' '}
+        {rich('regionCard.decides', { link: (c) => <Link to="/support">{c}</Link> })}{' '}
         {isSet ? '' : t('regionCard.guessed', { region: regionLabel(region) })}
       </p>
       <RegionFields region={region} onChange={save} />

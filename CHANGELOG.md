@@ -4,6 +4,28 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.7.0 — 8 December 2026
+
+**The studio's layout, as in Dangerous Goods and Soundings.**
+
+- **Settings is the gear** at the top right of every page head, with About
+  beside it (Settings | About as before). **Help is the ?** next to it. Both
+  stay with the head as the page scrolls, and neither prints.
+- **Resources is now Support** (German keeps "Hilfsangebote"; French
+  "Soutien", for the reviewer to confirm) and has its own tab, with a heart,
+  where Settings was. Help no longer pairs with it (Help | Resources is
+  gone); Settings' Help and Resources links are gone, as both are always in
+  reach.
+- **"Saved on this iPhone"** (or iPad, Mac, PC…) in a thin line above the
+  tabs, following the device in Settings. Float's sync status will go there.
+- New addresses `/help` and `/support`; the old `/settings/help` and
+  `/settings/resources` still work, keeping `?topic=` and `#section`.
+- Wording that said where Help and Resources are now says the new places.
+- **Privacy statement:** names Proton Mail for support email (all three
+  languages, dated 8 December 2026).
+- `checks/layout.py`: tabs in three languages, the head's Help and Settings
+  on every page, the status line, old addresses, print.
+
 ## 1.6.1 — 8 December 2026
 
 **Polish, and every challenge counted.**

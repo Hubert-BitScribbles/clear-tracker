@@ -9,7 +9,7 @@ export type HelpTopic =
 
 /** A quiet link that opens one Help article. */
 export function HelpLink({ topic, children }: { topic: HelpTopic; children: ReactNode }) {
-  return <Link className="help-link" to={`/settings/help?topic=${topic}`}>{children}</Link>;
+  return <Link className="help-link" to={`/help?topic=${topic}`}>{children}</Link>;
 }
 
 /** Help and Resources together, for the foot of a screen. */
@@ -17,7 +17,7 @@ export function HelpLinks({ topic, children }: { topic: HelpTopic; children: Rea
   return (
     <nav className="help-links" aria-label={t('helpLinks.label')}>
       <HelpLink topic={topic}>{children}</HelpLink>
-      <Link className="help-link" to="/settings/resources">{t('helpLinks.resources')}</Link>
+      <Link className="help-link" to="/support">{t('helpLinks.resources')}</Link>
     </nav>
   );
 }

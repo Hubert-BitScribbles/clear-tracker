@@ -24,7 +24,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <li><strong>A lot</strong> — 5 or more</li>
           <li>then back to <strong>not logged</strong>.</li>
         </ul>
-        <p>What counts as one drink differs from country to country, and the app doesn't count sizes. If it helps you log the same way each time, <Link to="/settings/resources#drink">Resources</Link> links to your country's guide where there is one.</p>
+        <p>What counts as one drink differs from country to country, and the app doesn't count sizes. If it helps you log the same way each time, <Link to="/support#drink">Support</Link> links to your country's guide where there is one.</p>
         <p>You can log or change past days at any time; use the arrows to move between months. Future days can't be logged. A day you don't log is simply not logged: nothing assumes it was clear or not.</p>
         <p><strong>Why “Clear”?</strong> A clear day is a day without alcohol. The name means a little more: a clearer head, and a choice that’s yours. Clear Tracker doesn’t judge the other days — every logged day adds to the picture.</p>
       </>
@@ -35,7 +35,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Your intention is how many clear days a week you're aiming for, from 1 to 7. Cutting back and stepping away completely are both valid.</p>
-        <p>If you drink heavily every day, stopping suddenly can be dangerous. Talk to a doctor first, or one of the lines in <Link to="/settings/resources">Resources</Link>.</p>
+        <p>If you drink heavily every day, stopping suddenly can be dangerous. Talk to a doctor first, or one of the lines in <Link to="/support">Support</Link>.</p>
         <p>Weeks run Monday to Sunday. A week is <strong>met</strong> when its clear days reach your intention, and <strong>beyond</strong> when they pass it.</p>
         <p>If you change your intention, it applies to this week if nothing is logged in it yet, otherwise from next Monday. Past weeks always keep the intention that was active at the time.</p>
         <p>Weeks before your first intention — days you've filled in from before you started — count as logged days, but aren't measured as met or missed.</p>

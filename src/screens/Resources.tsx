@@ -1,24 +1,15 @@
 import { useEffect, useState } from 'react';
 import { PageHead } from '../components/PageHead';
 import { Link, useLocation } from 'react-router-dom';
-import { SegmentNav } from '../components/SegmentNav';
 import { getSetting } from '../data/database';
 import { deviceTimeZone, parseRegion, regionLabel, type Region } from '../lib/regions';
 import { checkedFor, dialable, resourcesFor, type Line } from '../lib/resources';
 import './Support.css';
 import { rich, t } from '../i18n';
 
-// Resources: where to find help, for the region set in Settings. Checked
-// against official sources (see src/resources). The second half of
-// Help | Resources.
-
-export const HelpNav = ({ active }: { active: 'help' | 'resources' }) => (
-  <SegmentNav
-    label={t('helpNav.label')}
-    current={active === 'help' ? t('helpNav.help') : t('helpNav.resources')}
-    items={[{ to: '/settings/help', text: t('helpNav.help') }, { to: '/settings/resources', text: t('helpNav.resources') }]}
-  />
-);
+// Support (called Resources before 1.7.0): where to find help, for the
+// region set in Settings. Checked against official sources (see
+// src/resources). Its own tab from 1.7.0, where Settings was.
 
 function LineCard({ line }: { line: Line }) {
   return (
@@ -60,7 +51,6 @@ export function Resources() {
     <main className="support">
       <PageHead>
         <h1 className="sp-title">{t('resources.title')}</h1>
-        <HelpNav active="resources" />
       </PageHead>
       <p className="sp-lede">
         {rich('resources.for', { region: regionLabel(region), b: (c) => <strong>{c}</strong>, link: (c) => <Link to="/settings#region">{c}</Link> })}
@@ -103,7 +93,7 @@ export function Resources() {
       )}
 
       <p className="sp-checked">
-        {rich('resources.checked', { date: checkedFor(region.country, region.province, region.nation), link: (c) => <Link to="/settings/help?topic=contact">{c}</Link> })}
+        {rich('resources.checked', { date: checkedFor(region.country, region.province, region.nation), link: (c) => <Link to="/help?topic=contact">{c}</Link> })}
       </p>
     </main>
   );

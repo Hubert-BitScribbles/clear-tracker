@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 BASE = "http://localhost:5173/#"
 NOW = datetime.datetime(2026, 11, 12, 13, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-8)))
 PAGES = ['/', '/trends', '/trends/review?year=2026&month=10', '/milestones', '/milestones/challenges', '/milestones/all',
-         '/settings', '/settings/about', '/settings/help', '/settings/resources', '/intention', '/settings/backup', '/settings/restore']
+         '/settings', '/settings/about', '/help', '/support', '/intention', '/settings/backup', '/settings/restore']
 results = []
 def check(name, ok, detail=''):
     results.append(ok); print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else f'  [{detail}]'))

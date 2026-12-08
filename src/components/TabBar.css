@@ -38,3 +38,22 @@
 :root[data-contrast='high'] .tab.active {
   box-shadow: inset 0 3px 0 var(--primary);
 }
+
+/* "Saved on this iPhone" (1.7.0): just above the tabs, small and quiet. */
+.status-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  height: var(--status-height);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  border-top: var(--card-border) solid var(--border);
+  font-size: calc(11 * var(--t-tab));
+  color: var(--text-muted);
+}
+@media print { .status-line { display: none; } }

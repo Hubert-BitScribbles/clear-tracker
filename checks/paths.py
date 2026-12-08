@@ -69,7 +69,7 @@ with sync_playwright() as p:
         t = pg.locator('main').inner_text()
         check(f'{name}: reminder {"with" if link else "without"} a link', (pg.get_by_role('button', name='Copy link').count() == 1) == link)
         check(f'{name}: Settings shows this device', 'this device' in t.lower() and welcome in t, t[:300])
-        pg.goto(BASE + "/settings/help?topic=install"); pg.reload(); pg.wait_for_timeout(900)
+        pg.goto(BASE + "/help?topic=install"); pg.reload(); pg.wait_for_timeout(900)
         t = pg.locator('#help-install').inner_text()
         check(f'{name}: Help install mentions "{helpword}"', helpword in t or (helpword == 'Home Screen app' and 'Home Screen app' in t), t[:600])
         check(f'{name}: no page errors', not errs, errs)

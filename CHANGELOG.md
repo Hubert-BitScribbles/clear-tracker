@@ -15,9 +15,6 @@ on the branch, before merging.
   don't all appear on Check-in at once; tiers not yet shown still show.
 - **Check-in:** the Intention card moved above the month, so the weekday
   letters now stop under the head together with the month line.
-- **Bars show their levels without colour:** the day-of-week and month bars
-  in Trends and the report carry the calendar's marks (a dot for clear, one,
-  two or three ticks for A few, Moderate and A lot), as do the legends.
 - **Report:** "October 2026 in review" is now the size of Check-in's month
   line (17 instead of 20), no longer larger than the page title. Printed, it
   stays 20.

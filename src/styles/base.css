@@ -286,37 +286,3 @@ body::before {
   .ms-scope-pill[aria-checked='true'], .rv-kind-pill[aria-checked='true'] { border-bottom-color: CanvasText !important; }
 }
 
-/* ---- Level marks on bars and legends (1.6.1). The calendar's marks, so
-   the bars don't tell the levels apart by colour alone: clear a dot, then
-   one, two or three ticks for A few, Moderate and A lot, repeated along each
-   segment. `span.` outweighs each segment's own `background` shorthand. */
-span:is(.tr-seg-clear, .rv-seg-clear, .lvl-clear),
-span:is(.tr-seg-a-few, .rv-seg-few, .lvl-few),
-span:is(.tr-seg-drinking, .rv-seg-more, .lvl-more),
-span:is(.tr-seg-a-lot, .rv-seg-lot, .lvl-lot) {
-  background-repeat: repeat-x;
-  background-position: 3px center;
-}
-span:is(.tr-seg-clear, .rv-seg-clear, .lvl-clear) {
-  background-image: radial-gradient(circle, var(--clear-mark) 0 2px, transparent 2.5px);
-  background-size: 10px 6px;
-  background-position: 2px center;
-}
-span:is(.tr-seg-a-few, .rv-seg-few, .lvl-few) {
-  background-image: linear-gradient(to right, var(--few-mark) 0 3px, transparent 3px);
-  background-size: 10px 3px;
-}
-span:is(.tr-seg-drinking, .rv-seg-more, .lvl-more) {
-  background-image: linear-gradient(to right, var(--drinking-mark) 0 3px, transparent 3px 5px, var(--drinking-mark) 5px 8px, transparent 8px);
-  background-size: 16px 3px;
-}
-span:is(.tr-seg-a-lot, .rv-seg-lot, .lvl-lot) {
-  background-image: linear-gradient(to right, var(--lot-mark) 0 3px, transparent 3px 5px, var(--lot-mark) 5px 8px, transparent 8px 10px, var(--lot-mark) 10px 13px, transparent 13px);
-  background-size: 22px 3px;
-}
-/* Legend swatches show one mark, centred. */
-span:is(.lvl-clear, .lvl-few, .lvl-more, .lvl-lot) { background-repeat: no-repeat; background-position: center; }
-span.lvl-clear { background-size: 6px 6px; }
-span.lvl-few { background-size: 3px 3px; }
-span.lvl-more { background-size: 8px 3px; }
-span.lvl-lot { background-size: 13px 3px; }

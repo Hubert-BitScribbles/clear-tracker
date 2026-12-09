@@ -4,6 +4,29 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.8.0 — 9 December 2026
+
+**Reports save as a real PDF, as in Fudge Drops.**
+
+- **"Save as PDF"** on a month or year in review makes the PDF on the
+  device; nothing is sent anywhere. On a phone it opens the share sheet (save
+  to Files, print, send); on a computer it goes to Downloads. If the PDF
+  can't be made, the browser's print dialog opens as before.
+- It holds what's chosen under "What to include", in the app's wording,
+  with one legend with counts. Letter paper in Canada and the US, A4
+  elsewhere, from the region in Settings. A discreet file name:
+  `review-2026-11.pdf`, `review-2025.pdf`.
+- **In the app's own fonts** (Inter, and Space Grotesk for the title and
+  big numbers), cut down to the letters used: a month is about 17 KB. They
+  are cached for offline use; without them it uses Helvetica.
+- Help and the hint under the button say what happens on each device (all
+  three languages); the old print-preview steps are gone.
+- New components pdf-lib and @pdf-lib/fontkit (MIT), loaded only when a
+  report is opened. fontkit's package lacks its licence file, so it's added
+  by hand in `licences/` and picked up by the licences list.
+- `checks/report_pdf.py`: the download, its name, fonts and paper size, and
+  the share sheet on a phone.
+
 ## 1.7.0 — 8 December 2026
 
 **The studio's layout, as in Dangerous Goods and Soundings.**

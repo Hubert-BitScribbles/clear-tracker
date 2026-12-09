@@ -38,7 +38,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,mp3,woff2,webmanifest,txt}'],
+        globPatterns: [
+          '**/*.{js,css,html,png,svg,mp3,woff2,webmanifest,txt}',
+          // The report PDF's fonts (reportPdf.ts): WOFF, as fontkit can't subset WOFF2.
+          'assets/inter-latin-{400,600}-normal-*.woff',
+          'assets/space-grotesk-latin-700-normal-*.woff',
+        ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         // The privacy pages (privacy.html, privacy-de.html, …) and licenses.txt are their own pages, not the
         // app: don't answer them with the app's index.html (they're still precached, so they work offline).

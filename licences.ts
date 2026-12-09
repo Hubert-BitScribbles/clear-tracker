@@ -2,7 +2,7 @@
 // with its full licence text (and NOTICE, where it has one), plus the
 // sounds' source. Collected from the modules actually in the build, so it
 // stays complete as packages change. Linked from About → Credits.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
@@ -23,6 +23,9 @@ function describe(name: string) {
   const raw = (pkg.homepage || repo || `https://www.npmjs.com/package/${name}`).replace(/^git\+/, '').replace(/\.git$/, '');
   const home = /^https?:/.test(raw) ? raw : `https://github.com/${raw.replace(/^github:/, '')}`;
   const licence = read(dir, ['LICENSE', 'LICENCE', 'OFL', 'COPYING']);
+  // A package that ships without its licence file: the text, added by hand, in licences/.
+  const byHand = join('licences', `${name.replace('/', '__')}.txt`);
+  if (!licence.length && existsSync(byHand)) licence.push(readFileSync(byHand, 'utf8').trim());
   if (!licence.length) throw new Error(`No licence file for ${name}: add it by hand before shipping.`);
   return { name, version: pkg.version as string, licence: pkg.license as string, home, texts: [...licence, ...read(dir, ['NOTICE'])] };
 }

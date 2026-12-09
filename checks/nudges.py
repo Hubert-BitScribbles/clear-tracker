@@ -56,9 +56,10 @@ def settings(pg):
 with sync_playwright() as p:
     b=p.chromium.launch()
     for dark in (False, True):
-        kw=dict(viewport={'width':390,'height':844}, timezone_id='America/Vancouver', color_scheme='dark' if dark else 'light')
+        # An iPhone, in the Home Screen app.
+        kw=dict(viewport={'width':390,'height':844}, user_agent=IOS, timezone_id='America/Vancouver', color_scheme='dark' if dark else 'light')
         if SHOTS: kw['device_scale_factor']=2
-        ctx=b.new_context(**kw); ctx.add_init_script(FAKES); ctx.route('https://sync.bitscribbles.com/**', float_server)
+        ctx=b.new_context(**kw); ctx.add_init_script(FAKES); ctx.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})"); ctx.route('https://sync.bitscribbles.com/**', float_server)
         pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         pg.goto('http://localhost:5173/#/'); pg.wait_for_timeout(1000); pg.evaluate(SEED)
         if dark: pg.evaluate("async () => { const db = await import('/src/data/database.ts'); await db.setSetting('theme','dark'); }")
@@ -81,7 +82,7 @@ with sync_playwright() as p:
         pg.get_by_role('button',name='Turn on nudges').click(); pg.wait_for_timeout(800)
         check('declined: says so, nothing sent to the server', 'weren\'t allowed' in pg.locator('main').inner_text() and not calls)
         state=settings(pg)
-        check('declined: the card says where to allow notifications', state=='denied' and 'site settings' in pg.locator('[data-nudges]').inner_text())
+        check('declined: the card says where to allow notifications', state=='denied' and 'Settings → Notifications → Clear Tracker' in pg.locator('[data-nudges]').inner_text())
         # Allowed.
         pg.evaluate("localStorage.removeItem('fake-perm'); localStorage.setItem('fake-answer','granted')")
         settings(pg); calls.clear()

@@ -1,7 +1,8 @@
 import { daysBetween, localDateOf, type Iso } from '../data/dates';
 import { t } from '../i18n';
 
-export const NUDGE_AFTER_DAYS = 30;
+// Every two weeks (Hubert, 8 December 2026; 30 days before 1.9.0).
+export const NUDGE_AFTER_DAYS = 14;
 export const SNOOZE_DAYS = 7;
 
 /** "today", "yesterday", "23 days ago". */
@@ -10,8 +11,8 @@ export function daysAgoText(days: number): string {
 }
 
 /**
- * Whether Check-in should suggest a backup: 30 days after the last one, or,
- * if there's never been one, once there are 30 days of records to lose.
+ * Whether Check-in should suggest a backup: two weeks after the last one, or,
+ * if there's never been one, once there are two weeks of records to lose.
  * "Later" snoozes it for a week.
  */
 export function backupNudge(

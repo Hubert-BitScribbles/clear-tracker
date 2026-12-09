@@ -49,7 +49,7 @@ with sync_playwright() as p:
     button(pg, 'Continue in the browser').click(); pg.wait_for_timeout(200)
     t = pg.locator('main').inner_text()
     check('privacy: three points, "in this browser", backup advice', h1(pg) == 'Your record stays on this device'
-          and pg.locator('.ob-points li').count() == 3 and 'in this browser' in t and '30 days' in t)
+          and pg.locator('.ob-points li').count() == 3 and 'in this browser' in t and 'every two weeks' in t)
     check('privacy: restore link', pg.get_by_role('link', name='Restore it').get_attribute('href') == '#/settings/restore')
     button(pg, 'Continue').click(); pg.wait_for_timeout(200)
 

@@ -4,6 +4,27 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.9.0 — 9 December 2026
+
+**New in this update, and backups every two weeks.**
+
+- **"Clear Tracker was updated to 1.9.0."** After an update with something
+  to say, Check-in shows a small note once, with its first line and "See
+  what's new" or "Got it". One note at a time: the backup reminder waits
+  until the next visit. A quiet fix with nothing to say shows nothing.
+- **What's new** (`/whats-new`, linked under the version in About): recent
+  releases in plain words, newest first, in all three languages. The lines
+  live in `src/data/whatsNew.ts` and the language files; add an entry for
+  each release people would notice.
+- A new install starts as having seen everything; a device that had the
+  app before hears about the newest release only. Which version was last
+  seen stays on the device (not in backups).
+- **Backup reminder every two weeks** (was 30 days), and after two weeks of
+  records when there's never been a backup. "Later" still waits a week.
+  Onboarding and Help say "every two weeks".
+- Help (Installing) says where to find what's new.
+- `checks/whats_new.py`; unit tests for which release to tell about.
+
 ## 1.8.1 — 9 December 2026
 
 **Challenges keep a record.**

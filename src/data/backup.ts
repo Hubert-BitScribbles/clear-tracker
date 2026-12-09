@@ -20,7 +20,7 @@ export const ITERATIONS = 600_000;
 export const MIN_PASSPHRASE = 8;
 
 /** Settings that describe this device rather than the record stay out. */
-const NOT_BACKED_UP = new Set(['last_backup_at', 'onboarding_complete', 'backup_nudge_snooze_until']);
+const NOT_BACKED_UP = new Set(['last_backup_at', 'onboarding_complete', 'backup_nudge_snooze_until', 'whats_new_seen']);
 
 /**
  * A day as backed up (from 1.6.1): no "logged at" times. A drinking day

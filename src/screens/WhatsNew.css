@@ -1,0 +1,5 @@
+.wn-card { padding: 14px; margin-bottom: 10px; }
+.wn-head { margin: 0 0 6px; font-family: var(--font-ui); font-weight: 700; font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); color: var(--on-card-primary); }
+.wn-date { font-weight: 400; color: var(--on-card-muted); }
+.wn-list { margin: 0; padding-left: 18px; font-size: calc(13 * var(--t)); line-height: calc(20 * var(--t)); color: var(--on-card-secondary); }
+.wn-list li + li { margin-top: 6px; }

@@ -28,6 +28,7 @@ import { addDays, daysInMonth, isoOf, mondayOf, todayIso, weekdayOf } from '../d
 import iconUrl from '../assets/clear-icon-96.png';
 import { playLoggingSound, unlockAudio } from '../lib/sounds';
 import { backupNudge, SNOOZE_DAYS } from '../lib/backupNudge';
+import { SEEN_KEY, unseenRelease, type Release } from '../data/whatsNew';
 import { defaultPeriod } from '../data/report';
 import './CheckIn.css';
 import { t } from '../i18n';
@@ -137,6 +138,16 @@ export function CheckIn() {
     return () => document.removeEventListener('visibilitychange', onVisible);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownToday]);
+
+  // "Clear Tracker was updated to 1.9.0": once, after an update with something to say (data/whatsNew.ts).
+  const [update, setUpdate] = useState<Release | null>(null);
+  useEffect(() => {
+    getSetting(SEEN_KEY, '').then((seen) => setUpdate(unseenRelease(seen, __APP_VERSION__)));
+  }, []);
+  const updateSeen = () => {
+    setSetting(SEEN_KEY, __APP_VERSION__);
+    setUpdate(null);
+  };
 
   const [nudge, setNudge] = useState<ReturnType<typeof backupNudge>>(null);
   useEffect(() => {
@@ -359,7 +370,18 @@ export function CheckIn() {
         </div>
       )}
 
-      {nudge && (
+      {update && (
+        <div className="card ci-note" role="note">
+          <p className="ci-note-text">{t('whatsNew.noteText', { version: update.version })} {t(update.items[0])}</p>
+          <div className="ci-note-actions">
+            <Link className="ci-note-link" to="/whats-new" onClick={updateSeen}>{t('whatsNew.noteSee')}</Link>
+            <button type="button" className="ci-note-later" onClick={updateSeen}>{t('whatsNew.noteDismiss')}</button>
+          </div>
+        </div>
+      )}
+
+      {/* One note at a time: the update note first, the backup reminder next time. */}
+      {nudge && !update && (
         <div className="card ci-note" role="note">
           <p className="ci-note-text">
             {nudge.kind === 'never'

@@ -13,6 +13,7 @@
 .ab-icon { border-radius: 11px; margin-bottom: 10px; }
 .ab-name { font-family: var(--font-ui); font-weight: 700; font-size: calc(16 * var(--t)); }
 .ab-version { font-size: calc(12 * var(--t)); margin-top: 2px; color: var(--text-muted); }
+.ab-whats-new { display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0 -10px; font-size: calc(13 * var(--t)); font-weight: 600; color: var(--primary-text); }
 .ab-sec { font-family: var(--font-body); font-weight: 400; font-size: calc(11 * var(--t)); text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 6px; color: var(--text-muted); }
 .ab-card { padding: 14px; }
 .ab-body { font-size: calc(12 * var(--t)); line-height: calc(19 * var(--t)); color: var(--on-card-secondary); }

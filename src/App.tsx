@@ -21,6 +21,7 @@ const About = lazy(() => import('./screens/About').then((m) => ({ default: m.Abo
 const Help = lazy(() => import('./screens/Help').then((m) => ({ default: m.Help })));
 const Resources = lazy(() => import('./screens/Resources').then((m) => ({ default: m.Resources })));
 const Backup = lazy(() => import('./screens/Backup').then((m) => ({ default: m.Backup })));
+const WhatsNew = lazy(() => import('./screens/WhatsNew').then((m) => ({ default: m.WhatsNew })));
 const Restore = lazy(() => import('./screens/Restore').then((m) => ({ default: m.Restore })));
 const ColourReference = lazy(() => import('./screens/ColourReference').then((m) => ({ default: m.ColourReference })));
 export function App() {
@@ -46,6 +47,7 @@ export function App() {
           <Route path="/settings/help" element={<MovedTo path="/help" />} />
           <Route path="/settings/resources" element={<MovedTo path="/support" />} />
           <Route path="/settings/backup" element={<Backup />} />
+          <Route path="/whats-new" element={<WhatsNew />} />
           <Route path="/settings/restore" element={<Restore />} />
           {/* Addresses before 1.0.0-rc.5, kept so old links still work. */}
           <Route path="/settings/export" element={<Navigate to="/settings/backup" replace />} />

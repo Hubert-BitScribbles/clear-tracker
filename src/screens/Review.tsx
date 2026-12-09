@@ -9,6 +9,8 @@ import { LevelLegend } from '../components/LevelLegend';
 import { TrendsNav } from '../components/SegmentNav';
 import { Data } from '../data/compute';
 import { chosenMonthRanges, getBackupData, getChallenges, getSavingsSettings, getSetting, setSetting } from '../data/database';
+import { deviceTimeZone, parseRegion } from '../lib/regions';
+import type { PdfBlock, PdfLevel, PdfModel } from '../lib/reportPdf';
 import { addDays, daysInMonth, isoOf, todayIso, weekdayOf } from '../data/dates';
 import { buildReport, defaultPeriod, periodBounds, previousPeriod, reportTrends, type Period, type Report, type ReportTrends } from '../data/report';
 import { TrendChart } from '../components/TrendChart';
@@ -19,9 +21,10 @@ import './Review.css';
 import { t, type Key } from '../i18n';
 import { dayMonth, dayMonthYear, monthName, monthYear, weekdayLetter, weekdayName } from '../i18n/format';
 
-// Month in review / Year in review. For the user first; print-ready, so it
-// can be saved as a PDF or shared (on iPhone: Share → Print → Save to Files,
-// or straight to Mail/Messages). Sections can be left out before sharing.
+// Month in review / Year in review. For the user first, and to hand to
+// someone: "Save as PDF" (1.8.0) makes a PDF on the device of exactly what's
+// shown (reportPdf.ts) and opens the share sheet (iPhone, iPad, Android) or
+// saves it (computers). Sections can be left out before sharing.
 
 const fmt = dayMonth;
 
@@ -57,12 +60,17 @@ export function Review() {
   const [trends, setTrends] = useState<ReportTrends | null>(null);
   const [hidden, setHidden] = useState<Set<Section>>(new Set());
   const [savingsSet, setSavingsSet] = useState(false);
+  const [paper, setPaper] = useState<'letter' | 'a4'>('letter');
+  const [pdf, setPdf] = useState<File | null>(null);
+  const [pdfFailed, setPdfFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [all, sv, h, ch] = await Promise.all([getBackupData(), getSavingsSettings(), getSetting('report_hidden_sections', ''), getChallenges()]);
+      const [all, sv, h, ch, region] = await Promise.all([getBackupData(), getSavingsSettings(), getSetting('report_hidden_sections', ''), getChallenges(), getSetting('region', '')]);
       if (cancelled) return;
+      // Letter in Canada and the US, A4 everywhere else.
+      setPaper(['ca', 'us'].includes(parseRegion(region, deviceTimeZone()).country) ? 'letter' : 'a4');
       const savings = sv.effective;
       setSavingsSet(!!savings);
       // '' = never chosen (use the defaults); 'none' = everything included.
@@ -102,6 +110,45 @@ export function Review() {
     for (let i = 0; i < daysInMonth(period.year, period.month); i++) cells.push(addDays(first, i));
     return cells;
   }, [report, period.year, period.month]);
+
+  // The PDF is made ahead, whenever what's shown changes, so "Save as PDF"
+  // can hand it to the share sheet at once (iPhone needs that within the tap).
+  useEffect(() => {
+    if (!report) return;
+    let cancelled = false;
+    setPdf(null);
+    const timer = setTimeout(async () => {
+      try {
+        const { reportPdf, appFonts } = await import('../lib/reportPdf');
+        const fonts = await appFonts();
+        const bytes = await reportPdf({ ...pdfModel(report, trends, period, today, hidden, savingsSet, paper), fonts });
+        if (!cancelled) setPdf(new File([bytes as Uint8Array<ArrayBuffer>], pdfName(period), { type: 'application/pdf' }));
+      } catch {
+        if (!cancelled) setPdfFailed(true);
+      }
+    }, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [report, trends, hidden, savingsSet, paper]);
+
+  const savePdf = async () => {
+    if (!pdf) return window.print(); // if the PDF couldn't be made, the browser's own print
+    const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+    if (P !== 'other' && nav.canShare?.({ files: [pdf] })) {
+      try {
+        await nav.share({ files: [pdf], title: pdf.name });
+        return;
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return; // closed the share sheet
+      }
+    }
+    const url = URL.createObjectURL(pdf);
+    Object.assign(document.createElement('a'), { href: url, download: pdf.name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  };
 
   if (!report) return <main className="review" />;
   const r = report;
@@ -357,12 +404,10 @@ export function Review() {
       </p>
 
       <div className="rv-noprint rv-share">
-        <button type="button" className="btn btn-primary rv-share-btn" onClick={() => window.print()}>{t('review.share')}</button>
-        {P !== 'other' && (
-          <p className="rv-foot">
-            {P === 'ios' ? t('review.shareIos') : t('review.shareAndroid')}
-          </p>
-        )}
+        <button type="button" className="btn btn-primary rv-share-btn" onClick={savePdf} disabled={!pdf && !pdfFailed} aria-busy={!pdf && !pdfFailed}>
+          {t('review.savePdf')}
+        </button>
+        <p className="rv-foot">{t(P === 'other' ? 'review.savePdfComputer' : 'review.savePdfPhone')}</p>
         <details className="rv-include">
           <summary>{t('review.include')}</summary>
           <div className="rv-checks">
@@ -375,4 +420,118 @@ export function Review() {
       </div>
     </main>
   );
+}
+
+/** A discreet file name: the period only (review-2026-11.pdf, review-2026.pdf). */
+export const pdfName = (p: Period) => `review-${p.year}${p.month ? `-${String(p.month).padStart(2, '0')}` : ''}.pdf`;
+
+const LEVELS: [PdfLevel, Key][] = [['clear', 'level.clear'], ['a-few', 'level.aFew'], ['moderate', 'level.moderate'], ['a-lot', 'level.aLot']];
+
+/** What the screen shows, as plain blocks for the PDF: the same wording, the same sections. */
+export function pdfModel(r: Report, trends: ReportTrends | null, period: Period, today: string, hidden: Set<string>, savingsSet: boolean, paper: 'letter' | 'a4'): PdfModel {
+  const show = (s: Section) => !hidden.has(s);
+  const label = periodLabel(period);
+  const prev = previousPeriod(period);
+  const prevLabel = prev.month
+    ? t('report.vsMonth', { month: prev.year === period.year ? monthName(prev.month) : monthYear(prev.month, prev.year) })
+    : t('report.vsYear', { year: prev.year });
+  const sub = t('review.range', {
+    start: fmt(r.start), end: fmt(r.end),
+    year: r.end.slice(0, 4) !== r.start.slice(0, 4) ? '' : t('review.yearSuffix', { year: period.year }),
+    soFar: r.complete ? '' : t('chart.soFar'), logged: r.logged, days: t('review.days', { count: r.daysInPeriod }),
+  });
+  const legend = (counts?: Report['levels']) => ({ kind: 'legend' as const, items: LEVELS.map(([l, k]) => ({ level: l, label: counts ? `${t(k)} ${counts[l]}` : t(k) })) });
+  const segs = (x: { clear: number; aFew: number; more: number; aLot: number }, none: number) => [
+    { level: 'clear' as const, n: x.clear }, { level: 'a-few' as const, n: x.aFew }, { level: 'moderate' as const, n: x.more - x.aLot },
+    { level: 'a-lot' as const, n: x.aLot }, { level: 'none' as const, n: none },
+  ];
+  const sections: PdfModel['sections'] = [];
+  if (r.logged === 0) {
+    sections.push({ blocks: [{ kind: 'text', text: t('review.noneLogged', { period: label }), style: 'muted' }] });
+  } else {
+    const stats = [
+      { value: String(r.levels.clear), label: t('review.clearDays') },
+      { value: String(r.logged), of: `/ ${r.daysInPeriod}`, label: t('review.daysLogged') },
+      ...(show('intention') ? [{ value: String(r.weeks.met), of: `/ ${r.weeks.counted}`, label: t('review.weeksMet') }] : []),
+    ];
+    sections.push({ blocks: [{ kind: 'stats', items: stats }, ...(r.previous ? [{ kind: 'text' as const, text: comparisonText(r.levels.clear, r.previous.clear, prevLabel), style: 'muted' as const }] : []), legend(r.levels)] });
+    if (show('days')) {
+      if (period.month) {
+        const first = isoOf(period.year, period.month, 1);
+        const cells: ({ day: number; level: PdfLevel | null; future: boolean } | null)[] = Array((weekdayOf(first) + 6) % 7).fill(null);
+        for (let i = 0; i < daysInMonth(period.year, period.month); i++) {
+          const iso = addDays(first, i);
+          cells.push({ day: i + 1, level: (r.calendar[iso] as PdfLevel) ?? null, future: iso > today });
+        }
+        sections.push({ heading: t('review.sec.days'), blocks: [{ kind: 'calendar', weekdays: [1, 2, 3, 4, 5, 6, 0].map((d) => weekdayLetter(d)), cells }] });
+      } else {
+        sections.push({ heading: t('review.sec.days'), blocks: [{ kind: 'bars', rows: r.months.map((m) => ({ label: monthName(m.month, 'short'), segs: segs(m, m.available - m.logged) })) }] });
+      }
+    }
+    if (show('patterns')) {
+      sections.push({ heading: t('review.sec.patterns'), blocks: [{ kind: 'bars', rows: r.dayOfWeek.map((w) => ({ label: weekdayName(w.weekday, 'short'), segs: segs(w, w.clear + w.aFew + w.more ? 0 : 1) })) }] });
+    }
+    const tm = trends?.months ?? [];
+    const span = tm.length ? `${monthYear(tm[0].month, tm[0].year)} – ${monthYear(tm[tm.length - 1].month, tm[tm.length - 1].year)}` : '';
+    if (show('clearTrend') && trends) {
+      const blocks: PdfBlock[] = trends.months.filter((m) => m.logged > 0).length < 2
+        ? [{ kind: 'text', text: t('review.trendTooFew'), style: 'muted' }]
+        : [
+            { kind: 'text', text: span, style: 'muted' },
+            { kind: 'chart', type: 'bars', points: trends.months.map((m) => ({ label: monthName(m.month, 'short'), value: m.logged ? m.clear : null })) },
+            ...([['three', 3, 'savings.last3'], ['six', 6, 'savings.last6']] as const).flatMap(([w, n, lead]) => {
+              const c = trends[w].clear;
+              return c ? [{ kind: 'text' as const, text: t('review.clearShare', { lead: t(lead), pct: c.pct, before: c.before, n }) + challengeNote(trends[w].challenges) }] : [];
+            }),
+            { kind: 'text', text: t('review.clearTrendFoot'), style: 'foot' },
+          ];
+      sections.push({ heading: t('review.sec.clearTrend'), blocks });
+    }
+    if (show('drinks')) {
+      sections.push({ heading: t('review.sec.drinks'), blocks: [
+        { kind: 'text', text: r.drinksPerWeek ? drinksText(r.drinksPerWeek) : t('review.notEnough'), style: 'big' },
+        ...(r.drinksChange ? [{ kind: 'text' as const, text: drinksChangeText(null, r.drinksChange.diff, prevLabel), style: 'muted' as const }] : []),
+        { kind: 'text', text: t('review.drinksFoot'), style: 'foot' },
+      ] });
+    }
+    if (show('drinksTrend') && trends) {
+      const blocks: PdfBlock[] = trends.months.filter((m) => m.perWeek !== null).length < 2
+        ? [{ kind: 'text', text: t('review.trendTooFew'), style: 'muted' }]
+        : [
+            { kind: 'text', text: span, style: 'muted' },
+            { kind: 'chart', type: 'line', points: trends.months.map((m) => ({ label: monthName(m.month, 'short'), value: m.perWeek === null ? null : wholeDrinks(m.perWeek) })) },
+            ...([['three', 'savings.last3', 'savings.the3Before'], ['six', 'savings.last6', 'savings.the6Before']] as const).flatMap(([w, lead, vs]) => {
+              const diff = trends[w].drinksDiff;
+              return diff !== null ? [{ kind: 'text' as const, text: drinksChangeText(t(lead), diff, t(vs)) + challengeNote(trends[w].challenges) }] : [];
+            }),
+            { kind: 'text', text: t('review.drinksTrendFoot'), style: 'foot' },
+          ];
+      sections.push({ heading: t('review.sec.drinksTrend'), blocks });
+    }
+    if (show('intention')) {
+      const aim = (r.targets.length === 0
+        ? r.weeks.before > 0 ? t('review.weeksBefore') : t('review.weeksNone')
+        : r.targets.map((x, i) => (i ? t('review.then', { n: x.target, date: fmt(x.from) }) : t('review.aiming', { count: x.target }))).join(''))
+        + '.' + (r.targets.length > 0 && r.weeks.before > 0 ? t('review.beforeNotCounted') : '');
+      const met = r.weeks.counted > 0
+        ? t('review.metIn', { met: r.weeks.met, weeks: t('review.weeks', { count: r.weeks.counted }) })
+          + (r.weeks.exceeded ? t('review.beyondIn', { n: r.weeks.exceeded }) : '')
+          + (r.weeks.unclear ? t('review.unclear', { n: r.weeks.unclear }) : '') + '.'
+          + (r.backOnTrack ? t('review.back', { times: r.backOnTrack === 1 ? t('review.once') : r.backOnTrack === 2 ? t('review.twice') : t('review.times', { n: r.backOnTrack }) }) : '')
+        : null;
+      sections.push({ heading: t('review.sec.intention'), blocks: [{ kind: 'text', text: aim }, ...(met ? [{ kind: 'text' as const, text: met }] : [])] });
+    }
+    if (show('savings') && savingsSet && r.savings) {
+      sections.push({ heading: t('review.sec.savings'), blocks: [{ kind: 'text', text: describeSavings(r.savings.most, r.savings.least), style: 'big' }, { kind: 'text', text: t('review.savingsFoot'), style: 'foot' }] });
+    }
+    if (show('challenges') && r.challenges.length > 0) {
+      sections.push({ heading: t('review.sec.challenges'), blocks: [{ kind: 'list', rows: r.challenges.map((c) => [c.title, c.date ? fmt(c.date) : c.note]) }] });
+    }
+    if (show('milestones')) {
+      sections.push({ heading: t('review.sec.milestones'), blocks: r.milestones.length === 0
+        ? [{ kind: 'text', text: t('review.noMilestones', { period: label }), style: 'muted' }]
+        : [{ kind: 'list', rows: r.milestones.map((m) => [m.title, fmt(m.date)]) }] });
+    }
+  }
+  return { app: 'Clear Tracker', title: t('review.inReview', { period: label }), sub, sections, generated: t('review.generated', { date: dayMonthYear(today) }), paper };
 }

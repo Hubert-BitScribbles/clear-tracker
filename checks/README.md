@@ -55,6 +55,9 @@ Both load test data from `test/helpers.ts`, so they never touch real data.
 - `python3 checks/report_trends.py` — reports: section order, and the
   month-by-month trends (off until ticked, both charts, a year report, 320 px,
   one month logged).
+- `python3 checks/report_pdf.py` — Save as PDF: the download's discreet name,
+  the app's fonts embedded, Letter or A4 by region, its size, and the share
+  sheet on a phone. Needs `pdffonts` and `pdfinfo` (poppler-utils).
 - `python3 checks/phone_standard.py` — the studio's phone standard (brand
   guide, "Designing for phones — the bitScribbles way", 12 November 2026),
   the measurable parts: every target 44 × 44 (links in a sentence and the

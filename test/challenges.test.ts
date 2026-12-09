@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { firstThreeMonths, momentumIncludes } from '../src/data/baseline';
-import { chosenMonthRanges, clearWeekends, clearWeeks, currentSpan, monthChallenge, monthOptions, parseChallenges, toggleRun, weekendStart, weekStart } from '../src/data/challenges';
+import { chosenMonthRanges, clearWeekends, clearWeeks, currentSpan, monthChallenge, monthOptions, monthSettled, parseChallenges, spanRecord, toggleRun, weekendStart, weekStart } from '../src/data/challenges';
 import { Data } from '../src/data/compute';
 
 type Lv = 'clear' | 'a-few' | 'moderate' | 'a-lot';
@@ -120,5 +120,35 @@ describe('months that can be chosen', () => {
   it('rolls over the year', () => {
     const d = new Data({ entries: [e('2026-12-02', 'clear')], intentions: [] });
     expect(monthOptions(d, '2026-12-05').slice(0, 2)).toEqual(['2027-01', '2027-02']);
+  });
+});
+
+describe('the record: every weekend and week taken on, once over', () => {
+  // Fri–Sun Sep 11–13 clear; Fri 18 clear, Sat 19 a few, Sun 20 clear; Fri 25, Sat 26 clear, Sun 27 not logged.
+  const entries = [...run('2026-09-11', 3), e('2026-09-18', 'clear'), e('2026-09-19', 'a-few'), e('2026-09-20', 'clear'), ...run('2026-09-25', 2)];
+  const d = new Data({ entries, intentions: [] });
+  it('lists each weekend newest first: clear, not this time, not all logged', () => {
+    expect(spanRecord(d, '2026-09-30', [{ from: '2026-09-11' }], 'weekend')).toEqual([
+      { first: '2026-09-25', last: '2026-09-27', state: 'to-log' },
+      { first: '2026-09-18', last: '2026-09-20', state: 'not' },
+      { first: '2026-09-11', last: '2026-09-13', state: 'clear' },
+    ]);
+  });
+  it('leaves out the current one until it is decided, and anything outside a run', () => {
+    expect(spanRecord(d, '2026-09-27', [{ from: '2026-09-11' }], 'weekend').map((r) => r.first)).toEqual(['2026-09-18', '2026-09-11']);
+    expect(spanRecord(d, '2026-09-30', [{ from: '2026-09-11', to: '2026-09-15' }, { from: '2026-09-25' }], 'weekend').map((r) => r.first)).toEqual(['2026-09-25', '2026-09-11']);
+    expect(spanRecord(d, '2026-09-30', [], 'week')).toEqual([]);
+  });
+  it('weeks: Monday to Sunday', () => {
+    expect(spanRecord(new Data({ entries: run('2026-09-07', 7), intentions: [] }), '2026-09-21', [{ from: '2026-09-07' }], 'week')).toEqual([
+      { first: '2026-09-14', last: '2026-09-20', state: 'to-log' },
+      { first: '2026-09-07', last: '2026-09-13', state: 'clear' },
+    ]);
+  });
+  it('a chosen month moves to the record once earned or ended, not while days are still to log', () => {
+    expect(monthSettled({ ym: '2026-09', state: 'earned', date: '2026-09-30' })).toBe(true);
+    expect(monthSettled({ ym: '2026-09', state: 'ended' })).toBe(true);
+    expect(monthSettled({ ym: '2026-09', state: 'to-log', toLog: 2 })).toBe(false);
+    expect(monthSettled({ ym: '2026-10', state: 'under-way', day: 3, days: 31, toLog: 0 })).toBe(false);
   });
 });

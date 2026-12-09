@@ -295,9 +295,9 @@ export async function getSavingsSettings(today = todayIso()): Promise<SavingsSet
 
 // ---- Challenges ---------------------------------------------------------------
 
-export type { ChallengeSettings, MonthChallenge, SpanStatus } from './challenges';
+export type { ChallengeSettings, MonthChallenge, SpanRecord, SpanStatus } from './challenges';
 export { GLYPH, type Earned, type NextUp } from './timeline';
-export { WEEKEND_TIERS, WEEK_TIERS, chosenMonthRanges } from './challenges';
+export { WEEKEND_TIERS, WEEK_TIERS, chosenMonthRanges, monthSettled } from './challenges';
 
 export async function getChallenges(): Promise<CH.ChallengeSettings> {
   return CH.parseChallenges(await getSetting('challenges', ''));
@@ -326,6 +326,8 @@ export async function getChallengeStatus(today = todayIso()) {
     weekendNow: CH.currentSpan(d, today, settings.weekendRuns, 'weekend'),
     weekNow: CH.currentSpan(d, today, settings.weekRuns, 'week'),
     months: settings.months.map((ym) => CH.monthChallenge(d, today, ym)),
+    // Every weekend/week taken on that's over, newest first (the record).
+    record: { weekend: CH.spanRecord(d, today, settings.weekendRuns, 'weekend'), week: CH.spanRecord(d, today, settings.weekRuns, 'week') },
     monthOptions: CH.monthOptions(d, today),
     // Where a run would start if switched on now (shown before switching on).
     weekendStartsIfOn: CH.weekendStart(d, today),

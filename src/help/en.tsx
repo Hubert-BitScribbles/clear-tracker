@@ -68,7 +68,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Milestones are a record of what you've done, not a score. Once earned, a milestone stays earned, even if you change your intention. <strong>Up next</strong> shows the three you're closest to; <strong>Earned</strong> lists them by month.</p>
-        <p><strong>Challenges</strong> are optional and all-or-nothing. A clear weekend or week starts like an intention: the current one if nothing in it is logged yet, otherwise the next, and only counts from then on. A clear month you choose needs every day logged clear; days you forget can be filled in afterwards, but a drinking day ends it — quietly, with no message.</p>
+        <p><strong>Challenges</strong> are optional and all-or-nothing. A clear weekend or week starts like an intention: the current one if nothing in it is logged yet, otherwise the next, and only counts from then on. A clear month you choose needs every day logged clear; days you forget can be filled in afterwards, but a drinking day ends it — quietly, with no message. <strong>Your record</strong>, at the bottom, keeps every weekend, week and month you took on once it's over, clear or not, folded into one line for each.</p>
       </>
     ),
   },

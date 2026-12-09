@@ -4,6 +4,27 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.8.1 — 9 December 2026
+
+**Challenges keep a record.**
+
+- **Your record**, at the bottom of Challenges: every weekend, week and
+  month taken on, once it's over, marked Clear, Not this time, or Not all
+  logged. One folded line for each kind ("Clear weekends · 6 of 9 clear"),
+  opening to every one, newest first. Nothing is shown for a kind never
+  taken on.
+- A chosen month that's over and settled (earned or ended) moves from "A
+  clear month" into the record, so it can no longer be removed by mistake
+  (removing an earned month used to take its milestone away). A month with
+  days still to log stays where it is.
+- Milestones: a little room between "Up next" and its first card.
+- The hairline along the top of the Clear weekends card could vanish on
+  iPhone: the Milestones | Challenges switch (and Trends | Reports) ended
+  half a pixel down. Its line height is now a whole number of pixels, as are
+  the challenge cards' titles, so the cards sit on whole pixels.
+- Help says where the record is (all three languages).
+- `checks/challenge_record.py`; unit tests for the record.
+
 ## 1.8.0 — 9 December 2026
 
 **Reports save as a real PDF, as in Fudge Drops.**

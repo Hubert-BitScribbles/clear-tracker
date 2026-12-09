@@ -121,6 +121,45 @@ export function clearWeeks(d: Data, today: Iso, runs: Run[]): Iso[] {
   return out;
 }
 
+/** One weekend/week taken on, once it's over: clear, not this time, or
+ *  not all logged yet (it can still be filled in). */
+export interface SpanRecord {
+  first: Iso;
+  last: Iso;
+  state: 'clear' | 'not' | 'to-log';
+}
+
+/**
+ * Every weekend/week inside a run that has ended (its Sunday is past, or it's
+ * Sunday and it's already decided), newest first: the Challenges record. The
+ * current one is shown on its own card while it's under way.
+ */
+export function spanRecord(d: Data, today: Iso, runs: Run[], kind: 'weekend' | 'week'): SpanRecord[] {
+  const out: SpanRecord[] = [];
+  const len = kind === 'weekend' ? 2 : 6;
+  for (const r of runs) {
+    for (let first = r.from; addDays(first, len) <= today && (!r.to || addDays(first, len) <= r.to); first = addDays(first, 7)) {
+      const last = addDays(first, len);
+      let state: SpanRecord['state'] = 'clear';
+      for (let x = first; x <= last; x = addDays(x, 1)) {
+        const st = d.status(x);
+        if (st === 'drinking') {
+          state = 'not';
+          break;
+        }
+        if (st === null) state = 'to-log';
+      }
+      // Sunday itself, not logged yet: still the current one, not the record.
+      if (last === today && state === 'to-log') continue;
+      out.push({ first, last, state });
+    }
+  }
+  return out.reverse();
+}
+
+/** A chosen month that's over and settled (earned or ended): it moves to the record. */
+export const monthSettled = (c: MonthChallenge) => c.state === 'earned' || c.state === 'ended';
+
 export type SpanStatus =
   | { state: 'upcoming'; first: Iso; last: Iso }
   | { state: 'under-way'; first: Iso; last: Iso; toLog: number }

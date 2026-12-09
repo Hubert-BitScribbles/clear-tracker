@@ -67,7 +67,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Meilensteine halten fest, was Sie geschafft haben – sie sind keine Punktzahl. Ein erreichter Meilenstein bleibt erreicht, auch wenn Sie Ihr Vorhaben ändern. <strong>Als Nächstes</strong> zeigt die drei, denen Sie am nächsten sind; <strong>Erreicht</strong> listet sie nach Monat.</p>
-        <p><strong>Herausforderungen</strong> sind freiwillig und gelten ganz oder gar nicht. Ein alkoholfreies Wochenende oder eine alkoholfreie Woche beginnt wie ein Vorhaben: der laufende Zeitraum, wenn darin noch nichts eingetragen ist, sonst der nächste, und zählt erst ab dann. Ein gewählter alkoholfreier Monat braucht jeden Tag als alkoholfrei eingetragen; vergessene Tage lassen sich nachtragen, aber ein Tag mit Alkohol beendet ihn – still, ohne Meldung.</p>
+        <p><strong>Herausforderungen</strong> sind freiwillig und gelten ganz oder gar nicht. Ein alkoholfreies Wochenende oder eine alkoholfreie Woche beginnt wie ein Vorhaben: der laufende Zeitraum, wenn darin noch nichts eingetragen ist, sonst der nächste, und zählt erst ab dann. Ein gewählter alkoholfreier Monat braucht jeden Tag als alkoholfrei eingetragen; vergessene Tage lassen sich nachtragen, aber ein Tag mit Alkohol beendet ihn – still, ohne Meldung. <strong>Ihre Bilanz</strong> unten bewahrt jedes Wochenende, jede Woche und jeden Monat, den Sie sich vorgenommen haben, sobald er vorbei ist, ob alkoholfrei oder nicht, zusammengefasst in je einer Zeile.</p>
       </>
     ),
   },

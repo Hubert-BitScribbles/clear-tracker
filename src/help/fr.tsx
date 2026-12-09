@@ -71,7 +71,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     body: (
       <>
         <p>Les étapes gardent la trace de ce que vous avez accompli, ce n’est pas un score. Une étape obtenue le reste, même si vous changez d’intention. <strong>Prochaines étapes</strong> montre les trois dont vous êtes le plus proche{sp}; <strong>Obtenues</strong> les liste par mois.</p>
-        <p>Les <strong>défis</strong> sont facultatifs et c’est tout ou rien. {quebec ? 'Une fin de semaine' : 'Un week-end'} ou une semaine sans alcool commence comme une intention{sp}: la période en cours si rien n’y est encore noté, sinon la suivante, et ne compte qu’à partir de là. Un mois sans alcool choisi demande que chaque jour soit noté sans alcool{sp}; les jours oubliés peuvent être notés après coup, mais un jour avec alcool y met fin – discrètement, sans message.</p>
+        <p>Les <strong>défis</strong> sont facultatifs et c’est tout ou rien. {quebec ? 'Une fin de semaine' : 'Un week-end'} ou une semaine sans alcool commence comme une intention{sp}: la période en cours si rien n’y est encore noté, sinon la suivante, et ne compte qu’à partir de là. Un mois sans alcool choisi demande que chaque jour soit noté sans alcool{sp}; les jours oubliés peuvent être notés après coup, mais un jour avec alcool y met fin – discrètement, sans message. <strong>Votre historique</strong>, en bas, garde chaque week-end, semaine et mois que vous vous êtes fixé, une fois terminé, sans alcool ou non, replié en une ligne pour chacun.</p>
       </>
     ),
   },

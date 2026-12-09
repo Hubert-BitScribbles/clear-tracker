@@ -82,6 +82,17 @@ export function articles({ d, P }: HelpContext): Article[] {
     ),
   },
   {
+    id: 'nudges', title: 'Tägliche Erinnerungen', keywords: 'erinnerung mitteilung benachrichtigung täglich uhrzeit push überspringen reise ausschalten',
+    body: (
+      <>
+        <p>Eine Erinnerung ist eine tägliche Mitteilung zu einer Uhrzeit Ihrer Wahl; ein Tipp darauf öffnet Clear Tracker beim Eintragen. Schalten Sie Erinnerungen in den <Link to="/settings">Einstellungen</Link> unter „Erinnerung“ ein.{isIos(d) ? ' Auf iPhone und iPad funktionieren sie nur in Clear Tracker auf dem Home-Bildschirm.' : ''} Haben Sie den Tag schon eingetragen, entfällt die Erinnerung (das lässt sich ausschalten), und das Eintragen entfernt eine, die noch angezeigt wird.</p>
+        <p><strong>Was unser Server speichert:</strong> eine anonyme Push-Adresse für dieses Gerät, die Uhrzeit und Ihre Zeitzone (damit die Erinnerung auf Reisen und bei der Zeitumstellung der Uhr folgt). Nie Ihre Tage und nie den Text: Diesen schreibt Ihr Gerät. Um einen eingetragenen Tag zu überspringen, sagt die App dem Server „die nächste erst morgen“; der Server kann also erkennen, an welchen Tagen vor der Erinnerung eingetragen wurde, aber nichts darüber, wie sie waren. Apple, Google, Mozilla oder Microsoft stellen die Mitteilung zu und sehen, dass Clear Tracker eine gesendet hat.</p>
+        <p>Ist das Gerät nach der Uhrzeit länger als eine halbe Stunde aus oder nicht erreichbar, entfällt die Erinnerung dieses Tages, statt verspätet zu kommen. Erinnerungen enden, wenn Sie die App entfernen oder zwei Monate lang nicht öffnen. <strong>Erinnerungen ausschalten</strong> löscht, was der Server für dieses Gerät speichert.</p>
+        <p>Lieber ganz ohne Server? Die Einstellungen zeigen auch, wie Sie eine wiederkehrende Erinnerung in der Erinnerungen- oder Kalender-App Ihres Geräts einrichten.</p>
+      </>
+    ),
+  },
+  {
     id: 'install', title: 'Installieren und offline nutzen', keywords: 'home-bildschirm startbildschirm dock hinzufügen installieren offline safari chrome edge firefox android iphone mac speicher sieben tage update',
     body: (
       <>
@@ -112,7 +123,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     id: 'privacy', title: 'Datenschutz', keywords: 'daten privat konto cloud tracking werbung teilen dsgvo',
     body: (
       <>
-        <p>Alles, was Sie eintragen, bleibt auf diesem Gerät. Es gibt kein Konto und keine Cloud, und nichts wird an bitScribbles oder sonst jemanden gesendet. Es gibt keine Werbung.</p>
+        <p>Alles, was Sie eintragen, bleibt auf diesem Gerät. Es gibt kein Konto und keine Cloud, und nichts, was Sie eintragen, wird an bitScribbles oder sonst jemanden gesendet. Es gibt keine Werbung. Wenn Sie <Link to="/help?topic=nudges">tägliche Erinnerungen</Link> einschalten, speichert unser Server nur, was er zum Senden braucht.</p>
         <p>Backups sind verschlüsselt, und Sie entscheiden, wohin sie gehen. Wenn Sie uns per E-Mail Rückmeldung geben, erhält bitScribbles nur, was Sie schreiben – und bei einem Problembericht die technischen Angaben, die Sie vor dem Senden sehen und die nie Ihre Einträge enthalten.</p>
         <p>Die vollständige <a href={privacyUrl()} target="_blank" rel="noopener">Datenschutzerklärung</a> sagt dasselbe, etwas ausführlicher.</p>
       </>

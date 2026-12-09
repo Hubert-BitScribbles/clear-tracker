@@ -16,7 +16,7 @@
       <header>
         <a class="app" href="./"><img src="./favicon.png" alt="" width="32" height="32" /> Clear Tracker</a>
         <h1>Datenschutz</h1>
-        <p class="updated">Zuletzt aktualisiert am 8. Dezember 2026 · <a href="./privacy.html" hreflang="en" lang="en">English</a> · <a href="./privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
+        <p class="updated">Zuletzt aktualisiert am 9. Dezember 2026 · <a href="./privacy.html" hreflang="en" lang="en">English</a> · <a href="./privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
       </header>
 
       <section class="short">
@@ -24,6 +24,7 @@
         <p>
           Clear Tracker erhebt nichts über Sie. Es gibt kein Konto, keine Werbung, keine Analyse und kein Tracking.
           Was Sie eintragen, bleibt auf Ihrem Gerät und verlässt es nie, außer Sie nehmen es selbst irgendwohin mit.
+          Wenn Sie tägliche Erinnerungen einschalten, speichert unser Server nur, was er zum Senden braucht (unten).
         </p>
       </section>
 
@@ -42,6 +43,30 @@
         <p>
           Ein Backup ist eine Datei, die Sie selbst speichern, wo immer Sie möchten. Sie ist mit einer Passphrase
           Ihrer Wahl verschlüsselt, und ohne diese Passphrase kann niemand sie lesen – auch bitScribbles nicht.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tägliche Erinnerungen (nur wenn Sie sie einschalten)</h2>
+        <p>
+          Eine Erinnerung ist eine tägliche Mitteilung zu einer Uhrzeit Ihrer Wahl. Eine Web-App kann ihre
+          Mitteilungen nicht selbst planen, deshalb sendet sie der Server von bitScribbles. Für jedes Gerät mit
+          eingeschalteten Erinnerungen speichert er: eine anonyme Push-Adresse für dieses Gerät (ausgestellt von
+          Apple, Google, Mozilla oder Microsoft, deren Dienst die Mitteilung zustellt), die Uhrzeit, Ihre Zeitzone
+          und wann die nächste fällig ist. Ihre Tage und den Text der Erinnerung erhält er nie: Die Mitteilung
+          schreibt Ihr Gerät.
+        </p>
+        <p>
+          Ist „Eingetragene Tage überspringen“ eingeschaltet, teilt die App dem Server mit, wenn der heutige Tag
+          eingetragen ist, damit er die Erinnerung dieses Tages auslässt. Der Server kann also erkennen, an welchen
+          Tagen vor der Erinnerung eingetragen wurde, aber nichts darüber, wie sie waren. Wie jeder Server sieht er
+          auch die IP-Adresse jeder Anfrage; er hält sie nur in kurzlebigen Zählern gegen Missbrauch fest, wobei
+          die Netzwerkprotokolle des Hosters sie kurzzeitig erfassen können.
+        </p>
+        <p>
+          „Erinnerungen ausschalten“ löscht den Eintrag dieses Geräts. Er wird auch gelöscht, wenn Sie die App
+          entfernen oder zwei Monate lang nicht öffnen. Den Server betreibt bitScribbles bei Clever Cloud in
+          Frankreich.
         </p>
       </section>
 

@@ -16,7 +16,7 @@
       <header>
         <a class="app" href="./"><img src="./favicon.png" alt="" width="32" height="32" /> Clear Tracker</a>
         <h1>Privacy</h1>
-        <p class="updated">Last updated 8 December 2026 · <a href="./privacy-de.html" hreflang="de" lang="de">Deutsch</a> · <a href="./privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
+        <p class="updated">Last updated 9 December 2026 · <a href="./privacy-de.html" hreflang="de" lang="de">Deutsch</a> · <a href="./privacy-fr.html" hreflang="fr" lang="fr">Français</a></p>
       </header>
 
       <section class="short">
@@ -24,6 +24,7 @@
         <p>
           Clear Tracker doesn't collect anything about you. There's no account, no ads, no analytics and no
           tracking. What you log stays on your device and never leaves it unless you take it somewhere yourself.
+          If you turn on nudges, our server keeps only what it needs to send them (below).
         </p>
       </section>
 
@@ -41,6 +42,28 @@
         <p>
           A backup is a file you save yourself, wherever you choose. It's encrypted with a passphrase you choose,
           and without that passphrase nobody — bitScribbles included — can read it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Nudges (only if you turn them on)</h2>
+        <p>
+          Nudges are a daily notification at a time you choose. A web app can't schedule its own notifications, so
+          bitScribbles' server sends them. For each device with nudges on, it keeps: an anonymous push address for
+          that device (issued by Apple, Google, Mozilla or Microsoft, whose service delivers the notification), the
+          time, your time zone, and when the next one is due. It never receives your days or the words of the
+          nudge: your device writes the notification.
+        </p>
+        <p>
+          With "Skip days already checked in" on, the app tells the server when today is checked in, so it can
+          skip that day's nudge. The server can therefore tell which days were checked in before nudge time, but
+          nothing about how they went. Like any server, it also sees the IP address each request comes from; it
+          keeps it only in short-lived counts that stop abuse, though the host's network logs may record it
+          briefly.
+        </p>
+        <p>
+          Stop nudges deletes this device's entry. It's also deleted if you remove the app, or haven't opened it
+          in two months. The server is run by bitScribbles on Clever Cloud, in France.
         </p>
       </section>
 

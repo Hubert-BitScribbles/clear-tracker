@@ -4,6 +4,39 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.10.0 — 9 December 2026
+
+**Nudges: a daily notification, free and with no account.**
+
+- **Settings → Reminder → Daily nudge.** "Turn on nudges" asks to allow
+  notifications (only after the tap), then nudges come every day at 18:00
+  until changed: the time, the words (three discreet lines, none mentioning
+  drinking: "How was today?", "A moment to check in.", "Time for your
+  check-in."), and **Skip days already checked in** (on by default). **Stop
+  nudges** deletes the server's entry. The phone's own reminder steps fold
+  away below ("Or use your phone's own reminders"), open where nudges can't
+  work.
+- **Sent by Float** (bitScribbles' server, 0.5.0+) as a Web Push. The server
+  keeps a push address, the time and the time zone; the words stay on the
+  device, in Cache Storage (`ct-nudge`, never in a backup), and the service
+  worker (`public/nudge-sw.js`, imported by the generated `sw.js`) writes
+  the notification. Tapping it opens Check-in.
+- **Kept going quietly:** on opening (and coming back, at most every half
+  hour) the app renews the push address, time zone, today's skip and the
+  words in the current language; each nudge that arrives reports the
+  phone's time zone, so a traveller's nudges follow the local clock.
+  Checking in today moves today's nudge to tomorrow (with skip on) and
+  clears one still showing; un-logging today brings it back.
+- **iPhone and iPad:** only in the Home Screen app; a Safari tab says so and
+  links to how to add it. Notifications blocked: the card says where to
+  allow them. Erase all data stops nudges too.
+- **Privacy:** Help has a Nudges article (what the server keeps, what skip
+  tells it, half-hour expiry, two-month cleanup) and the Privacy article and
+  privacy pages (all three languages) say what changes when nudges are on.
+  The security policy allows `https://sync.bitscribbles.com`.
+- Help opens a second topic linked from inside Help (it opened only the
+  first before).
+
 ## 1.9.0 — 9 December 2026
 
 **New in this update, and backups every two weeks.**

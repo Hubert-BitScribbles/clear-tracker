@@ -18,10 +18,13 @@ import { RegionFields } from '../components/RegionFields';
 import './Settings.css';
 import { LANGUAGES, pickLanguage, rich, t, type Key } from '../i18n';
 import { chooseLanguage, LANGUAGE_KEY } from '../lib/language';
+import { NudgesCard } from '../components/NudgesCard';
+import { nudgeSupport, stop as stopNudges } from '../lib/nudges';
 
 // Port of the native app/(tabs)/settings.tsx, adapted for the web:
-// - Reminders: instructions for a repeating reminder in the phone's own
-//   Reminders app, with a link back (porting plan: no web notifications).
+// - Reminder: nudges (1.10.0), a daily notification from bitScribbles' Float
+//   server, and, folded below, instructions for a repeating reminder in the
+//   phone's own Reminders app, with a link back (no server at all).
 // - App lock: dropped (porting plan).
 // - Savings estimate: the baseline and price live here.
 // - Descriptions updated to match what high contrast and sounds now do.
@@ -198,7 +201,8 @@ export function Settings() {
       </section>
 
       <h2 className="sub-head st-sec">{t('settings.reminder')}</h2>
-      <ReminderCard />
+      <NudgesCard />
+      <OwnReminders />
 
       <h2 className="sub-head st-sec">{t('settings.data')}</h2>
       <section className="card st-card">
@@ -249,6 +253,7 @@ export function Settings() {
         danger
         onCancel={() => setEraseCount(null)}
         onConfirm={async () => {
+          await stopNudges().catch(() => {}); // nothing of this device's left on the server either
           await resetDatabase();
           setEraseCount(null);
           setNotice(t('settings.erased'));
@@ -257,6 +262,22 @@ export function Settings() {
         }}
       />
     </main>
+  );
+}
+
+/** The phone's own reminders, folded under nudges (open where nudges can't work). */
+function OwnReminders() {
+  const dev = useDevice();
+  const device = isIos(dev) || isAndroid(dev) ? t('reminder.phone') : t('reminder.computer');
+  const nudgesWork = nudgeSupport(dev) === 'ok';
+  return (
+    <details className="card st-card nd-other" open={!nudgesWork}>
+      <summary className="st-link">
+        <span className="st-label nd-other-label">{t('nudges.ownReminders', { device })}</span>
+        <span className="st-chevron" aria-hidden="true">›</span>
+      </summary>
+      <ReminderCard />
+    </details>
   );
 }
 

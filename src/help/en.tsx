@@ -83,6 +83,17 @@ export function articles({ d, P }: HelpContext): Article[] {
     ),
   },
   {
+    id: 'nudges', title: 'Nudges', keywords: 'reminder notification remind daily time alert push skip travel stop',
+    body: (
+      <>
+        <p>A nudge is a daily notification at a time you choose; tapping it opens Clear Tracker at Check-in. Turn nudges on in <Link to="/settings">Settings</Link>, under Reminder.{isIos(d) ? ' On iPhone and iPad they work only in Clear Tracker on your Home Screen.' : ''} If you've already checked in that day, the nudge is skipped (you can switch that off), and checking in clears one that's still showing.</p>
+        <p><strong>What our server keeps:</strong> an anonymous push address for this device, the time and your time zone (so the nudge follows the clock when you travel or the clocks change). Never your days, and never the words: this device writes the notification. To skip a day you've checked in, the app tells the server "next one tomorrow", so the server can tell which days were checked in before nudge time, nothing about how they went. Apple, Google, Mozilla or Microsoft deliver the push and see that Clear Tracker sent one.</p>
+        <p>If the device is off or out of reach for more than half an hour after nudge time, that day's nudge is dropped rather than arriving late. Nudges stop if you remove the app or haven't opened it in two months. <strong>Stop nudges</strong> deletes what the server keeps for this device.</p>
+        <p>Prefer no server at all? Settings also shows how to set a repeating reminder in your device's own Reminders or Calendar.</p>
+      </>
+    ),
+  },
+  {
     id: 'install', title: 'Installing and working offline', keywords: 'home screen dock add install offline safari chrome edge firefox android iphone mac storage seven days update',
     body: (
       <>
@@ -113,7 +124,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     id: 'privacy', title: 'Privacy', keywords: 'data private account cloud tracking ads share',
     body: (
       <>
-        <p>Everything you log stays on this device. There's no account and no cloud, and nothing is sent to bitScribbles or anyone else. There are no ads.</p>
+        <p>Everything you log stays on this device. There's no account and no cloud, and nothing you log is sent to bitScribbles or anyone else. There are no ads. If you turn on <Link to="/help?topic=nudges">nudges</Link>, our server keeps only what it needs to send them.</p>
         <p>Backups are encrypted, and you decide where they go. If you email feedback, bitScribbles receives only what you write — and, for a problem report, the technical details you can see before sending, which never include your record.</p>
         <p>The full <a href={privacyUrl()} target="_blank" rel="noopener">privacy statement</a> says the same, in a little more detail.</p>
       </>

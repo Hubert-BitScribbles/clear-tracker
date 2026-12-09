@@ -86,6 +86,17 @@ export function articles({ d, P }: HelpContext): Article[] {
     ),
   },
   {
+    id: 'nudges', title: 'Rappels quotidiens', keywords: 'rappel notification quotidien heure alerte push sauter voyage désactiver',
+    body: (
+      <>
+        <p>Un rappel est une notification quotidienne, à l’heure de votre choix ; la toucher ouvre Clear Tracker sur la page du jour. Activez les rappels dans les <Link to="/settings">Réglages</Link>, sous Rappel.{isIos(d) ? ' Sur iPhone et iPad, ils ne fonctionnent que dans Clear Tracker sur l’écran d’accueil.' : ''} Si vous avez déjà noté la journée, le rappel est sauté (vous pouvez désactiver cette option), et noter la journée efface un rappel encore affiché.</p>
+        <p><strong>Ce que notre serveur garde :</strong> une adresse push anonyme pour cet appareil, l’heure et votre fuseau horaire (pour que le rappel suive l’horloge en voyage ou au changement d’heure). Jamais vos journées, ni le texte : c’est cet appareil qui écrit la notification. Pour sauter un jour déjà noté, l’app dit au serveur « le prochain demain » ; le serveur peut donc savoir quels jours ont été notés avant l’heure du rappel, mais rien de leur contenu. Apple, Google, Mozilla ou Microsoft livrent la notification et voient que Clear Tracker en a envoyé une.</p>
+        <p>Si l’appareil est éteint ou injoignable plus d’une demi-heure après l’heure du rappel, celui du jour est abandonné plutôt que d’arriver en retard. Les rappels s’arrêtent si vous supprimez l’app ou ne l’ouvrez pas pendant deux mois. <strong>Désactiver les rappels</strong> efface ce que le serveur garde pour cet appareil.</p>
+        <p>Vous préférez vous passer de serveur ? Les Réglages expliquent aussi comment créer un rappel récurrent dans l’app Rappels ou Calendrier de votre appareil.</p>
+      </>
+    ),
+  },
+  {
     id: 'install', title: 'Installer et utiliser hors ligne', keywords: 'écran d’accueil dock ajouter installer hors ligne safari chrome edge firefox android iphone mac stockage sept jours mise à jour',
     body: (
       <>
@@ -116,7 +127,7 @@ export function articles({ d, P }: HelpContext): Article[] {
     id: 'privacy', title: 'Confidentialité', keywords: 'données privé compte cloud pistage publicité partager rgpd',
     body: (
       <>
-        <p>Tout ce que vous notez reste sur cet appareil. Il n’y a ni compte ni cloud, et rien n’est envoyé à bitScribbles ni à personne. Il n’y a pas de publicité.</p>
+        <p>Tout ce que vous notez reste sur cet appareil. Il n’y a ni compte ni cloud, et rien de ce que vous notez n’est envoyé à bitScribbles ni à personne. Il n’y a pas de publicité. Si vous activez les <Link to="/help?topic=nudges">rappels quotidiens</Link>, notre serveur ne garde que ce qu’il faut pour les envoyer.</p>
         <p>Les sauvegardes sont chiffrées, et vous décidez où elles vont. Si vous nous écrivez, bitScribbles ne reçoit que ce que vous écrivez – et, pour un signalement de problème, les détails techniques que vous voyez avant l’envoi, qui n’incluent jamais votre suivi.</p>
         <p>La <a href={privacyUrl()} target="_blank" rel="noopener">politique de confidentialité</a> complète dit la même chose, un peu plus en détail.</p>
       </>

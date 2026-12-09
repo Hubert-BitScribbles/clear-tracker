@@ -107,6 +107,12 @@ export async function cycleDay(entryDateIso: string, _shown?: DayLevel | null): 
   return next;
 }
 
+/** Is that day logged (any level)? */
+export async function isDayLogged(entryDateIso: string): Promise<boolean> {
+  await initDatabase();
+  return (await db.day_entries.where('entry_date').equals(entryDateIso).count()) > 0;
+}
+
 export async function getEntriesForMonth(year: number, month: number) {
   return C.entriesForMonth(await data(), year, month);
 }

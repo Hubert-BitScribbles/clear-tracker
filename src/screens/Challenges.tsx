@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 import { HelpLinks } from '../components/HelpLink';
 import { MilestonesNav } from '../components/SegmentNav';
 import { TierBadges } from '../components/TierBadges';
-import { getChallengeStatus, setChallengeOn, setChallenges, tiersFrom, WEEK_TIERS, WEEKEND_TIERS } from '../data/database';
+import { getChallengeStatus, monthSettled, setChallengeOn, setChallenges, tiersFrom, WEEK_TIERS, WEEKEND_TIERS, type SpanRecord } from '../data/database';
 import { addDays, mondayOf, todayIso } from '../data/dates';
-import { dayText, monthStatusText, monthTitle, spanStatusText } from '../lib/challengeText';
+import { dayText, monthStatusText, monthTitle, spanStatusText, spanText } from '../lib/challengeText';
 import './Milestones.css';
 import './Challenges.css';
 import { rich, t, type Key } from '../i18n';
@@ -32,6 +32,31 @@ export function Challenges() {
   // This month only while none of its days is logged (monthOptions), then the next twelve.
   const options = st.monthOptions.map((ym) => ({ ym, label: monthYear(Number(ym.slice(5, 7)), Number(ym.slice(0, 4))) }));
   const available = options.filter((o) => !st.settings.months.includes(o.ym));
+  // Months that are over and settled move to the record (and can't be removed).
+  const activeMonths = st.months.filter((c) => !monthSettled(c));
+  const pastMonths = st.months.filter(monthSettled).reverse();
+
+  /** One kind in the record: "Clear weekends · 6 of 9 clear", opening to every one, newest first. */
+  const recordGroup = (id: string, label: string, rows: { key: string; when: string; state: SpanRecord['state'] }[]) =>
+    rows.length > 0 && (
+      <details className="ch-rec" key={id}>
+        <summary>
+          <span className="ch-rec-label">{label}</span>
+          <span className="ch-rec-count">{t('challenges.recordCount', { n: rows.filter((r) => r.state === 'clear').length, total: rows.length })}</span>
+        </summary>
+        <ul className="ch-rec-list">
+          {rows.map((r) => (
+            <li key={r.key} className={`ch-rec-row ch-rec-${r.state}`}>
+              <span>{r.when}</span>
+              <span className="ch-rec-state">{t(`challenges.rec.${r.state}` as Key)}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  const spans = (kind: 'weekend' | 'week') =>
+    st.record[kind].map((r) => ({ key: r.first, when: spanText(r.first, r.last), state: r.state }));
+  const hasRecord = st.record.weekend.length + st.record.week.length + pastMonths.length > 0;
 
   /** "Starts this Friday, Oct 2" / "Starts next Monday, Oct 5 — this week already has logged days" */
   const startsText = (kind: 'weekend' | 'week', start: string) => {
@@ -115,7 +140,7 @@ export function Challenges() {
             <p className="ch-sub">{t('challenges.monthSub')}</p>
           </div>
         </div>
-        {st.months.map((c) => (
+        {activeMonths.map((c) => (
           <div key={c.ym} className="ch-row">
             <div className="ch-row-text">
               <span className="ch-month">{monthTitle(c.ym)}</span>
@@ -154,6 +179,20 @@ export function Challenges() {
           </div>
         )}
       </section>
+
+      {hasRecord && (
+        <section className="card ch-card" aria-labelledby="ch-record">
+          <div className="ch-row">
+            <div className="ch-row-text">
+              <h2 id="ch-record" className="ch-label">{t('challenges.record')}</h2>
+              <p className="ch-sub">{t('challenges.recordSub')}</p>
+            </div>
+          </div>
+          {recordGroup('weekend', t('challenges.label.weekend'), spans('weekend'))}
+          {recordGroup('week', t('challenges.label.week'), spans('week'))}
+          {recordGroup('month', t('challenges.recordMonths'), pastMonths.map((c) => ({ key: c.ym, when: monthYear(Number(c.ym.slice(5, 7)), Number(c.ym.slice(0, 4))), state: c.state === 'earned' ? 'clear' : 'not' })))}
+        </section>
+      )}
       <HelpLinks topic="milestones">{t('challenges.howTheyWork')}</HelpLinks>
     </main>
   );

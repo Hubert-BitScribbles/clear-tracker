@@ -5,7 +5,7 @@
 .ch-row + .ch-row { border-top: var(--card-border) solid var(--border); }
 .ch-row-text { flex: 1; min-width: 0; }
 .ch-label { font-family: var(--font-ui); font-weight: 700; font-size: calc(14 * var(--t)); color: var(--on-card-primary); }
-.ch-sub { font-size: calc(12 * var(--t)); margin-top: 2px; color: var(--on-card-muted); }
+.ch-sub { font-size: calc(12 * var(--t)); line-height: calc(17 * var(--t)); margin-top: 2px; color: var(--on-card-muted); }
 .ch-empty { padding: 14px 14px 0; }
 .ch-remove { font: inherit; font-size: calc(12 * var(--t)); font-weight: 600; background: none; border: 0; color: var(--danger); cursor: pointer; padding: 12px 0; margin: -6px 0; min-height: 44px; }
 .ch-select {
@@ -17,7 +17,7 @@
 .ch-add-label { flex-basis: 100%; }
 .ch-add .ch-select { min-width: 0; flex: 1 1 140px; }
 .ch-add-btn { min-height: 44px; border-radius: 10px; padding: 0 18px; }
-.ch-label { margin: 0; }
+.ch-label { margin: 0; line-height: calc(20 * var(--t)); }
 h2.ch-label { font-size: calc(14 * var(--t)); }
 .ch-month { font-family: var(--font-ui); font-weight: 700; font-size: calc(13 * var(--t)); color: var(--on-card-primary); }
 .ch-detail { padding: 0 14px 12px; margin-top: -4px; }
@@ -25,3 +25,17 @@ h2.ch-label { font-size: calc(14 * var(--t)); }
 .ch-now { font-weight: 600; color: var(--on-card-primary); }
 .ch-badges { padding: 0 10px 2px; }
 .ch-badges .badge { box-shadow: none; border: var(--card-border) solid var(--border); }
+/* The record: one line per kind, opening to every weekend, week or month taken on. */
+.ch-rec { border-top: var(--card-border) solid var(--border); }
+.ch-rec summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 44px;
+}
+.ch-rec summary::-webkit-details-marker { display: none; }
+.ch-rec summary::after { content: '›'; color: var(--on-card-muted); transition: transform 150ms; }
+.ch-rec[open] summary::after { transform: rotate(90deg); }
+.ch-rec-label { flex: 1; font-family: var(--font-ui); font-weight: 700; font-size: calc(13 * var(--t)); color: var(--on-card-primary); }
+.ch-rec-count { font-size: calc(12 * var(--t)); color: var(--on-card-secondary); }
+.ch-rec-list { list-style: none; margin: 0; padding: 0 14px 10px; max-height: calc(280 * var(--t)); overflow-y: auto; }
+.ch-rec-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: calc(12 * var(--t)); color: var(--on-card-secondary); }
+.ch-rec-state { color: var(--on-card-muted); }
+.ch-rec-clear .ch-rec-state { color: var(--primary-text); font-weight: 600; }

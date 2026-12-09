@@ -10,6 +10,10 @@
 .seg-nav-item {
   padding: 12px 6px 7px; margin: -6px -6px 0; min-width: 44px; text-align: center; text-decoration: none; border-bottom: 2px solid transparent;
   font-family: var(--font-ui); font-weight: 700; font-size: calc(15 * var(--t)); color: var(--text-muted);
+  /* A whole number of pixels (1.8.1): with the font's own line height the head
+     ended half a pixel down, and on iPhone the hairline top of the first card
+     under it could vanish. */
+  line-height: calc(23 * var(--t));
 }
 /* The line sits under the word, not the wider tap area. */
 .seg-nav-item[aria-current='page'] {

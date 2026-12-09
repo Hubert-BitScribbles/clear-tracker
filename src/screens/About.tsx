@@ -46,6 +46,7 @@ export function About() {
         <img src={iconUrl} alt="" width="48" height="48" className="ab-icon" />
         <p className="ab-name">Clear Tracker</p>
         <p className="ab-version">{t('about.version', { version: __APP_VERSION__ })}</p>
+        <Link className="ab-whats-new" to="/whats-new">{t('whatsNew.link')}</Link>
       </div>
 
       {/* The brand keeps its casing inside the capitalised heading style. */}

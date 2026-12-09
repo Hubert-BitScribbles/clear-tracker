@@ -77,7 +77,7 @@ export function articles({ d, P }: HelpContext): Article[] {
       <>
         <p>Ihre Einträge gibt es nur in diesem Browser; ein Backup ist daher die einzige Kopie an einem anderen Ort. <strong>Sichern</strong> erstellt eine verschlüsselte Datei mit Ihren Tagen, Vorhaben und Einstellungen, und Sie wählen, wo Sie sie aufbewahren – {P === 'ios' ? 'Dateien, iCloud Drive oder ein anderes Gerät' : P === 'android' ? 'Google Drive, Dateien oder per E-Mail an sich selbst' : 'Ihr Browser fragt, wo sie gespeichert werden soll, oder legt sie unter Downloads ab'}.</p>
         <p>Ihre Passphrase braucht mindestens 8 Zeichen und lässt sich nicht wiederherstellen: Ohne sie kann das Backup nicht geöffnet werden. Bewahren Sie sie sicher auf.</p>
-        <p><strong>Wiederherstellen</strong> ersetzt alles auf diesem Gerät durch den Inhalt des Backups, nachdem es Ihnen gezeigt hat, was darin ist. Der Check-in erinnert Sie 30 Tage nach Ihrem letzten Backup an ein neues.</p>
+        <p><strong>Wiederherstellen</strong> ersetzt alles auf diesem Gerät durch den Inhalt des Backups, nachdem es Ihnen gezeigt hat, was darin ist. Der Check-in erinnert Sie alle zwei Wochen an ein neues Backup.</p>
       </>
     ),
   },
@@ -104,7 +104,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <p>Weil die installierte App eigene Einträge hat, wandern im Browser eingetragene Tage nicht von selbst hinüber: Sichern Sie im einen und stellen Sie im anderen wieder her.{isIos(d) ? ' App nicht gefunden? Wischen Sie auf dem Home-Bildschirm von der Mitte nach unten und suchen Sie nach „Clear Tracker“.' : ' Nicht gefunden? Suchen Sie mit Spotlight nach „Clear Tracker“.'}</p>
         )}
         <p><strong>Andere Geräte:</strong> iPhone und iPad – Teilen (in Safari auf dem iPhone unter ≡ links in der Adressleiste, in iOS 26 unter ⋯), dann alle Aktionen anzeigen und Zum Home-Bildschirm (in jedem Browser; die App auf dem Home-Bildschirm hat eigene Einträge). Android – im ⋮-Menü von Chrome „App installieren“. Mac mit Safari – Ablage → Zum Dock hinzufügen (eigene Einträge). Chrome oder Edge auf einem Computer – Installieren, über die Adressleiste oder das Menü (dieselben Einträge wie im Browser). Jedes Gerät hat eigene Einträge.</p>
-        <p>Updates kommen automatisch; die neue Version sehen Sie eventuell beim nächsten Öffnen der App.</p>
+        <p>Updates kommen automatisch; die neue Version sehen Sie eventuell beim nächsten Öffnen der App. Bringt ein Update etwas Neues, sagt der Check-in es einmal, und „Über“ → „Neuigkeiten“ listet die letzten Änderungen.</p>
       </>
     ),
   },

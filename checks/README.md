@@ -55,6 +55,8 @@ Both load test data from `test/helpers.ts`, so they never touch real data.
 - `python3 checks/report_trends.py` — reports: section order, and the
   month-by-month trends (off until ticked, both charts, a year report, 320 px,
   one month logged).
+- `python3 checks/whats_new.py` — the update note once on Check-in, one note at
+  a time, What's new, the About link, backup reminder at two weeks.
 - `python3 checks/challenge_record.py` — Challenges' record: past months move
   into it, one folded line per kind, newest first, axe, German and French.
 - `python3 checks/report_pdf.py` — Save as PDF: the download's discreet name,

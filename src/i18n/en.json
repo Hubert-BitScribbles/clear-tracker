@@ -443,7 +443,7 @@
   "onboarding.practiceNotLogged": "Not logged",
   "onboarding.practiceNotLoggedSpoken": "not logged",
   "onboarding.practiceTry": "Tap the day to try it",
-  "onboarding.privacyBackUp": "<b>Back up now and then.</b> Settings can make an encrypted backup, protected by a passphrase you choose, to keep wherever you like. Check-in reminds you after 30 days.",
+  "onboarding.privacyBackUp": "<b>Back up now and then.</b> Settings can make an encrypted backup, protected by a passphrase you choose, to keep wherever you like. Check-in reminds you every two weeks.",
   "onboarding.privacyInBrowser": ", in this browser",
   "onboarding.privacyNoAccount": "<b>No account, no cloud.</b> Nothing you log is sent to bitScribbles or anyone else, and there are no ads.",
   "onboarding.privacyOnlyHere": "<b>Only here.</b> Your days are stored on this device{{where}}. Clearing its website data, or losing the device, loses them.",
@@ -977,5 +977,18 @@
   "week.labelUnlogged": "Week of {{date}}: nothing logged",
   "week.label_one": "Week of {{date}}: {{count}} of {{target}} clear days, {{alignment}}",
   "week.label_other": "Week of {{date}}: {{count}} of {{target}} clear days, {{alignment}}",
-  "week.monthSum": "{{met}} of {{total}}"
+  "week.monthSum": "{{met}} of {{total}}",
+  "whatsNew.intro": "What changed in recent updates. Clear Tracker updates itself; your days stay as they are.",
+  "whatsNew.link": "What's new",
+  "whatsNew.noteDismiss": "Got it",
+  "whatsNew.noteSee": "See what's new",
+  "whatsNew.noteText": "Clear Tracker was updated to {{version}}.",
+  "whatsNew.title": "What's new",
+  "whatsNew.v1_7_0.layout": "Settings is the gear and Help is the ?, at the top of every page.",
+  "whatsNew.v1_7_0.support": "Help lines and programmes have their own tab: Support.",
+  "whatsNew.v1_8_0.pdf": "Save a month or year in review as a PDF, made on your device, to keep, print or share.",
+  "whatsNew.v1_8_1.record": "Challenges keeps a record of every weekend, week and month you took on, clear or not, at the bottom of the page.",
+  "whatsNew.v1_9_0.backup": "Check-in now reminds you to back up every two weeks, instead of every 30 days.",
+  "whatsNew.v1_9_0.note": "After an update, a note like this one says what changed. You'll find the whole list under About.",
+  "whatsNew.version": "Version {{version}}"
 }

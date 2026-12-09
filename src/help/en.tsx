@@ -78,7 +78,7 @@ export function articles({ d, P }: HelpContext): Article[] {
       <>
         <p>Your record lives only in this browser, so a backup is the only copy anywhere else. <strong>Back up</strong> creates an encrypted file of your days, intentions and settings, and you choose where to keep it — {P === 'ios' ? 'Files, iCloud Drive, or another device' : P === 'android' ? 'Google Drive, Files, or email it to yourself' : 'your browser asks where to save it, or puts it in Downloads'}.</p>
         <p>Your passphrase needs at least 8 characters, and can't be recovered: without it, the backup can't be opened. Keep it somewhere safe.</p>
-        <p><strong>Restore</strong> replaces everything on this device with the backup's contents, after showing you what's in it. Check-in reminds you to back up 30 days after your last backup.</p>
+        <p><strong>Restore</strong> replaces everything on this device with the backup's contents, after showing you what's in it. Check-in reminds you to back up every two weeks.</p>
       </>
     ),
   },
@@ -105,7 +105,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <p>Because the installed app has its own record, days logged in the browser don't move across by themselves: back up in one and restore in the other.{isIos(d) ? ' Can’t find the app? Swipe down from the middle of the Home Screen and search for “Clear Tracker”.' : ' Can’t find it? Search for “Clear Tracker” with Spotlight.'}</p>
         )}
         <p><strong>Other devices:</strong> iPhone and iPad — Share (in Safari on iPhone, under ≡ at the left of the address bar, or ⋯ in iOS 26), then View More and Add to Home Screen (in any browser; the Home Screen app keeps its own record). Android — Chrome's ⋮ menu, Install app. Mac with Safari — File → Add to Dock (its own record). Chrome or Edge on a computer — Install, from the address bar or menu (same record as the browser). Each device keeps its own record.</p>
-        <p>Updates arrive automatically; you may see the new version the next time you open the app.</p>
+        <p>Updates arrive automatically; you may see the new version the next time you open the app. When an update brings something new, Check-in says so once, and About → What's new lists recent changes.</p>
       </>
     ),
   },

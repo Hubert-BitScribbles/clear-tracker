@@ -18,6 +18,7 @@ import './Onboarding.css';
 import { rich, t } from '../i18n';
 import { monthYear } from '../i18n/format';
 import { LocaleFields } from '../components/LocaleFields';
+import { SEEN_KEY } from '../data/whatsNew';
 
 // Started as a port of the native app/onboarding.tsx (welcome, intention,
 // data), extended for the web:
@@ -91,6 +92,7 @@ export function Onboarding() {
     await setSetting('audio_cues_enabled', audioCues ? 'true' : 'false');
     await setSetting('region', JSON.stringify(region));
     setMoneyCountry(region.country);
+    await setSetting(SEEN_KEY, __APP_VERSION__); // a new start has nothing to catch up on
     await setSetting('onboarding_complete', 'true');
     await persist;
     navigate('/', { replace: true });

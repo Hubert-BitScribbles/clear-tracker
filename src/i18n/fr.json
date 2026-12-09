@@ -443,7 +443,7 @@
   "onboarding.practiceNotLogged": "Non noté",
   "onboarding.practiceNotLoggedSpoken": "non noté",
   "onboarding.practiceTry": "Touchez le jour pour essayer",
-  "onboarding.privacyBackUp": "<b>Sauvegardez de temps en temps.</b> Les Réglages peuvent créer une sauvegarde chiffrée, protégée par une phrase secrète de votre choix, à garder où vous voulez. Le Journal vous le rappelle après 30 jours.",
+  "onboarding.privacyBackUp": "<b>Sauvegardez de temps en temps.</b> Les Réglages peuvent créer une sauvegarde chiffrée, protégée par une phrase secrète de votre choix, à garder où vous voulez. Le Journal vous le rappelle toutes les deux semaines.",
   "onboarding.privacyInBrowser": ", dans ce navigateur",
   "onboarding.privacyNoAccount": "<b>Pas de compte, pas de cloud.</b> Rien de ce que vous notez n’est envoyé à bitScribbles ni à personne, et il n’y a pas de publicité.",
   "onboarding.privacyOnlyHere": "<b>Ici seulement.</b> Vos jours sont stockés sur cet appareil{{where}}. Effacer les données du site, ou perdre l’appareil, les fait disparaître.",
@@ -977,5 +977,18 @@
   "week.labelUnlogged": "Semaine du {{date}} : rien de noté",
   "week.label_one": "Semaine du {{date}} : {{count}} jour sans alcool sur {{target}}, {{alignment}}",
   "week.label_other": "Semaine du {{date}} : {{count}} jours sans alcool sur {{target}}, {{alignment}}",
-  "week.monthSum": "{{met}} sur {{total}}"
+  "week.monthSum": "{{met}} sur {{total}}",
+  "whatsNew.intro": "Ce qui a changé avec les dernières mises à jour. Clear Tracker se met à jour tout seul ; vos jours restent tels quels.",
+  "whatsNew.link": "Nouveautés",
+  "whatsNew.noteDismiss": "Compris",
+  "whatsNew.noteSee": "Voir les nouveautés",
+  "whatsNew.noteText": "Clear Tracker a été mis à jour vers la version {{version}}.",
+  "whatsNew.title": "Nouveautés",
+  "whatsNew.v1_7_0.layout": "Les Réglages sont la roue dentée et l’Aide le ?, en haut de chaque page.",
+  "whatsNew.v1_7_0.support": "Les lignes d’écoute et les programmes ont leur propre onglet : Soutien.",
+  "whatsNew.v1_8_0.pdf": "Enregistrez le bilan d’un mois ou d’une année en PDF, créé sur votre appareil, pour le garder, l’imprimer ou le partager.",
+  "whatsNew.v1_8_1.record": "Les Défis gardent, en bas de la page, l’historique de chaque week-end, semaine et mois que vous vous êtes fixé, sans alcool ou non.",
+  "whatsNew.v1_9_0.backup": "Le Journal vous rappelle désormais de sauvegarder toutes les deux semaines, au lieu de tous les 30 jours.",
+  "whatsNew.v1_9_0.note": "Après une mise à jour, une note comme celle-ci dit ce qui a changé. La liste complète se trouve dans À propos.",
+  "whatsNew.version": "Version {{version}}"
 }

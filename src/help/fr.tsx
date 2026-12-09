@@ -81,7 +81,7 @@ export function articles({ d, P }: HelpContext): Article[] {
       <>
         <p>Votre suivi n’existe que dans ce navigateur{sp}: une sauvegarde en est donc la seule copie ailleurs. <strong>Sauvegarder</strong> crée un fichier chiffré de vos jours, intentions et réglages, et vous choisissez où le garder – {P === 'ios' ? 'Fichiers, iCloud Drive ou un autre appareil' : P === 'android' ? `Google Drive, Fichiers, ou par ${quebec ? 'courriel' : 'e-mail'} à vous-même` : 'votre navigateur demande où l’enregistrer, ou le place dans Téléchargements'}.</p>
         <p>Votre phrase secrète doit compter au moins 8 caractères et ne peut pas être récupérée{sp}: sans elle, la sauvegarde ne peut pas être ouverte. Conservez-la en lieu sûr.</p>
-        <p><strong>Restaurer</strong> remplace tout ce qui se trouve sur cet appareil par le contenu de la sauvegarde, après vous avoir montré ce qu’elle contient. Le Journal vous rappelle de sauvegarder 30 jours après votre dernière sauvegarde.</p>
+        <p><strong>Restaurer</strong> remplace tout ce qui se trouve sur cet appareil par le contenu de la sauvegarde, après vous avoir montré ce qu’elle contient. Le Journal vous rappelle de sauvegarder toutes les deux semaines.</p>
       </>
     ),
   },
@@ -108,7 +108,7 @@ export function articles({ d, P }: HelpContext): Article[] {
           <p>Comme l’app installée a son propre suivi, les jours notés dans le navigateur ne la suivent pas d’eux-mêmes{sp}: sauvegardez dans l’un et restaurez dans l’autre.{isIos(d) ? ' Vous ne trouvez pas l’app ? Balayez vers le bas depuis le milieu de l’écran d’accueil et cherchez « Clear Tracker ».' : ' Vous ne la trouvez pas ? Cherchez « Clear Tracker » avec Spotlight.'}</p>
         )}
         <p><strong>Autres appareils{sp}:</strong> iPhone et iPad – Partager (dans Safari sur iPhone, sous ≡ à gauche de la barre d’adresse, ou sous ⋯ dans iOS 26), puis afficher toutes les actions et Sur l’écran d’accueil (dans n’importe quel navigateur{sp}; l’app de l’écran d’accueil a son propre suivi). Android – menu ⋮ de Chrome, Installer l’application. Mac avec Safari – Fichier → Ajouter au Dock (son propre suivi). Chrome ou Edge sur un ordinateur – Installer, depuis la barre d’adresse ou le menu (le même suivi que le navigateur). Chaque appareil a son propre suivi.</p>
-        <p>Les mises à jour arrivent automatiquement{sp}; vous verrez peut-être la nouvelle version à la prochaine ouverture de l’app.</p>
+        <p>Les mises à jour arrivent automatiquement{sp}; vous verrez peut-être la nouvelle version à la prochaine ouverture de l’app. Quand une mise à jour apporte du nouveau, le Journal le dit une fois, et À propos → Nouveautés liste les derniers changements.</p>
       </>
     ),
   },

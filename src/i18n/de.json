@@ -443,7 +443,7 @@
   "onboarding.practiceNotLogged": "Nicht eingetragen",
   "onboarding.practiceNotLoggedSpoken": "nicht eingetragen",
   "onboarding.practiceTry": "Tippen Sie auf den Tag, um es auszuprobieren",
-  "onboarding.privacyBackUp": "<b>Ab und zu sichern.</b> In den Einstellungen können Sie ein verschlüsseltes Backup erstellen, geschützt durch eine Passphrase Ihrer Wahl, und es aufbewahren, wo Sie möchten. Der Check-in erinnert Sie nach 30 Tagen.",
+  "onboarding.privacyBackUp": "<b>Ab und zu sichern.</b> In den Einstellungen können Sie ein verschlüsseltes Backup erstellen, geschützt durch eine Passphrase Ihrer Wahl, und es aufbewahren, wo Sie möchten. Der Check-in erinnert Sie alle zwei Wochen.",
   "onboarding.privacyInBrowser": ", in diesem Browser",
   "onboarding.privacyNoAccount": "<b>Kein Konto, keine Cloud.</b> Nichts, was Sie eintragen, wird an bitScribbles oder sonst jemanden gesendet, und es gibt keine Werbung.",
   "onboarding.privacyOnlyHere": "<b>Nur hier.</b> Ihre Tage werden auf diesem Gerät gespeichert{{where}}. Wenn Sie die Websitedaten löschen oder das Gerät verlieren, sind sie weg.",
@@ -977,5 +977,18 @@
   "week.labelUnlogged": "Woche vom {{date}}: nichts eingetragen",
   "week.label_one": "Woche vom {{date}}: {{count}} von {{target}} alkoholfreien Tagen, {{alignment}}",
   "week.label_other": "Woche vom {{date}}: {{count}} von {{target}} alkoholfreien Tagen, {{alignment}}",
-  "week.monthSum": "{{met}} von {{total}}"
+  "week.monthSum": "{{met}} von {{total}}",
+  "whatsNew.intro": "Was sich mit den letzten Updates geändert hat. Clear Tracker aktualisiert sich selbst; Ihre Tage bleiben, wie sie sind.",
+  "whatsNew.link": "Neuigkeiten",
+  "whatsNew.noteDismiss": "Verstanden",
+  "whatsNew.noteSee": "Neuigkeiten ansehen",
+  "whatsNew.noteText": "Clear Tracker wurde auf {{version}} aktualisiert.",
+  "whatsNew.title": "Neuigkeiten",
+  "whatsNew.v1_7_0.layout": "Die Einstellungen sind das Zahnrad und die Hilfe das ?, oben auf jeder Seite.",
+  "whatsNew.v1_7_0.support": "Hilfetelefone und Programme haben einen eigenen Tab: Hilfsangebote.",
+  "whatsNew.v1_8_0.pdf": "Sichern Sie einen Monats- oder Jahresrückblick als PDF, auf Ihrem Gerät erstellt, zum Aufheben, Drucken oder Teilen.",
+  "whatsNew.v1_8_1.record": "Die Herausforderungen führen unten auf der Seite eine Bilanz über jedes Wochenende, jede Woche und jeden Monat, den Sie sich vorgenommen haben, ob alkoholfrei oder nicht.",
+  "whatsNew.v1_9_0.backup": "Der Check-in erinnert Sie jetzt alle zwei Wochen an ein Backup statt alle 30 Tage.",
+  "whatsNew.v1_9_0.note": "Nach einem Update sagt ein Hinweis wie dieser, was sich geändert hat. Die ganze Liste finden Sie unter „Über“.",
+  "whatsNew.version": "Version {{version}}"
 }

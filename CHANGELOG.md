@@ -16,6 +16,11 @@ on the branch, before merging.
   nudges** deletes the server's entry. The phone's own reminder steps fold
   away below ("Or use your phone's own reminders"), open where nudges can't
   work.
+- **Settings regrouped:** Appearance and sound, Language and region,
+  Milestones, Savings estimate, Reminder, Keeping your data (this device +
+  backups), Erase. Fewer one-card sections.
+- **Nudge time picker** saves when it closes, not on every turn of the
+  wheel, so the iPhone picker no longer closes mid-change.
 - **Sent by Float** (bitScribbles' server, 0.5.0+) as a Web Push. The server
   keeps a push address, the time and the time zone; the words stay on the
   device, in Cache Storage (`ct-nudge`, never in a backup), and the service

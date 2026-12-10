@@ -37,6 +37,16 @@ export function NudgesCard() {
   const [state, setState] = useState<NudgeState | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [draftTime, setDraftTime] = useState<string | null>(null);
+
+  function commitTime() {
+    const time = draftTime;
+    setDraftTime(null);
+    if (!state || !time || !/^\d{2}:\d{2}$/.test(time) || time === state.time) return;
+    // Shown at once; the card follows the saved state when the server answers.
+    setState({ ...state, time });
+    void act(() => change({ time }, todayLogged)).then(() => readNudge().then(setState));
+  }
 
   useEffect(() => {
     const load = () => readNudge().then(setState);
@@ -125,11 +135,14 @@ export function NudgesCard() {
         <input
           className="nd-input"
           type="time"
-          value={state.time}
-          disabled={busy}
-          onChange={(e) => {
-            const time = e.target.value;
-            if (/^\d{2}:\d{2}$/.test(time) && time !== state.time) void act(() => change({ time }, todayLogged));
+          value={draftTime ?? state.time}
+          // Spinning the time wheel changes the value many times: keep it
+          // here and save once the picker is closed (on iPhone, saving while
+          // it was open closed it after each turn).
+          onChange={(e) => setDraftTime(e.target.value)}
+          onBlur={commitTime}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') commitTime();
           }}
         />
       </label>

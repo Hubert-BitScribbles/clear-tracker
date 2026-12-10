@@ -103,7 +103,10 @@ with sync_playwright() as p:
         check('axe on the nudges card: no violations', not bad, bad)
         # Changing the time, the words, the skip switch.
         calls.clear()
-        pg.locator('input[type=time]').fill('20:30'); pg.wait_for_timeout(700)
+        tm=pg.locator('input[type=time]')
+        tm.fill('19:15'); pg.wait_for_timeout(300); tm.fill('20:30'); pg.wait_for_timeout(300)
+        check('changing the time: nothing saved while the picker is open', not calls, calls)
+        tm.blur(); pg.wait_for_timeout(700)
         check('a new time: one PUT with the time, nothing else', [(c[0],c[2]) for c in calls]==[('PUT',{'time':'20:30'})] and calls[0][3]=='Bearer '+'T'*43, calls)
         calls.clear()
         pg.locator('select.nd-select').select_option('moment'); pg.wait_for_timeout(600)

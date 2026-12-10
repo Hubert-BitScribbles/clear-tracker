@@ -102,10 +102,9 @@ export function Settings() {
         <SettingsNav active="settings" />
       </PageHead>
 
-      <h2 className="sub-head st-sec" id="language">{t('settings.language')}</h2>
-      <LanguageCard />
-
-      <h2 className="sub-head st-sec">{t('settings.appearance')}</h2>
+      {/* Grouped (1.10.0): how it looks and sounds; language and region;
+          milestones and savings; reminder; keeping your data; erase. */}
+      <h2 className="sub-head st-sec">{t('settings.appearanceSound')}</h2>
       <section className="card st-card">
         <div className="st-block">
           <span id="theme-label" className="st-label">{t('settings.theme')}</span>
@@ -127,8 +126,7 @@ export function Settings() {
         />
       </section>
 
-      <h2 className="sub-head st-sec">{t('settings.sound')}</h2>
-      <section className="card st-card">
+      <section className="card st-card st-card-next">
         <Toggle
           id="audio-cues"
           label={t('settings.audioCues')}
@@ -137,6 +135,12 @@ export function Settings() {
           onChange={toggle('audio_cues_enabled', setAudioCues)}
         />
       </section>
+
+      <h2 className="sub-head st-sec" id="language">{t('settings.languageRegion')}</h2>
+      <LanguageCard />
+      <div id="region" className="st-card-next">
+        <RegionCard key={version} onChange={() => setCurrencyShown((n) => n + 1)} />
+      </div>
 
       <h2 className="sub-head st-sec">{t('settings.milestones')}</h2>
       <section className="card st-card">
@@ -191,21 +195,16 @@ export function Settings() {
         />
       )}
 
-      <h2 className="sub-head st-sec" id="region">{t('settings.region')}</h2>
-      <RegionCard key={version} onChange={() => setCurrencyShown((n) => n + 1)} />
-
-      <h2 className="sub-head st-sec" id="device">{t('settings.device')}</h2>
-      <section className="card st-card st-block">
-        <DeviceFields intro={t('settings.deviceIntro')} />
-        <p className="st-sub">{t('settings.deviceNote')}</p>
-      </section>
-
       <h2 className="sub-head st-sec">{t('settings.reminder')}</h2>
       <NudgesCard />
       <OwnReminders />
 
-      <h2 className="sub-head st-sec">{t('settings.data')}</h2>
-      <section className="card st-card">
+      <h2 className="sub-head st-sec">{t('settings.keepingData')}</h2>
+      <section id="device" className="card st-card st-block">
+        <DeviceFields intro={t('settings.deviceIntro')} />
+        <p className="st-sub">{t('settings.deviceNote')}</p>
+      </section>
+      <section className="card st-card st-card-next">
         <div className="st-row">
           <div className="st-row-text">
             <span className="st-label">

@@ -70,3 +70,6 @@
 .nd-message { color: var(--on-card-secondary); }
 .nd-message-on { padding: 0 14px 14px; margin-top: 0; }
 .nd-stop-small { align-self: flex-start; }
+
+/* A second card under the same heading (1.10.0 grouping). */
+.st-card-next { margin-top: 8px; }

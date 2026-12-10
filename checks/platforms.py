@@ -28,6 +28,7 @@ with sync_playwright() as p:
         pg.evaluate("""async () => { const db = await import('/src/data/database.ts'); const h = await import('/test/helpers.ts');
           const s=h.scenario(42,'2026-09-30',{}); await db.restoreFromBackup(s.entries, s.intentions); await db.setSetting('onboarding_complete','true'); }""")
         pg.goto("http://localhost:5173/#/settings"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("document.querySelectorAll('details.nd-other').forEach(d=>d.open=true)")  # folded under nudges (1.10.0)
         t=pg.locator('main').inner_text()
         check(f'{plat} reminder steps', {'ios':'In Reminders' in t and 'open Clear Tracker from your Home Screen' in t and 'Copy link' not in t,
                                          'android':'Google Calendar' in t and 'description' in t and 'Copy link' in t,

@@ -18,10 +18,13 @@ import { RegionFields } from '../components/RegionFields';
 import './Settings.css';
 import { LANGUAGES, pickLanguage, rich, t, type Key } from '../i18n';
 import { chooseLanguage, LANGUAGE_KEY } from '../lib/language';
+import { NudgesCard } from '../components/NudgesCard';
+import { nudgeSupport, stop as stopNudges } from '../lib/nudges';
 
 // Port of the native app/(tabs)/settings.tsx, adapted for the web:
-// - Reminders: instructions for a repeating reminder in the phone's own
-//   Reminders app, with a link back (porting plan: no web notifications).
+// - Reminder: nudges (1.10.0), a daily notification from bitScribbles' Float
+//   server, and, folded below, instructions for a repeating reminder in the
+//   phone's own Reminders app, with a link back (no server at all).
 // - App lock: dropped (porting plan).
 // - Savings estimate: the baseline and price live here.
 // - Descriptions updated to match what high contrast and sounds now do.
@@ -99,10 +102,9 @@ export function Settings() {
         <SettingsNav active="settings" />
       </PageHead>
 
-      <h2 className="sub-head st-sec" id="language">{t('settings.language')}</h2>
-      <LanguageCard />
-
-      <h2 className="sub-head st-sec">{t('settings.appearance')}</h2>
+      {/* Grouped (1.10.0): how it looks and sounds; language and region;
+          milestones and savings; reminder; keeping your data; erase. */}
+      <h2 className="sub-head st-sec">{t('settings.appearanceSound')}</h2>
       <section className="card st-card">
         <div className="st-block">
           <span id="theme-label" className="st-label">{t('settings.theme')}</span>
@@ -124,8 +126,7 @@ export function Settings() {
         />
       </section>
 
-      <h2 className="sub-head st-sec">{t('settings.sound')}</h2>
-      <section className="card st-card">
+      <section className="card st-card st-card-next">
         <Toggle
           id="audio-cues"
           label={t('settings.audioCues')}
@@ -134,6 +135,12 @@ export function Settings() {
           onChange={toggle('audio_cues_enabled', setAudioCues)}
         />
       </section>
+
+      <h2 className="sub-head st-sec" id="language">{t('settings.languageRegion')}</h2>
+      <LanguageCard />
+      <div id="region" className="st-card-next">
+        <RegionCard key={version} onChange={() => setCurrencyShown((n) => n + 1)} />
+      </div>
 
       <h2 className="sub-head st-sec">{t('settings.milestones')}</h2>
       <section className="card st-card">
@@ -188,20 +195,16 @@ export function Settings() {
         />
       )}
 
-      <h2 className="sub-head st-sec" id="region">{t('settings.region')}</h2>
-      <RegionCard key={version} onChange={() => setCurrencyShown((n) => n + 1)} />
+      <h2 className="sub-head st-sec">{t('settings.reminder')}</h2>
+      <NudgesCard />
+      <OwnReminders />
 
-      <h2 className="sub-head st-sec" id="device">{t('settings.device')}</h2>
-      <section className="card st-card st-block">
+      <h2 className="sub-head st-sec">{t('settings.keepingData')}</h2>
+      <section id="device" className="card st-card st-block">
         <DeviceFields intro={t('settings.deviceIntro')} />
         <p className="st-sub">{t('settings.deviceNote')}</p>
       </section>
-
-      <h2 className="sub-head st-sec">{t('settings.reminder')}</h2>
-      <ReminderCard />
-
-      <h2 className="sub-head st-sec">{t('settings.data')}</h2>
-      <section className="card st-card">
+      <section className="card st-card st-card-next">
         <div className="st-row">
           <div className="st-row-text">
             <span className="st-label">
@@ -249,6 +252,7 @@ export function Settings() {
         danger
         onCancel={() => setEraseCount(null)}
         onConfirm={async () => {
+          await stopNudges().catch(() => {}); // nothing of this device's left on the server either
           await resetDatabase();
           setEraseCount(null);
           setNotice(t('settings.erased'));
@@ -257,6 +261,22 @@ export function Settings() {
         }}
       />
     </main>
+  );
+}
+
+/** The phone's own reminders, folded under nudges (open where nudges can't work). */
+function OwnReminders() {
+  const dev = useDevice();
+  const device = isIos(dev) || isAndroid(dev) ? t('reminder.phone') : t('reminder.computer');
+  const nudgesWork = nudgeSupport(dev) === 'ok';
+  return (
+    <details className="card st-card nd-other" open={!nudgesWork}>
+      <summary className="st-link">
+        <span className="st-label nd-other-label">{t('nudges.ownReminders', { device })}</span>
+        <span className="st-chevron" aria-hidden="true">›</span>
+      </summary>
+      <ReminderCard />
+    </details>
   );
 }
 

@@ -23,16 +23,16 @@ export function Help() {
   const [params] = useSearchParams();
   const topic = params.get('topic');
   const [query, setQuery] = useState('');
-  const opened = useRef(false);
+  const opened = useRef<string | null>(null);
 
   // A link to a topic opens that article and scrolls to it.
   useEffect(() => {
-    if (!topic || opened.current) return;
+    if (!topic || opened.current === topic) return;
     const el = document.getElementById(`help-${topic}`) as HTMLDetailsElement | null;
     if (el) {
       el.open = true;
       el.scrollIntoView({ block: 'start' });
-      opened.current = true;
+      opened.current = topic;
     }
   }, [topic]);
 

@@ -38,6 +38,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Nudges: showing a pushed reminder and opening the app from it.
+        importScripts: ['nudge-sw.js'],
         globPatterns: [
           '**/*.{js,css,html,png,svg,mp3,woff2,webmanifest,txt}',
           // The report PDF's fonts (reportPdf.ts): WOFF, as fontkit can't subset WOFF2.

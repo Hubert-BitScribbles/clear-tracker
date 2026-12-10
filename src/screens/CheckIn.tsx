@@ -1,3 +1,4 @@
+import { todayChanged } from '../lib/nudges';
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import { PageHead } from '../components/PageHead';
 import { HelpLinks } from '../components/HelpLink';
@@ -256,7 +257,10 @@ export function CheckIn() {
     }
     // Must happen now, inside the tap, before the await below.
     if (audioCues) unlockAudio();
-    const next = await cycleDay(iso, levelOf(entries[iso]));
+    const before = levelOf(entries[iso]);
+    const next = await cycleDay(iso, before);
+    // Today logged or un-logged: today's nudge moves, and one showing clears.
+    if (iso === today && (before === null) !== (next === null)) void todayChanged(next !== null);
     setEntries((prev) => {
       const copy = { ...prev };
       if (next === null) delete copy[iso];

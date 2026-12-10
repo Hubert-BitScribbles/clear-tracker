@@ -16,7 +16,7 @@
       <header>
         <a class="app" href="./"><img src="./favicon.png" alt="" width="32" height="32" /> Clear Tracker</a>
         <h1>Confidentialité</h1>
-        <p class="updated">Dernière mise à jour : 8 décembre 2026 · <a href="./privacy.html" hreflang="en" lang="en">English</a> · <a href="./privacy-de.html" hreflang="de" lang="de">Deutsch</a></p>
+        <p class="updated">Dernière mise à jour : 9 décembre 2026 · <a href="./privacy.html" hreflang="en" lang="en">English</a> · <a href="./privacy-de.html" hreflang="de" lang="de">Deutsch</a></p>
       </header>
 
       <section class="short">
@@ -24,7 +24,8 @@
         <p>
           Clear Tracker ne collecte rien sur vous. Pas de compte, pas de publicité, pas de statistiques d’usage et pas de
           pistage. Ce que vous notez reste sur votre appareil et ne le quitte jamais, sauf si vous l’emportez
-          vous-même ailleurs.
+          vous-même ailleurs. Si vous activez les rappels quotidiens, notre serveur ne garde que ce qu’il faut pour les envoyer
+          (voir plus bas).
         </p>
       </section>
 
@@ -42,6 +43,30 @@
         <p>
           Une sauvegarde est un fichier que vous enregistrez vous-même, où vous le voulez. Elle est chiffrée avec une
           phrase secrète de votre choix, et sans cette phrase personne – bitScribbles compris – ne peut la lire.
+        </p>
+      </section>
+
+      <section>
+        <h2>Rappels quotidiens (seulement si vous les activez)</h2>
+        <p>
+          Un rappel est une notification quotidienne, à l’heure de votre choix. Une app web ne peut pas programmer
+          ses propres notifications ; c’est donc le serveur de bitScribbles qui les envoie. Pour chaque appareil
+          dont les rappels sont activés, il garde : une adresse push anonyme pour cet appareil (fournie par Apple,
+          Google, Mozilla ou Microsoft, dont le service livre la notification), l’heure, votre fuseau horaire et
+          la date du prochain rappel. Il ne reçoit jamais vos journées ni le texte du rappel : c’est votre appareil
+          qui écrit la notification.
+        </p>
+        <p>
+          Si « Sauter les jours déjà notés » est activé, l’app signale au serveur que la journée est notée, pour
+          qu’il saute le rappel de ce jour. Le serveur peut donc savoir quels jours ont été notés avant l’heure du
+          rappel, mais rien de leur contenu. Comme tout serveur, il voit aussi l’adresse IP de chaque requête ; il
+          ne la garde que dans des compteurs de courte durée contre les abus, même si les journaux réseau de
+          l’hébergeur peuvent l’enregistrer brièvement.
+        </p>
+        <p>
+          « Désactiver les rappels » efface l’entrée de cet appareil. Elle est aussi effacée si vous supprimez
+          l’app, ou ne l’ouvrez pas pendant deux mois. Le serveur est exploité par bitScribbles chez Clever Cloud,
+          en France.
         </p>
       </section>
 

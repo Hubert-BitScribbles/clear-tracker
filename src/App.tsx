@@ -11,6 +11,9 @@ import { AppearanceProvider } from './theme/AppearanceContext';
 import { onRemoteChange } from './data/changes';
 import { loadMoneyCountry } from './lib/moneyRegion';
 import { loadLanguage } from './lib/language';
+import { renewNow } from './lib/nudges';
+import { isDayLogged } from './data/database';
+import { todayIso } from './data/dates';
 
 // HashRouter (#/trends) so any static host works with no server rewrite
 // rules, and a reminder link to the bare site URL always lands on Check-in.
@@ -61,9 +64,27 @@ export function App() {
         </ReloadOnRemoteChange>
         </Suspense>
         <TabBarUnlessOnboarding />
+        <RenewNudges />
       </HashRouter>
     </AppearanceProvider>
   );
+}
+
+/**
+ * Nudges keep going only while the app is used now and then: renew them
+ * (push address, time zone, today's skip) on opening and on coming back.
+ */
+function RenewNudges() {
+  useEffect(() => {
+    const todayLogged = () => isDayLogged(todayIso());
+    renewNow(todayLogged, true);
+    const onShow = () => {
+      if (document.visibilityState === 'visible') renewNow(todayLogged);
+    };
+    document.addEventListener('visibilitychange', onShow);
+    return () => document.removeEventListener('visibilitychange', onShow);
+  }, []);
+  return null;
 }
 
 /** Onboarding is full-screen: no tab bar until it's done. */

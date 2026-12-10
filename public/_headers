@@ -3,14 +3,17 @@
 # else, and it can't be shown inside another site's frame. If you add
 # something from another site, add it to the policy or it will be blocked.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://sync.bitscribbles.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   X-Frame-Options: DENY
 
 # The service worker and its registration must always be fresh, so updates arrive.
+# (sync.bitscribbles.com above: Float, which sends nudges.)
 /sw.js
+  Cache-Control: no-cache
+/nudge-sw.js
   Cache-Control: no-cache
 /registerSW.js
   Cache-Control: no-cache

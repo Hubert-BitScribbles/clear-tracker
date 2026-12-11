@@ -10,9 +10,9 @@ on the branch, before merging.
   Trends ("Week of Nov 16: 3 of 5 clear days, partial"), so a different
   intention every week reads as easily as one. The summary ("Met in 3 of 4
   weeks.") stays above; the "Aiming for …, then … from …" sentence is gone.
-  A year lists one line a month instead ("March: met in 3 of 4 weeks,
-  aiming for 5", or "2–6" when the intention changed), so a year of weekly
-  plans is as short as a year of one.
+  A year lists one line for each intention instead ("5 clear days a week:
+  met in 26 of 48 weeks"), fewest first; a year of one intention just says
+  "Aiming for 5 clear days a week" under the summary.
 - **This week counts too.** It used to wait until Sunday ended. Now it's
   listed as "so far" and counted once its intention is met, never as missed.
   Saved PDFs say the same.

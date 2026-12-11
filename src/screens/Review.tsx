@@ -37,28 +37,25 @@ function weeksSummary(r: Report): string {
 const STATE_WORD = { beyond: 'exceeded', met: 'met', missed: 'partial', unclear: 'unclear' } as const;
 
 /**
- * A month: one line a week. A year: one line a month ("March: met in 3 of 4
- * weeks, aiming for 5"; "2–6" when the intention changed), so a year of
- * different intentions stays as short as a year of one.
+ * A month: one line a week. A year: one line for each intention, fewest
+ * clear days first ("5 clear days a week: met in 26 of 48 weeks"),
+ * so a year of one intention is one line and a year of weekly plans a few.
+ * This week counts once met, as in the summary.
  */
 function weekLines(r: Report): string[] {
   if (r.period.month) return r.weekList.map(weekRow);
-  const months = new Map<number, Report['weekList']>();
+  const byTarget = new Map<number, { weeks: number; met: number }>();
   for (const w of r.weekList) {
-    const m = Number(addDays(w.from, 3).slice(5, 7)); // a week belongs to its Thursday's month
-    months.set(m, [...(months.get(m) ?? []), w]);
+    if (w.state === 'sofar') continue;
+    const g = byTarget.get(w.target) ?? { weeks: 0, met: 0 };
+    g.weeks++;
+    if (w.state === 'met' || w.state === 'beyond') g.met++;
+    byTarget.set(w.target, g);
   }
-  return [...months].map(([m, ws]) => {
-    const targets = ws.map((w) => w.target);
-    const lo = Math.min(...targets);
-    const hi = Math.max(...targets);
-    const aim = lo === hi ? String(lo) : `${lo}–${hi}`;
-    const counted = ws.filter((w) => w.state !== 'sofar');
-    const met = counted.filter((w) => w.state === 'met' || w.state === 'beyond').length;
-    return counted.length
-      ? t('review.monthRow', { month: monthName(m), met, weeks: t('review.weeks', { count: counted.length }), aim })
-      : t('review.monthRowSoFar', { month: monthName(m), aim });
-  });
+  // One intention all year: the summary above already has its count.
+  if (byTarget.size === 1) return [t('review.targetOnly', { count: [...byTarget.keys()][0] })];
+  return [...byTarget].sort(([a], [b]) => a - b)
+    .map(([target, g]) => t('review.targetRow', { count: target, met: g.met, weeks: t('review.weeks', { count: g.weeks }) }));
 }
 
 /** One week, as Trends words it: "Week of Nov 16: 3 of 5 clear days, partial". */

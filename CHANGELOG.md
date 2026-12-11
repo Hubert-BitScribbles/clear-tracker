@@ -6,13 +6,16 @@ on the branch, before merging.
 
 ## 1.10.1 — 10 December 2026
 
-- **Reports → Week by week counts this week too.** A week in progress used
-  to wait until Sunday ended. Now it's counted as soon as its intention is
-  met, and until then the report says how it's going ("This week so far: 2
-  of 5 clear days."), never counting it as missed. Saved PDFs say the same.
-- **A new intention shows from its first week.** "Aiming for 2 clear days a
-  week, then 5 from Dec 7" appears as soon as the new week starts, instead
-  of after it ends.
+- **Reports → Week by week lists each week.** One line a week, worded as on
+  Trends ("Week of Nov 16: 3 of 5 clear days, partial"), so a different
+  intention every week reads as easily as one. The summary ("Met in 3 of 4
+  weeks.") stays above; the "Aiming for …, then … from …" sentence is gone.
+  A year lists one line a month instead ("March: met in 3 of 4 weeks,
+  aiming for 5", or "2–6" when the intention changed), so a year of weekly
+  plans is as short as a year of one.
+- **This week counts too.** It used to wait until Sunday ended. Now it's
+  listed as "so far" and counted once its intention is met, never as missed.
+  Saved PDFs say the same.
 
 ## 1.10.0 — 9 December 2026
 

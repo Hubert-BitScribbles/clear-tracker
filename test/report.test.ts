@@ -213,16 +213,16 @@ describe('this week, in progress (1.10.1)', () => {
   it('not yet met: shown as so far, not counted', () => {
     const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
     expect(r.weeks).toEqual({ counted: 1, met: 1, exceeded: 0, unclear: 0, before: 0 });
-    expect(r.thisWeek).toEqual({ clear: 2, target: 3 });
+    expect(r.weekList.at(-1)).toEqual({ from: '2026-08-10', target: 3, clear: 2, state: 'sofar' });
   });
   it('met: counted at once, and updates as days change', () => {
     const r = buildReport(new Data({ entries: [...base, e('2026-08-12', 'clear')], intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
     expect(r.weeks).toEqual({ counted: 2, met: 2, exceeded: 0, unclear: 0, before: 0 });
-    expect(r.thisWeek).toBeNull();
+    expect(r.weekList.map((w) => w.state)).toEqual(['met', 'met']);
   });
   it('a past month has no week in progress', () => {
     const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 7 }, '2026-08-12');
-    expect(r.thisWeek).toBeNull();
+    expect(r.weekList.some((w) => w.state === 'sofar')).toBe(false);
   });
 });
 
@@ -236,6 +236,9 @@ describe('an intention changed this week (1.10.1)', () => {
     const r = buildReport(new Data({ entries, intentions: two5 }), { year: 2026, month: 12 }, '2026-12-10');
     expect(r.targets).toEqual([{ target: 2, from: '2026-11-30' }, { target: 5, from: '2026-12-07' }]);
     expect(r.weeks).toMatchObject({ counted: 1, met: 1 });
-    expect(r.thisWeek).toEqual({ clear: 2, target: 5 });
+    expect(r.weekList).toEqual([
+      { from: '2026-11-30', target: 2, clear: 2, state: 'met' },
+      { from: '2026-12-07', target: 5, clear: 2, state: 'sofar' },
+    ]);
   });
 });

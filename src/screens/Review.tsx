@@ -28,6 +28,45 @@ import { dayMonth, dayMonthYear, monthName, monthYear, weekdayLetter, weekdayNam
 
 const fmt = dayMonth;
 
+/** "Met in 3 of 4 weeks." and back on track, if so. */
+function weeksSummary(r: Report): string {
+  return t('review.metIn', { met: r.weeks.met, weeks: t('review.weeks', { count: r.weeks.counted }) }) + '.'
+    + (r.backOnTrack ? t('review.back', { times: r.backOnTrack === 1 ? t('review.once') : r.backOnTrack === 2 ? t('review.twice') : t('review.times', { n: r.backOnTrack }) }) : '');
+}
+
+const STATE_WORD = { beyond: 'exceeded', met: 'met', missed: 'partial', unclear: 'unclear' } as const;
+
+/**
+ * A month: one line a week. A year: one line a month ("March: met in 3 of 4
+ * weeks, aiming for 5"; "2–6" when the intention changed), so a year of
+ * different intentions stays as short as a year of one.
+ */
+function weekLines(r: Report): string[] {
+  if (r.period.month) return r.weekList.map(weekRow);
+  const months = new Map<number, Report['weekList']>();
+  for (const w of r.weekList) {
+    const m = Number(addDays(w.from, 3).slice(5, 7)); // a week belongs to its Thursday's month
+    months.set(m, [...(months.get(m) ?? []), w]);
+  }
+  return [...months].map(([m, ws]) => {
+    const targets = ws.map((w) => w.target);
+    const lo = Math.min(...targets);
+    const hi = Math.max(...targets);
+    const aim = lo === hi ? String(lo) : `${lo}–${hi}`;
+    const counted = ws.filter((w) => w.state !== 'sofar');
+    const met = counted.filter((w) => w.state === 'met' || w.state === 'beyond').length;
+    return counted.length
+      ? t('review.monthRow', { month: monthName(m), met, weeks: t('review.weeks', { count: counted.length }), aim })
+      : t('review.monthRowSoFar', { month: monthName(m), aim });
+  });
+}
+
+/** One week, as Trends words it: "Week of Nov 16: 3 of 5 clear days, partial". */
+function weekRow(w: Report['weekList'][number]): string {
+  const alignment = w.state === 'sofar' ? t('review.soFar') : t(`week.alignmentLower.${STATE_WORD[w.state]}` as Key);
+  return t('week.label', { date: fmt(w.from), count: w.clear, target: w.target, alignment });
+}
+
 // In the order they appear (Hugh, 18 October 2026): the days, by day of week,
 // clear days month by month, then drinks.
 const SECTIONS = [
@@ -337,25 +376,17 @@ export function Review() {
             <section className="rv-section">
               <h2 className="sub-head rv-sec">{t('review.sec.intention')}</h2>
               <div className="card rv-card rv-text">
-                <p>
-                  {r.targets.length === 0
-                    ? r.weeks.before > 0
-                      ? t('review.weeksBefore')
-                      : t('review.weeksNone')
-                    : r.targets.map((x, i) => (i ? t('review.then', { n: x.target, date: fmt(x.from) }) : t('review.aiming', { count: x.target }))).join('')}
-                  .{r.targets.length > 0 && r.weeks.before > 0 ? t('review.beforeNotCounted') : ''}
-                </p>
-                {r.weeks.counted > 0 && (
-                  <p>
-                    {t('review.metIn', { met: r.weeks.met, weeks: t('review.weeks', { count: r.weeks.counted }) })}
-                    {r.weeks.exceeded ? t('review.beyondIn', { n: r.weeks.exceeded }) : ''}
-                    {r.weeks.unclear ? t('review.unclear', { n: r.weeks.unclear }) : ''}.
-                    {r.backOnTrack
-                      ? t('review.back', { times: r.backOnTrack === 1 ? t('review.once') : r.backOnTrack === 2 ? t('review.twice') : t('review.times', { n: r.backOnTrack }) })
-                      : ''}
-                  </p>
+                {r.weekList.length === 0 ? (
+                  <p>{r.weeks.before > 0 ? t('review.weeksBefore') : t('review.weeksNone')}.</p>
+                ) : (
+                  <>
+                    {r.weeks.counted > 0 && <p>{weeksSummary(r)}</p>}
+                    <ul className="rv-weeks">
+                      {weekLines(r).map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                    {r.weeks.before > 0 && <p className="rv-muted">{t('review.beforeNotCounted').trim()}</p>}
+                  </>
                 )}
-                {r.thisWeek && <p>{t('review.thisWeek', { clear: r.thisWeek.clear, count: r.thisWeek.target })}</p>}
               </div>
             </section>
           )}
@@ -510,17 +541,14 @@ export function pdfModel(r: Report, trends: ReportTrends | null, period: Period,
       sections.push({ heading: t('review.sec.drinksTrend'), blocks });
     }
     if (show('intention')) {
-      const aim = (r.targets.length === 0
-        ? r.weeks.before > 0 ? t('review.weeksBefore') : t('review.weeksNone')
-        : r.targets.map((x, i) => (i ? t('review.then', { n: x.target, date: fmt(x.from) }) : t('review.aiming', { count: x.target }))).join(''))
-        + '.' + (r.targets.length > 0 && r.weeks.before > 0 ? t('review.beforeNotCounted') : '');
-      const met = r.weeks.counted > 0
-        ? t('review.metIn', { met: r.weeks.met, weeks: t('review.weeks', { count: r.weeks.counted }) })
-          + (r.weeks.exceeded ? t('review.beyondIn', { n: r.weeks.exceeded }) : '')
-          + (r.weeks.unclear ? t('review.unclear', { n: r.weeks.unclear }) : '') + '.'
-          + (r.backOnTrack ? t('review.back', { times: r.backOnTrack === 1 ? t('review.once') : r.backOnTrack === 2 ? t('review.twice') : t('review.times', { n: r.backOnTrack }) }) : '')
-        : null;
-      sections.push({ heading: t('review.sec.intention'), blocks: [{ kind: 'text', text: aim }, ...(met ? [{ kind: 'text' as const, text: met }] : []), ...(r.thisWeek ? [{ kind: 'text' as const, text: t('review.thisWeek', { clear: r.thisWeek.clear, count: r.thisWeek.target }) }] : [])] });
+      const blocks: PdfBlock[] = r.weekList.length === 0
+        ? [{ kind: 'text', text: (r.weeks.before > 0 ? t('review.weeksBefore') : t('review.weeksNone')) + '.' }]
+        : [
+            ...(r.weeks.counted > 0 ? [{ kind: 'text' as const, text: weeksSummary(r) }] : []),
+            ...weekLines(r).map((text) => ({ kind: 'text' as const, text })),
+            ...(r.weeks.before > 0 ? [{ kind: 'text' as const, text: t('review.beforeNotCounted').trim(), style: 'muted' as const }] : []),
+          ];
+      sections.push({ heading: t('review.sec.intention'), blocks });
     }
     if (show('savings') && savingsSet && r.savings) {
       sections.push({ heading: t('review.sec.savings'), blocks: [{ kind: 'text', text: describeSavings(r.savings.most, r.savings.least), style: 'big' }, { kind: 'text', text: t('review.savingsFoot'), style: 'foot' }] });

@@ -206,3 +206,22 @@ describe('month-by-month trends in a report', () => {
     expect(reportTrends(thin, { year: 2026, month: 8 }, '2026-09-30').three.clear).toBeNull();
   });
 });
+
+describe('this week, in progress (1.10.1)', () => {
+  // August 2026, target 3: week of Aug 3 met (3 clear); week of Aug 10 in progress.
+  const base = [e('2026-08-03', 'clear'), e('2026-08-04', 'clear'), e('2026-08-05', 'clear'), e('2026-08-10', 'clear'), e('2026-08-11', 'clear')];
+  it('not yet met: shown as so far, not counted', () => {
+    const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
+    expect(r.weeks).toEqual({ counted: 1, met: 1, exceeded: 0, unclear: 0, before: 0 });
+    expect(r.thisWeek).toEqual({ clear: 2, target: 3 });
+  });
+  it('met: counted at once, and updates as days change', () => {
+    const r = buildReport(new Data({ entries: [...base, e('2026-08-12', 'clear')], intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
+    expect(r.weeks).toEqual({ counted: 2, met: 2, exceeded: 0, unclear: 0, before: 0 });
+    expect(r.thisWeek).toBeNull();
+  });
+  it('a past month has no week in progress', () => {
+    const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 7 }, '2026-08-12');
+    expect(r.thisWeek).toBeNull();
+  });
+});

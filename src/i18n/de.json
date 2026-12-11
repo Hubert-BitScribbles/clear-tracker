@@ -774,6 +774,8 @@
   "review.title": "Berichte",
   "review.trendTooFew": "Noch zu wenige Monate eingetragen, um einen Verlauf zu zeigen.",
   "review.twice": "zweimal",
+  "review.thisWeek_one": "Diese Woche bisher: {{clear}} von {{count}} alkoholfreien Tag. Gezählt, sobald erreicht oder wenn die Woche endet.",
+  "review.thisWeek_other": "Diese Woche bisher: {{clear}} von {{count}} alkoholfreien Tagen. Gezählt, sobald erreicht oder wenn die Woche endet.",
   "review.unclear": "; bei {{n}} zu wenige Tage eingetragen für eine Aussage",
   "review.weeksBefore": "Diese Wochen lagen vor Ihrem ersten Vorhaben und werden daher nicht gemessen",
   "review.weeksMet": "Wochen mit erreichtem Vorhaben",

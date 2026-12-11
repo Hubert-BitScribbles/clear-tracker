@@ -774,6 +774,8 @@
   "review.title": "Reports",
   "review.trendTooFew": "Not enough months logged yet to show a trend.",
   "review.twice": "twice",
+  "review.thisWeek_one": "This week so far: {{clear}} of {{count}} clear day. Counted once met or when the week ends.",
+  "review.thisWeek_other": "This week so far: {{clear}} of {{count}} clear days. Counted once met or when the week ends.",
   "review.unclear": "; {{n}} with too few days logged to say",
   "review.weeksBefore": "These weeks came before your first intention, so they aren’t measured",
   "review.weeksMet": "weeks met intention",

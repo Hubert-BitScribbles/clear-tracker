@@ -34,6 +34,8 @@ export interface Report {
   // before: completed weeks in the period from before the first intention (not measured)
   /** unclear: neither met nor missed for certain (not enough logged to say). */
   weeks: { counted: number; met: number; exceeded: number; before: number; unclear: number };
+  /** This week, in progress and not yet met: clear days so far against its intention. */
+  thisWeek: { clear: number; target: number } | null;
   targets: { target: number; from: Iso }[];
   backOnTrack: number;
   dayOfWeek: { weekday: number; clear: number; aFew: number; more: number; aLot: number }[];
@@ -123,6 +125,21 @@ export function buildReport(
     if (c > t) exceeded++;
     if (c < t && !d.weekMissed(w)) unclear++;
   }
+  // This week, still in progress: counted once its intention is met (as the
+  // streak counts it); until then shown as "so far", never as missed.
+  const done = weeks.length;
+  let thisWeek: Report['thisWeek'] = null;
+  const current = mondayOf(today);
+  if (weekIn(current, p) && d.intentionWeeksSoFar(today).includes(current)) {
+    const t = d.scaleTarget(current);
+    const c = d.clearCountBetween(current, addDays(current, 6));
+    if (c >= t) {
+      if (!targets.length || targets[targets.length - 1].target !== t) targets.push({ target: t, from: current });
+      weeks.push(current);
+      met++;
+      if (c > t) exceeded++;
+    } else thisWeek = { clear: c, target: t };
+  }
   const backOnTrack = backOnTrackWeeks(d, today).filter((day) => weekIn(mondayOf(day), p)).length; // dated the day each week was met
 
   // Estimates need at least a week of logged days to say anything per week.
@@ -179,7 +196,8 @@ export function buildReport(
     daysInPeriod: days.length,
     logged,
     levels,
-    weeks: { counted: weeks.length, met, exceeded, unclear, before: d.completedWeeks(today).filter((w) => weekIn(w, p)).length - weeks.length },
+    weeks: { counted: weeks.length, met, exceeded, unclear, before: d.completedWeeks(today).filter((w) => weekIn(w, p)).length - done },
+    thisWeek,
     targets,
     backOnTrack,
     dayOfWeek: [1, 2, 3, 4, 5, 6, 0].map((wd) => dow[wd]),

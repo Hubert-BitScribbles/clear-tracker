@@ -774,6 +774,8 @@
   "review.title": "Bilans",
   "review.trendTooFew": "Pas encore assez de mois notés pour montrer une tendance.",
   "review.twice": "deux fois",
+  "review.thisWeek_one": "Cette semaine jusqu’ici : {{clear}} jour sans alcool sur {{count}}. Comptée une fois atteinte ou à la fin de la semaine.",
+  "review.thisWeek_other": "Cette semaine jusqu’ici : {{clear}} jours sans alcool sur {{count}}. Comptée une fois atteinte ou à la fin de la semaine.",
   "review.unclear": " ; {{n}} avec trop peu de jours notés pour le dire",
   "review.weeksBefore": "Ces semaines précèdent votre première intention : elles ne sont donc pas mesurées",
   "review.weeksMet": "semaines avec intention atteinte",

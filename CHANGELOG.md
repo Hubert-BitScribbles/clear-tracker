@@ -4,6 +4,13 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.10.1 — 10 December 2026
+
+- **Reports → Week by week counts this week too.** A week in progress used
+  to wait until Sunday ended. Now it's counted as soon as its intention is
+  met, and until then the report says how it's going ("This week so far: 2
+  of 5 clear days."), never counting it as missed. Saved PDFs say the same.
+
 ## 1.10.0 — 9 December 2026
 
 **Nudges: a daily notification, free and with no account.**

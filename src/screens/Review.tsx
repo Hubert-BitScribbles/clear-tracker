@@ -355,6 +355,7 @@ export function Review() {
                       : ''}
                   </p>
                 )}
+                {r.thisWeek && <p>{t('review.thisWeek', { clear: r.thisWeek.clear, count: r.thisWeek.target })}</p>}
               </div>
             </section>
           )}
@@ -519,7 +520,7 @@ export function pdfModel(r: Report, trends: ReportTrends | null, period: Period,
           + (r.weeks.unclear ? t('review.unclear', { n: r.weeks.unclear }) : '') + '.'
           + (r.backOnTrack ? t('review.back', { times: r.backOnTrack === 1 ? t('review.once') : r.backOnTrack === 2 ? t('review.twice') : t('review.times', { n: r.backOnTrack }) }) : '')
         : null;
-      sections.push({ heading: t('review.sec.intention'), blocks: [{ kind: 'text', text: aim }, ...(met ? [{ kind: 'text' as const, text: met }] : [])] });
+      sections.push({ heading: t('review.sec.intention'), blocks: [{ kind: 'text', text: aim }, ...(met ? [{ kind: 'text' as const, text: met }] : []), ...(r.thisWeek ? [{ kind: 'text' as const, text: t('review.thisWeek', { clear: r.thisWeek.clear, count: r.thisWeek.target }) }] : [])] });
     }
     if (show('savings') && savingsSet && r.savings) {
       sections.push({ heading: t('review.sec.savings'), blocks: [{ kind: 'text', text: describeSavings(r.savings.most, r.savings.least), style: 'big' }, { kind: 'text', text: t('review.savingsFoot'), style: 'foot' }] });

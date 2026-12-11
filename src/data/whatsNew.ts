@@ -17,6 +17,7 @@ export interface Release {
 
 /** Newest first. */
 export const RELEASES: Release[] = [
+  { version: '1.10.1', date: '2026-12-10', items: ['whatsNew.v1_10_1.thisWeek'] },
   { version: '1.10.0', date: '2026-12-09', items: ['whatsNew.v1_10_0.nudges'] },
   { version: '1.9.0', date: '2026-12-09', items: ['whatsNew.v1_9_0.backup', 'whatsNew.v1_9_0.note'] },
   { version: '1.8.1', date: '2026-12-09', items: ['whatsNew.v1_8_1.record'] },

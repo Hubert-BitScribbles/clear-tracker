@@ -34,6 +34,8 @@ export interface Report {
   // before: completed weeks in the period from before the first intention (not measured)
   /** unclear: neither met nor missed for certain (not enough logged to say). */
   weeks: { counted: number; met: number; exceeded: number; before: number; unclear: number };
+  /** Each week with an intention, oldest first, this week (in progress) included. */
+  weekList: { from: Iso; target: number; clear: number; state: WeekState }[];
   targets: { target: number; from: Iso }[];
   backOnTrack: number;
   dayOfWeek: { weekday: number; clear: number; aFew: number; more: number; aLot: number }[];
@@ -75,6 +77,9 @@ const weekIn = (monday: Iso, p: Period) => {
   return yearOf(th) === p.year && (!p.month || Number(th.slice(5, 7)) === p.month);
 };
 
+/** beyond/met/missed; unclear: too few logged to say; sofar: this week, not yet met. */
+export type WeekState = 'beyond' | 'met' | 'missed' | 'unclear' | 'sofar';
+
 export function buildReport(
   d: Data,
   p: Period,
@@ -115,6 +120,7 @@ export function buildReport(
   let met = 0;
   let exceeded = 0;
   let unclear = 0;
+  const weekList: Report['weekList'] = [];
   for (const w of weeks) {
     const t = d.scaleTarget(w);
     if (!targets.length || targets[targets.length - 1].target !== t) targets.push({ target: t, from: w });
@@ -122,6 +128,23 @@ export function buildReport(
     if (c >= t) met++;
     if (c > t) exceeded++;
     if (c < t && !d.weekMissed(w)) unclear++;
+    weekList.push({ from: w, target: t, clear: c, state: c > t ? 'beyond' : c === t ? 'met' : d.weekMissed(w) ? 'missed' : 'unclear' });
+  }
+  // This week, still in progress: counted once its intention is met (as the
+  // streak counts it); until then shown as "so far", never as missed.
+  const done = weeks.length;
+  const current = mondayOf(today);
+  if (weekIn(current, p) && d.intentionWeeksSoFar(today).includes(current)) {
+    const t = d.scaleTarget(current);
+    const c = d.clearCountBetween(current, addDays(current, 6));
+    // A new intention shows from the week it starts, met yet or not.
+    if (!targets.length || targets[targets.length - 1].target !== t) targets.push({ target: t, from: current });
+    if (c >= t) {
+      weeks.push(current);
+      met++;
+      if (c > t) exceeded++;
+    }
+    weekList.push({ from: current, target: t, clear: c, state: c > t ? 'beyond' : c === t ? 'met' : 'sofar' });
   }
   const backOnTrack = backOnTrackWeeks(d, today).filter((day) => weekIn(mondayOf(day), p)).length; // dated the day each week was met
 
@@ -179,7 +202,8 @@ export function buildReport(
     daysInPeriod: days.length,
     logged,
     levels,
-    weeks: { counted: weeks.length, met, exceeded, unclear, before: d.completedWeeks(today).filter((w) => weekIn(w, p)).length - weeks.length },
+    weeks: { counted: weeks.length, met, exceeded, unclear, before: d.completedWeeks(today).filter((w) => weekIn(w, p)).length - done },
+    weekList,
     targets,
     backOnTrack,
     dayOfWeek: [1, 2, 3, 4, 5, 6, 0].map((wd) => dow[wd]),

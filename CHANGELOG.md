@@ -4,6 +4,19 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.10.1 — 10 December 2026
+
+- **Reports → Week by week lists each week.** One line a week, worded as on
+  Trends ("Week of Nov 16: 3 of 5 clear days, partial"), so a different
+  intention every week reads as easily as one. The summary ("Met in 3 of 4
+  weeks.") stays above; the "Aiming for …, then … from …" sentence is gone.
+  A year lists one line for each intention instead ("5 clear days a week:
+  met in 26 of 48 weeks"), fewest first; a year of one intention just says
+  "Aiming for 5 clear days a week" under the summary.
+- **This week counts too.** It used to wait until Sunday ended. Now it's
+  listed as "so far" and counted once its intention is met, never as missed.
+  Saved PDFs say the same.
+
 ## 1.10.0 — 9 December 2026
 
 **Nudges: a daily notification, free and with no account.**

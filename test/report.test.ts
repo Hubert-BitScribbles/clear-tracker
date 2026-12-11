@@ -206,3 +206,39 @@ describe('month-by-month trends in a report', () => {
     expect(reportTrends(thin, { year: 2026, month: 8 }, '2026-09-30').three.clear).toBeNull();
   });
 });
+
+describe('this week, in progress (1.10.1)', () => {
+  // August 2026, target 3: week of Aug 3 met (3 clear); week of Aug 10 in progress.
+  const base = [e('2026-08-03', 'clear'), e('2026-08-04', 'clear'), e('2026-08-05', 'clear'), e('2026-08-10', 'clear'), e('2026-08-11', 'clear')];
+  it('not yet met: shown as so far, not counted', () => {
+    const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
+    expect(r.weeks).toEqual({ counted: 1, met: 1, exceeded: 0, unclear: 0, before: 0 });
+    expect(r.weekList.at(-1)).toEqual({ from: '2026-08-10', target: 3, clear: 2, state: 'sofar' });
+  });
+  it('met: counted at once, and updates as days change', () => {
+    const r = buildReport(new Data({ entries: [...base, e('2026-08-12', 'clear')], intentions: t3 }), { year: 2026, month: 8 }, '2026-08-12');
+    expect(r.weeks).toEqual({ counted: 2, met: 2, exceeded: 0, unclear: 0, before: 0 });
+    expect(r.weekList.map((w) => w.state)).toEqual(['met', 'met']);
+  });
+  it('a past month has no week in progress', () => {
+    const r = buildReport(new Data({ entries: base, intentions: t3 }), { year: 2026, month: 7 }, '2026-08-12');
+    expect(r.weekList.some((w) => w.state === 'sofar')).toBe(false);
+  });
+});
+
+describe('an intention changed this week (1.10.1)', () => {
+  const two5 = [
+    { id: 'a', weekly_target: 2, effective_date: '2026-11-30', created_at: '2026-11-30T00:00:00Z', updated_at: '' },
+    { id: 'b', weekly_target: 5, effective_date: '2026-12-07', created_at: '2026-12-07T00:00:00Z', updated_at: '' },
+  ] as never;
+  const entries = [e('2026-11-30', 'clear'), e('2026-12-01', 'clear'), e('2026-12-07', 'clear'), e('2026-12-08', 'clear')];
+  it('lists both intentions while the new one is under way', () => {
+    const r = buildReport(new Data({ entries, intentions: two5 }), { year: 2026, month: 12 }, '2026-12-10');
+    expect(r.targets).toEqual([{ target: 2, from: '2026-11-30' }, { target: 5, from: '2026-12-07' }]);
+    expect(r.weeks).toMatchObject({ counted: 1, met: 1 });
+    expect(r.weekList).toEqual([
+      { from: '2026-11-30', target: 2, clear: 2, state: 'met' },
+      { from: '2026-12-07', target: 5, clear: 2, state: 'sofar' },
+    ]);
+  });
+});

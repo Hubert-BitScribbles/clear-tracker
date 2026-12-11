@@ -10,6 +10,9 @@ on the branch, before merging.
   to wait until Sunday ended. Now it's counted as soon as its intention is
   met, and until then the report says how it's going ("This week so far: 2
   of 5 clear days."), never counting it as missed. Saved PDFs say the same.
+- **A new intention shows from its first week.** "Aiming for 2 clear days a
+  week, then 5 from Dec 7" appears as soon as the new week starts, instead
+  of after it ends.
 
 ## 1.10.0 — 9 December 2026
 

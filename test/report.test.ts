@@ -225,3 +225,17 @@ describe('this week, in progress (1.10.1)', () => {
     expect(r.thisWeek).toBeNull();
   });
 });
+
+describe('an intention changed this week (1.10.1)', () => {
+  const two5 = [
+    { id: 'a', weekly_target: 2, effective_date: '2026-11-30', created_at: '2026-11-30T00:00:00Z', updated_at: '' },
+    { id: 'b', weekly_target: 5, effective_date: '2026-12-07', created_at: '2026-12-07T00:00:00Z', updated_at: '' },
+  ] as never;
+  const entries = [e('2026-11-30', 'clear'), e('2026-12-01', 'clear'), e('2026-12-07', 'clear'), e('2026-12-08', 'clear')];
+  it('lists both intentions while the new one is under way', () => {
+    const r = buildReport(new Data({ entries, intentions: two5 }), { year: 2026, month: 12 }, '2026-12-10');
+    expect(r.targets).toEqual([{ target: 2, from: '2026-11-30' }, { target: 5, from: '2026-12-07' }]);
+    expect(r.weeks).toMatchObject({ counted: 1, met: 1 });
+    expect(r.thisWeek).toEqual({ clear: 2, target: 5 });
+  });
+});

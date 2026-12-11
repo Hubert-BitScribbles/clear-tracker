@@ -133,8 +133,9 @@ export function buildReport(
   if (weekIn(current, p) && d.intentionWeeksSoFar(today).includes(current)) {
     const t = d.scaleTarget(current);
     const c = d.clearCountBetween(current, addDays(current, 6));
+    // A new intention shows from the week it starts, met yet or not.
+    if (!targets.length || targets[targets.length - 1].target !== t) targets.push({ target: t, from: current });
     if (c >= t) {
-      if (!targets.length || targets[targets.length - 1].target !== t) targets.push({ target: t, from: current });
       weeks.push(current);
       met++;
       if (c > t) exceeded++;

@@ -19,9 +19,10 @@ async function nudgeState() {
 self.addEventListener('push', (event) => {
   event.waitUntil((async () => {
     const state = await nudgeState();
+    // The words are the title: the phone adds the app's name itself, so with
+    // it as the title too the name showed twice (1.10.2).
     // The same tag: tomorrow's replaces one still unread.
-    await self.registration.showNotification('Clear Tracker', {
-      body: state?.text || 'How was today?',
+    await self.registration.showNotification(state?.text || 'How was today?', {
       tag: 'nudge',
       icon: 'icons/icon-192.png',
     });

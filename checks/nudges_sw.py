@@ -31,14 +31,14 @@ with sync_playwright() as p:
     pg.evaluate("""async () => (await caches.open('ct-nudge')).put('/__nudge-state.json', new Response(JSON.stringify({
       token: 'T'.repeat(43), time: '18:00', message: 'moment', text: 'A moment to check in.', skipLogged: true, server: 'https://sync.bitscribbles.com' })))""")
     ns=push()
-    check('a push shows the saved words, tagged "nudge"', ns==[{'title':'Clear Tracker','body':'A moment to check in.','tag':'nudge'}], ns)
+    check('a push shows the saved words as its title (the phone adds the app name), tagged "nudge"', ns==[{'title':'A moment to check in.','body':'','tag':'nudge'}], ns)
     check('…and reports the phone\'s time zone with the token, nothing else',
           [(c[0],c[1],c[2],c[3]) for c in calls]==[('PUT','/v1/nudge',{'zone':'Europe/Paris'},'Bearer '+'T'*43)], calls)
     ns=push()
     check('a second push replaces the unread one (one showing)', len(ns)==1, ns)
     pg.evaluate("async () => (await caches.open('ct-nudge')).delete('/__nudge-state.json')")
     calls.clear(); ns=push()
-    check('with nothing saved, a push still shows a notification, and sends nothing', len(ns)==1 and ns[0]['body']=='How was today?' and not calls, (ns, calls))
+    check('with nothing saved, a push still shows a notification, and sends nothing', len(ns)==1 and ns[0]['title']=='How was today?' and not calls, (ns, calls))
     check('no page errors', not errs, errs)
     b.close()
 for ok,n,d in res: print(('PASS ' if ok else 'FAIL ')+n+('' if ok else f'  <- {d}'))

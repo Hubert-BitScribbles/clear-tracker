@@ -4,6 +4,12 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.10.2 — 29 December 2026
+
+- **A nudge names the app once.** The words ("How was today?") are now the
+  notification's title; it was "Clear Tracker", which the iPhone also adds
+  by itself.
+
 ## 1.10.1 — 10 December 2026
 
 - **Reports → Week by week lists each week.** One line a week, worded as on

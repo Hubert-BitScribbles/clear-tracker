@@ -28,6 +28,19 @@ on the branch, before merging.
   - Dates from earlier years show the year on All milestones and in the
     Challenges record ("Reached Nov 8, 2026").
 
+## 1.11.0 — 29 December 2026
+
+- **Share Clear Tracker, first in Settings.** One tap opens the device's
+  share sheet with a short line and the app's address; where there's no
+  share sheet, the link is copied. Nothing logged goes with it, and the row
+  says so. It's only in Settings: no everyday screen asks.
+- **Show a code**, under it: the address as a QR code for someone beside you,
+  with Copy link. Always dark on white, so any camera can read it.
+- **Links have a preview.** A link sent to someone now shows a picture, the
+  name and a line about the app (`public/share.png`, not cached offline).
+- English, German and French; the German and French are for the reviewers to
+  check.
+
 ## 1.10.2 — 29 December 2026
 
 - **A nudge names the app once.** The words ("How was today?") are now the

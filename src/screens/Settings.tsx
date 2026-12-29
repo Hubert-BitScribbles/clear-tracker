@@ -18,6 +18,7 @@ import { RegionFields } from '../components/RegionFields';
 import './Settings.css';
 import { LANGUAGES, pickLanguage, rich, t, type Key } from '../i18n';
 import { chooseLanguage, LANGUAGE_KEY } from '../lib/language';
+import { ShareCard } from '../components/ShareCard';
 import { NudgesCard } from '../components/NudgesCard';
 import { nudgeSupport, stop as stopNudges } from '../lib/nudges';
 
@@ -101,6 +102,8 @@ export function Settings() {
         <h1 className="st-title">{t('settings.title')}</h1>
         <SettingsNav active="settings" />
       </PageHead>
+
+      <ShareCard />
 
       {/* Grouped (1.10.0): how it looks and sounds; language and region;
           milestones and savings; reminder; keeping your data; erase. */}

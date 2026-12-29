@@ -1,0 +1,30 @@
+/* Share Clear Tracker, first in Settings (1.11.0). */
+.sh-card { margin-top: 16px; }
+.sh-row {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 14px;
+  background: none; border: 0; font: inherit; text-align: left; cursor: pointer;
+}
+.sh-row .st-label, .sh-sub { display: block; }
+.sh-icon { flex: none; width: 22px; height: 22px; color: var(--primary-text); }
+.sh-status { font-size: calc(12 * var(--t)); line-height: calc(17 * var(--t)); color: var(--on-card-secondary); padding: 0 14px 12px 50px; }
+.sh-status:empty { display: none; }
+
+.sh-dialog { border: 0; padding: 0; background: transparent; width: min(350px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.sh-dialog::backdrop { background: var(--scrim); }
+.sh-panel { background: var(--sheet-background); color: var(--text-primary); border-radius: 20px; padding: 22px; text-align: center; }
+.sh-title { font-family: var(--font-ui); font-weight: 700; font-size: calc(20 * var(--t)); }
+.sh-hint { font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); color: var(--text-secondary); margin: 6px 0 16px; }
+.sh-code {
+  box-sizing: border-box; width: min(240px, 100%); margin: 0 auto; padding: 24px;
+  border: 1px solid var(--border); border-radius: 16px; background: #FFFFFF; color: #14171C;
+}
+.sh-code svg { display: block; width: 100%; height: auto; }
+.sh-address { font-family: var(--font-mono); font-size: calc(12 * var(--t)); overflow-wrap: anywhere; color: var(--text-secondary); margin: 14px 0 0; user-select: all; }
+.sh-status-center { padding: 8px 0 0; color: var(--text-secondary); }
+.sh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sh-btn {
+  flex: 1 1 8em; min-height: 46px; padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--text-primary);
+  font: inherit; font-family: var(--font-ui); font-weight: 600; font-size: calc(14 * var(--t));
+}
+.sh-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-accent); }

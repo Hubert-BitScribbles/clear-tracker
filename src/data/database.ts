@@ -11,6 +11,7 @@ import * as M from './milestones';
 import { firstThreeMonths, type FirstThreeMonths } from './baseline';
 import * as CH from './challenges';
 import * as T from './timeline';
+import { readyReviews, reviewSeenKey, type Period } from './report';
 import { db, generateId, initDatabase, type DayEntryRow, type DayStatus, type DrinkAmount, type IntentionRow } from './db';
 import { addDays, mondayOf, todayIso, type Iso } from './dates';
 import type { BackupDay, BackupIntention } from './backup';
@@ -410,6 +411,12 @@ export async function getMilestoneExtras(today = todayIso()) {
 }
 export async function getIntentionsMetInMonth(year: number, month: number) {
   return C.intentionsMetInMonth(await data(), todayIso(), year, month);
+}
+/** The month's (and in January the year's) reviews not yet opened or dismissed. */
+export async function getUnseenReviews(today = todayIso()): Promise<Period[]> {
+  const ready = readyReviews(await data(), today);
+  const seen = await Promise.all(ready.map((p) => getSetting(reviewSeenKey(p), '')));
+  return ready.filter((_, i) => seen[i] === '');
 }
 export async function getFirstEntryDate() {
   return (await data()).earliest;

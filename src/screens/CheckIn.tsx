@@ -16,6 +16,7 @@ import {
   getMonthCells,
   getSetting,
   getNewMilestones,
+  getUnseenReviews,
   getWeekSummary,
   GLYPH,
   levelOf,
@@ -30,7 +31,7 @@ import iconUrl from '../assets/clear-icon-96.png';
 import { playLoggingSound, unlockAudio } from '../lib/sounds';
 import { backupNudge, SNOOZE_DAYS } from '../lib/backupNudge';
 import { SEEN_KEY, unseenRelease, type Release } from '../data/whatsNew';
-import { defaultPeriod } from '../data/report';
+import { reviewSeenKey, type Period } from '../data/report';
 import './CheckIn.css';
 import { t } from '../i18n';
 import { dayMonth, monthName, monthYear, weekdayDayMonthLong, weekdayLetter } from '../i18n/format';
@@ -157,18 +158,13 @@ export function CheckIn() {
     );
   }, [shownToday]);
 
-  // "Your August in review is ready": the first week of a month, if last month
-  // has logged days and its review hasn't been opened or dismissed.
-  const [reviewNote, setReviewNote] = useState<string | null>(null);
-  const lastMonth = defaultPeriod(shownToday);
-  const seenKey = `report_seen_${lastMonth.year}-${String(lastMonth.month).padStart(2, '0')}`;
+  // "Your August in review is ready", in the first week of a month until it's
+  // opened or dismissed; in January the past year's review too, on the same card.
+  const [reviews, setReviews] = useState<Period[]>([]);
   useEffect(() => {
-    if (Number(shownToday.slice(8, 10)) > 7) return setReviewNote(null);
-    Promise.all([getSetting(seenKey, ''), getMonthCells(lastMonth.year, lastMonth.month!)]).then(([seen, cells]) =>
-      setReviewNote(seen === '' && Object.keys(cells).length > 0 ? monthName(lastMonth.month!) : null),
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shownToday, seenKey]);
+    getUnseenReviews(shownToday).then(setReviews);
+  }, [shownToday]);
+  const reviewName = (p: Period) => (p.month ? monthName(p.month) : String(p.year));
 
   const loadId = useRef(0);
   const load = useCallback(async (y: number, m: number) => {
@@ -355,17 +351,25 @@ export function CheckIn() {
         </div>
       )}
 
-      {reviewNote && (
+      {reviews.length > 0 && (
         <div className="card ci-note" role="note">
-          <p className="ci-note-text">{t('checkin.reviewReady', { month: reviewNote })}</p>
+          <p className="ci-note-text">
+            {reviews.length === 2
+              ? t('checkin.reviewsReady', { month: reviewName(reviews[0]), year: reviews[1].year })
+              : t(reviews[0].month ? 'checkin.reviewReady' : 'checkin.yearReviewReady', { month: reviewName(reviews[0]), year: reviews[0].year })}
+          </p>
           <div className="ci-note-actions">
-            <Link className="ci-note-link" to={`/trends/review?year=${lastMonth.year}&month=${lastMonth.month}`}>{t('checkin.openIt')}</Link>
+            {reviews.map((p) => (
+              <Link key={reviewName(p)} className="ci-note-link" to={`/trends/review?year=${p.year}${p.month ? `&month=${p.month}` : ''}`}>
+                {reviews.length === 2 ? t('checkin.openReview', { period: reviewName(p) }) : t('checkin.openIt')}
+              </Link>
+            ))}
             <button
               type="button"
               className="ci-note-later"
               onClick={async () => {
-                await setSetting(seenKey, 'dismissed');
-                setReviewNote(null);
+                for (const p of reviews) await setSetting(reviewSeenKey(p), 'dismissed');
+                setReviews([]);
               }}
             >
               {t('checkin.notNow')}

@@ -543,15 +543,18 @@ export function dayOfWeekBreakdown(d: Data, year?: number): DayOfWeekStats[] {
 
 /**
  * The "of Y" in Trends' "Days tracked: X of Y": days that could have been
- * logged in the scope. A past year is all of it; the current year runs from
- * 1 January to today; "all time" runs from the first logged day to today.
+ * logged in the scope: from 1 January, or the first logged day if tracking began
+ * later (1.12.0), to the end of the year or today; "all time" runs from the first
+ * logged day to today.
  * FIX: native divided milliseconds by 24 hours, so from the March clock
  * change until November it read one day short between 00:00 and 01:00.
  */
 export function daysAvailable(today: Iso, scope: number | 'all', firstEntry: Iso | null): number {
   if (scope === 'all') return firstEntry ? daysBetween(firstEntry, today) + 1 : 0;
-  if (scope < yearOf(today)) return daysBetween(isoOf(scope, 1, 1), isoOf(scope + 1, 1, 1));
-  return daysBetween(isoOf(scope, 1, 1), today) + 1;
+  const start = isoOf(scope, 1, 1);
+  const end = scope < yearOf(today) ? isoOf(scope, 12, 31) : today;
+  const from = firstEntry && firstEntry > start && firstEntry <= end ? firstEntry : start;
+  return daysBetween(from, end) + 1;
 }
 
 export interface DayOfWeekLevels {

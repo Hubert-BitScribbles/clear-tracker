@@ -12,7 +12,7 @@ import { chosenMonthRanges, getBackupData, getChallenges, getSavingsSettings, ge
 import { deviceTimeZone, parseRegion } from '../lib/regions';
 import type { PdfBlock, PdfLevel, PdfModel } from '../lib/reportPdf';
 import { addDays, daysInMonth, isoOf, todayIso, weekdayOf } from '../data/dates';
-import { buildReport, defaultPeriod, periodBounds, previousPeriod, reportTrends, type Period, type Report, type ReportTrends } from '../data/report';
+import { buildReport, defaultPeriod, periodBounds, previousPeriod, reportTrends, reviewSeenKey, type Period, type Report, type ReportTrends } from '../data/report';
 import { TrendChart } from '../components/TrendChart';
 import { comparisonText, drinksText, wholeDrinks } from '../lib/reportText';
 import { challengeNote, drinksChangeText } from '../lib/trendText';
@@ -114,8 +114,8 @@ export function Review() {
       const d = new Data({ entries: all.dayEntries, intentions: all.intentions });
       setReport(buildReport(d, period, today, savings, ch));
       setTrends(reportTrends(d, period, today, chosenMonthRanges(ch)));
-      // Opening a month's review counts as seeing it (for the Check-in note).
-      if (period.month) setSetting(`report_seen_${period.year}-${String(period.month).padStart(2, '0')}`, 'true');
+      // Opening a review counts as seeing it (for the Check-in note).
+      setSetting(reviewSeenKey(period), 'true');
     })();
     return () => {
       cancelled = true;
@@ -224,7 +224,7 @@ export function Review() {
       </PageHead>
       <p className="rv-sub">
         {t('review.range', {
-          start: fmt(r.start), end: fmt(r.end),
+          start: fmt(r.from), end: fmt(r.end),
           year: r.end.slice(0, 4) !== r.start.slice(0, 4) ? '' : t('review.yearSuffix', { year: period.year }),
           soFar: r.complete ? '' : t('chart.soFar'), logged: r.logged, days: t('review.days', { count: r.daysInPeriod }),
         })}
@@ -465,7 +465,7 @@ export function pdfModel(r: Report, trends: ReportTrends | null, period: Period,
     ? t('report.vsMonth', { month: prev.year === period.year ? monthName(prev.month) : monthYear(prev.month, prev.year) })
     : t('report.vsYear', { year: prev.year });
   const sub = t('review.range', {
-    start: fmt(r.start), end: fmt(r.end),
+    start: fmt(r.from), end: fmt(r.end),
     year: r.end.slice(0, 4) !== r.start.slice(0, 4) ? '' : t('review.yearSuffix', { year: period.year }),
     soFar: r.complete ? '' : t('chart.soFar'), logged: r.logged, days: t('review.days', { count: r.daysInPeriod }),
   });

@@ -75,7 +75,7 @@ describe('back on track inside a report', () => {
 describe('a period still running', () => {
   it('ends today, is marked incomplete, and has no per-week figure under a week of data', () => {
     const r = buildReport(new Data({ entries: [e('2026-09-29', 'clear'), e('2026-09-30', 'a-few')], intentions: t3 }), { year: 2026, month: 9 }, '2026-09-30', null);
-    expect(r).toMatchObject({ end: '2026-09-30', complete: false, daysInPeriod: 30, logged: 2, drinksPerWeek: null, savings: null });
+    expect(r).toMatchObject({ end: '2026-09-30', complete: false, from: '2026-09-29', daysInPeriod: 2, logged: 2, drinksPerWeek: null, savings: null });
   });
 });
 

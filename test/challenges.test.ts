@@ -111,14 +111,16 @@ describe('months that can be chosen', () => {
     expect(o).toHaveLength(12);
     expect(o.at(-1)).toBe('2027-09');
   });
-  it('once a day of this month is logged (clear or not), it starts next month', () => {
-    for (const lv of ['clear', 'a-lot'] as const) {
-      const d = new Data({ entries: [e('2026-10-01', lv)], intentions: [] });
-      expect(monthOptions(d, '2026-10-20')[0]).toBe('2026-11');
-    }
+  it('this month stays while every logged day is clear: a clear January 1 can be logged first', () => {
+    const d = new Data({ entries: [e('2026-12-31', 'a-lot'), e('2027-01-01', 'clear')], intentions: [] });
+    expect(monthOptions(d, '2027-01-01')[0]).toBe('2027-01');
+  });
+  it('once a drinking day of this month is logged, it starts next month', () => {
+    const d = new Data({ entries: [e('2026-10-01', 'clear'), e('2026-10-02', 'a-few')], intentions: [] });
+    expect(monthOptions(d, '2026-10-20')[0]).toBe('2026-11');
   });
   it('rolls over the year', () => {
-    const d = new Data({ entries: [e('2026-12-02', 'clear')], intentions: [] });
+    const d = new Data({ entries: [e('2026-12-02', 'a-few')], intentions: [] });
     expect(monthOptions(d, '2026-12-05').slice(0, 2)).toEqual(['2027-01', '2027-02']);
   });
 });

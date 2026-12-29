@@ -28,7 +28,7 @@ export function Challenges() {
   }, []);
 
   if (!st) return <main className="milestones" />;
-  // This month only while none of its days is logged (monthOptions), then the next twelve.
+  // This month only while every day logged so far is clear (monthOptions), then the next twelve.
   const options = st.monthOptions.map((ym) => ({ ym, label: monthYear(Number(ym.slice(5, 7)), Number(ym.slice(0, 4))) }));
   const available = options.filter((o) => !st.settings.months.includes(o.ym));
   // Months that are over and settled move to the record (and can't be removed).

@@ -9,6 +9,12 @@ on the branch, before merging.
 - **Challenges is only challenges.** The milestone badges under Clear weekends
   and Clear weeks are gone: the page shows what's under way and Your record.
   The milestones challenges earn are on Milestones and All milestones, as before.
+- **A clear month can be chosen after it starts,** while every day of it logged
+  so far is clear. Logging a clear January 1 first used to rule out January.
+- **"Your December and 2026 in review are ready."** In the first week of January
+  Check-in's note offers the year's review too, unless the year holds only December.
+- **Counted from the first logged day.** "Days logged" in Reports and Trends no
+  longer counts days before tracking began ("116 of 116", not "116 of 365").
 - **Ready for the new year.** On 1 January:
   - Trends' streak cards said "Best 0 · 2027" beside a streak still running.
     A streak now counts in every year it ran in, at the length it had reached

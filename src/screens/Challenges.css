@@ -23,8 +23,6 @@ h2.ch-label { font-size: calc(14 * var(--t)); }
 .ch-detail { padding: 0 14px 12px; margin-top: -4px; }
 .ch-line { font-size: calc(12 * var(--t)); line-height: calc(18 * var(--t)); color: var(--on-card-secondary); }
 .ch-now { font-weight: 600; color: var(--on-card-primary); }
-.ch-badges { padding: 0 10px 2px; }
-.ch-badges .badge { box-shadow: none; border: var(--card-border) solid var(--border); }
 /* The record: one line per kind, opening to every weekend, week or month taken on. */
 .ch-rec { border-top: var(--card-border) solid var(--border); }
 .ch-rec summary {

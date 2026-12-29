@@ -3,20 +3,19 @@ import { PageHead } from '../components/PageHead';
 import { Link } from 'react-router-dom';
 import { HelpLinks } from '../components/HelpLink';
 import { MilestonesNav } from '../components/SegmentNav';
-import { TierBadges } from '../components/TierBadges';
-import { getChallengeStatus, monthSettled, setChallengeOn, setChallenges, tiersFrom, WEEK_TIERS, WEEKEND_TIERS, type SpanRecord } from '../data/database';
+import { getChallengeStatus, monthSettled, setChallengeOn, setChallenges, type SpanRecord } from '../data/database';
 import { addDays, mondayOf, todayIso } from '../data/dates';
-import { dayText, monthStatusText, monthTitle, spanStatusText, spanText } from '../lib/challengeText';
+import { dayText, monthStatusText, monthTitle, pastSpanText, sinceText, spanStatusText } from '../lib/challengeText';
 import './Milestones.css';
 import './Challenges.css';
 import { rich, t, type Key } from '../i18n';
-import { dayMonth, monthYear } from '../i18n/format';
+import { monthYear } from '../i18n/format';
 
 // Challenges: optional, all-or-nothing goals the user takes on. Weekends and
 // weeks start like an intention — this one if it hasn't started (nothing
 // logged in it yet), otherwise the next — and only count from then on.
-
-const fmt = dayMonth;
+// This page is what's under way and the record. The milestones challenges earn
+// are on Milestones and All milestones (Hubert, 29 December 2026).
 
 export function Challenges() {
   const [st, setSt] = useState<Awaited<ReturnType<typeof getChallengeStatus>> | null>(null);
@@ -55,7 +54,7 @@ export function Challenges() {
       </details>
     );
   const spans = (kind: 'weekend' | 'week') =>
-    st.record[kind].map((r) => ({ key: r.first, when: spanText(r.first, r.last), state: r.state }));
+    st.record[kind].map((r) => ({ key: r.first, when: pastSpanText(r.first, r.last), state: r.state }));
   const hasRecord = st.record.weekend.length + st.record.week.length + pastMonths.length > 0;
 
   /** "Starts this Friday, Oct 2" / "Starts next Monday, Oct 5 — this week already has logged days" */
@@ -70,9 +69,6 @@ export function Challenges() {
     const on = kind === 'weekend' ? st.weekendOn : st.weekOn;
     const runStart = st.runStart[kind];
     const now = kind === 'weekend' ? st.weekendNow : st.weekNow;
-    const earned = kind === 'weekend' ? st.weekends : st.weeks;
-    const tiers = kind === 'weekend' ? WEEKEND_TIERS : WEEK_TIERS;
-    const ever = (kind === 'weekend' ? st.settings.weekendRuns : st.settings.weekRuns).length > 0;
     const label = t(`challenges.label.${kind}` as Key);
     return (
       <section className="card ch-card" aria-labelledby={`ch-${kind}`}>
@@ -98,25 +94,13 @@ export function Challenges() {
         <div className="ch-detail">
           {on && runStart ? (
             <>
-              <p className="ch-line">{runStart > today ? startsText(kind, runStart) : t('challenges.since', { date: dayText(runStart) })}</p>
+              <p className="ch-line">{runStart > today ? startsText(kind, runStart) : t('challenges.since', { date: sinceText(runStart) })}</p>
               {now && <p className="ch-line ch-now">{spanStatusText(now, kind)}</p>}
             </>
           ) : (
             <p className="ch-line">{t('challenges.ifOn', { starts: startsText(kind, kind === 'weekend' ? st.weekendStartsIfOn : st.weekStartsIfOn) })}</p>
           )}
         </div>
-        {ever && earned.length > 0 && (
-          <div className="ch-badges">
-            <TierBadges
-              glyph="○"
-              tiers={tiers}
-              earned={tiersFrom(earned, tiers)}
-              progress={earned.length}
-              title={(n) => kind === 'weekend' ? (n === 1 ? t('ms.clearWeekend1') : t('ms.clearWeekendN', { n })) : (n === 1 ? t('ms.clearWeek1') : t('ms.clearWeekN', { n }))}
-              formatDate={fmt}
-            />
-          </div>
-        )}
       </section>
     );
   };

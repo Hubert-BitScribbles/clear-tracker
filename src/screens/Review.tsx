@@ -240,7 +240,7 @@ export function Review() {
               <div><p className="rv-stat-value">{r.logged}<span className="rv-of"> / {r.daysInPeriod}</span></p><p className="rv-stat-label">{t('review.daysLogged')}</p></div>
               {/* Follows the sections chosen: no intention figures if Intention is left out. */}
               {show('intention') && (
-                <div><p className="rv-stat-value">{r.weeks.met}<span className="rv-of"> / {r.weeks.counted}</span></p><p className="rv-stat-label">{t('review.weeksMet')}</p></div>
+                <div><p className="rv-stat-value">{r.weeks.counted ? <>{r.weeks.met}<span className="rv-of"> / {r.weeks.counted}</span></> : '—'}</p><p className="rv-stat-label">{t('review.weeksMet')}</p></div>
               )}
             </div>
             {r.previous && <p className="rv-muted rv-compare">{comparisonText(r.levels.clear, r.previous.clear, prevLabel)}</p>}
@@ -481,7 +481,7 @@ export function pdfModel(r: Report, trends: ReportTrends | null, period: Period,
     const stats = [
       { value: String(r.levels.clear), label: t('review.clearDays') },
       { value: String(r.logged), of: `/ ${r.daysInPeriod}`, label: t('review.daysLogged') },
-      ...(show('intention') ? [{ value: String(r.weeks.met), of: `/ ${r.weeks.counted}`, label: t('review.weeksMet') }] : []),
+      ...(show('intention') ? [{ ...(r.weeks.counted ? { value: String(r.weeks.met), of: `/ ${r.weeks.counted}` } : { value: '—' }), label: t('review.weeksMet') }] : []),
     ];
     sections.push({ blocks: [{ kind: 'stats', items: stats }, ...(r.previous ? [{ kind: 'text' as const, text: comparisonText(r.levels.clear, r.previous.clear, prevLabel), style: 'muted' as const }] : []), legend(r.levels)] });
     if (show('days')) {

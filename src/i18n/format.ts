@@ -2,6 +2,7 @@
 // from the browser's built-in formats (German gives "Januar", and Austria
 // "Jänner", without translation). Money is in lib/savings.ts.
 
+import { todayIso } from '../data/dates';
 import { language, locale, t } from './index';
 
 /** The locale used for words such as month names. English uses US forms ("Sep", not "Sept"). */
@@ -25,6 +26,12 @@ const date = (iso: string, o: Intl.DateTimeFormatOptions) =>
 export const dayMonth = (iso: string) => date(iso, { month: 'short', day: 'numeric' });
 /** "Sep 3, 2026" */
 export const dayMonthYear = (iso: string) => date(iso, { month: 'short', day: 'numeric', year: 'numeric' });
+/** "Sep 3", or "Sep 3, 2026" once that's not this year: for dates that stay on screen for years. */
+export const dayMonthPast = (iso: string) => (iso.slice(0, 4) === todayIso().slice(0, 4) ? dayMonth(iso) : dayMonthYear(iso));
+/** "Oct 2 – 4, 2026": a stretch of days with its year, in each language's own order. */
+export const spanYear = (first: string, last: string) =>
+  new Intl.DateTimeFormat(wordLocale(), { month: 'short', day: 'numeric', year: 'numeric', timeZone: UTC })
+    .formatRange(Date.parse(`${first}T00:00:00Z`), Date.parse(`${last}T00:00:00Z`));
 /** "Thu, Sep 3" */
 export const weekdayDayMonth = (iso: string) => date(iso, { weekday: 'short', month: 'short', day: 'numeric' });
 /** "Thursday, September 3" */

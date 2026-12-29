@@ -256,11 +256,11 @@ export async function getDaysAvailable(scope: number | 'all') {
 export async function getSavingsEstimate(baselinePerWeek: number, scope: number | 'all') {
   return C.savingsEstimate(await data(), baselinePerWeek, scope === 'all' ? undefined : scope);
 }
-/** Best week and clear-day streaks for a year (ending in it), or all time. */
+/** Best week and clear-day streaks for a year, or all time. */
 export async function getBestStreaks(scope: number | 'all') {
   const d = await data();
   const year = scope === 'all' ? undefined : scope;
-  return { week: C.bestWeekStreak(d, todayIso(), year), day: C.bestClearDayStreak(d, year) };
+  return { week: C.bestWeekStreak(d, todayIso(), year), day: C.bestClearDayStreak(d, todayIso(), year) };
 }
 export async function getClearTierEarnings() {
   return C.clearTierEarnings(await data());

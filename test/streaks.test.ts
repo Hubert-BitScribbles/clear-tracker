@@ -16,13 +16,14 @@ const clearDays = (from: string, n: number) =>
 const target1 = [{ id: 'i', weekly_target: 1, effective_date: '2024-01-01', created_at: '', updated_at: '' }];
 
 describe('best streaks by year', () => {
-  it('a streak over New Year counts in full toward the later year', () => {
+  it('a streak over New Year counts in both years, at the length it had reached by the end of each', () => {
     // Every day clear from Mon 2 Dec 2024 to Sun 19 Jan 2025: 7 met weeks.
     const d = new Data({ entries: clearDays('2024-12-02', 49), intentions: target1 });
     expect(bestWeekStreak(d, '2025-06-01', 2025)).toBe(7);
-    expect(bestWeekStreak(d, '2025-06-01', 2024)).toBe(0);
-    expect(bestClearDayStreak(d, 2025)).toBe(49);
-    expect(bestClearDayStreak(d, 2024)).toBe(0);
+    expect(bestWeekStreak(d, '2025-06-01', 2024)).toBe(4); // Dec 2, 9, 16, 23 (Dec 30's Thursday is in 2025)
+    expect(bestClearDayStreak(d, '2025-06-01', 2025)).toBe(49);
+    expect(bestClearDayStreak(d, '2025-06-01', 2024)).toBe(30);
+    expect(bestClearDayStreak(d, '2025-06-01', 2023)).toBe(0);
   });
 
   it('the current streak counts toward this year, and never exceeds this year\'s best', async () => {
@@ -33,8 +34,19 @@ describe('best streaks by year', () => {
     const best = await P.getBestStreaks(2026);
     expect(now).toBe(7); // Dec 1 → current week (Jan 12), all met
     expect(best.week).toBe(7);
-    expect((await P.getBestStreaks(2025)).week).toBe(0);
+    expect((await P.getBestStreaks(2025)).week).toBe(4);
     vi.useRealTimers();
+  });
+
+  it('1 January, nothing logged yet: this year\'s best is the streak still running', () => {
+    // Clear from Mon 7 Dec to Thu 31 Dec 2026. Fri 1 Jan 2027 is in 2026's last week.
+    const d = new Data({ entries: clearDays('2026-12-07', 25), intentions: target1 });
+    expect(bestWeekStreak(d, '2027-01-01', 2027)).toBe(4);
+    expect(bestClearDayStreak(d, '2027-01-01', 2027)).toBe(25);
+    expect(bestWeekStreak(d, '2027-01-01', 2026)).toBe(4);
+    // A week later with nothing logged, the day streak has ended and stays in 2026.
+    expect(bestClearDayStreak(d, '2027-01-08', 2027)).toBe(0);
+    expect(bestClearDayStreak(d, '2027-01-08', 2026)).toBe(25);
   });
 
   it('all time equals native: max(longest, current), across many scenarios', async () => {

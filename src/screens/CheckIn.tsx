@@ -346,7 +346,7 @@ export function CheckIn() {
       {challengeLine && <p className="ci-challenge">{challengeLine}</p>}
       {newMilestone && (
         <div className="ci-milestone" role="status">
-          <Link className="ci-milestone-link" to="/milestones" onClick={() => markMilestonesSeen([newMilestone.id])}>
+          <Link className="ci-milestone-link" to={`/milestones?year=${newMilestone.date.slice(0, 4)}`} onClick={() => markMilestonesSeen([newMilestone.id])}>
             <span className="ci-milestone-glyph" aria-hidden="true">{GLYPH[newMilestone.kind]}</span> {newMilestone.title}
           </Link>
           <button type="button" className="ci-milestone-x" aria-label={t('checkin.dismiss', { title: newMilestone.title })} onClick={() => seeMilestone(newMilestone)}>

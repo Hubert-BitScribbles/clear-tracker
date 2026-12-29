@@ -624,39 +624,50 @@ export function savingsEstimate(d: Data, baselinePerWeek: number, year?: number)
 }
 
 // ---- Streaks by year --------------------------------------------------------
-// A streak counts toward the year it ends in (or is still running in), at
-// its full length. So a streak running over New Year counts once, in the
-// later year, and the current streak never exceeds its own year's best.
+// A streak counts toward every year it ran in, at the length it had reached
+// by the end of that year (or by now). So a streak running over New Year
+// keeps its December length in the old year and its full length in the new
+// one, and the current streak never exceeds this year's best, even on
+// 1 January. (Before 1.12.0 it counted only in the year it ended in, so a past
+// year could lose its best streak once that streak ran on.)
 
 /** Runs of consecutive met weeks; the current week joins only if already met. */
-function weekStreakRuns(d: Data, today: Iso): { length: number; lastWeek: Iso }[] {
+function weekStreakRuns(d: Data, today: Iso): Iso[][] {
   const weeks = d.completedWeeks(today);
   const current = mondayOf(today);
   if (d.earliest && d.weekMet(current)) weeks.push(current);
-  const out: { length: number; lastWeek: Iso }[] = [];
-  let len = 0;
-  weeks.forEach((w, i) => {
-    if (d.weekMet(w)) len++;
-    else len = 0;
-    const next = weeks[i + 1];
-    if (len > 0 && (!next || !d.weekMet(next))) out.push({ length: len, lastWeek: w });
-  });
+  const out: Iso[][] = [];
+  let run: Iso[] = [];
+  for (const w of weeks) {
+    if (d.weekMet(w)) {
+      if (run.length === 0) out.push(run);
+      run.push(w);
+    } else run = [];
+  }
   return out;
 }
 
-/** Best week streak ending in a year (by its last week's Thursday), or overall. */
-export function bestWeekStreak(d: Data, today: Iso, year?: number): number {
-  return weekStreakRuns(d, today)
-    .filter((r) => year === undefined || yearOf(addDays(r.lastWeek, 3)) === year)
-    .reduce((m, r) => Math.max(m, r.length), 0);
+/** The length a run had reached by the end of a year; 0 if it didn't run in that year. */
+function lengthInYear(years: number[], year: number): number {
+  return years.includes(year) ? years.filter((y) => y <= year).length : 0;
 }
 
-/** Best run of consecutive clear days ending in a year, or overall. */
-export function bestClearDayStreak(d: Data, year?: number): number {
+/** Best week streak in a year (a week belongs to its Thursday's year), or overall. */
+export function bestWeekStreak(d: Data, today: Iso, year?: number): number {
+  // A streak still running counts this year from 1 January, before any week of it is met.
+  const running = year === yearOf(today) ? currentWeekStreak(d, today) : 0;
+  return weekStreakRuns(d, today)
+    .map((r) => (year === undefined ? r.length : lengthInYear(r.map((w) => yearOf(addDays(w, 3))), year)))
+    .reduce((m, n) => Math.max(m, n), running);
+}
+
+/** Best run of consecutive clear days in a year, or overall. */
+export function bestClearDayStreak(d: Data, today: Iso, year?: number): number {
+  const running = year === yearOf(today) ? currentClearDayStreak(d, today) : 0;
   const clear = d.datesAsc.filter((iso) => d.status(iso) === 'clear');
   return runs(clear)
-    .filter((r) => year === undefined || yearOf(clear[r.start + r.length - 1]) === year)
-    .reduce((m, r) => Math.max(m, r.length), 0);
+    .map((r) => (year === undefined ? r.length : lengthInYear(clear.slice(r.start, r.start + r.length).map(yearOf), year)))
+    .reduce((m, n) => Math.max(m, n), running);
 }
 
 // ---- Clear-day and streak milestones --------------------------------------

@@ -53,7 +53,7 @@ with sync_playwright() as p:
     line = pg.locator('.ci-milestone')
     newest = pg.evaluate("async () => (await (await import('/src/data/database.ts')).getNewMilestones('2026-09-30'))[0].title")
     check('milestone line shows the newest unseen milestone, by its own title', line.count() == 1 and newest in line.inner_text(), line.inner_text() if line.count() else '')
-    check('milestone line links to Milestones', pg.locator('.ci-milestone-link').get_attribute('href') == '#/milestones')
+    check('milestone line links to Milestones', pg.locator('.ci-milestone-link').get_attribute('href') .startswith('#/milestones?year='))
     pg.get_by_role('button', name=f'Dismiss: {newest}').click(); pg.wait_for_timeout(500)
     after = pg.locator('.ci-milestone-link').inner_text() if pg.locator('.ci-milestone').count() else ''
     check('✕ dismisses it; the next one (if any) takes its place', newest not in after, after)

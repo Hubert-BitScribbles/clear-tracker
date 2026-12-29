@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PageHead } from '../components/PageHead';
 import { HelpLinks } from '../components/HelpLink';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Badge } from '../components/Badge';
 import { MilestonesNav } from '../components/SegmentNav';
 import {
@@ -30,7 +30,8 @@ interface Data {
 export function Milestones() {
   const [data, setData] = useState<Data | null>(null);
   const thisYear = yearOf(todayIso());
-  const [scope, setScope] = useState<number | 'all'>(thisYear);
+  const [params] = useSearchParams();
+  const [scope, setScope] = useState<number | 'all'>(Number(params.get('year')) || thisYear); // ?year=2026: from Check-in's milestone line
 
   useEffect(() => {
     let cancelled = false;

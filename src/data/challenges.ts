@@ -83,6 +83,19 @@ export function monthOptions(d: Data, today: Iso, count = 12): string[] {
   });
 }
 
+/**
+ * The January Check-in can ask about, as 'YYYY-01', from 31 December to
+ * 7 January; null once it's chosen or a drinking day in it is logged.
+ */
+export function januaryToSuggest(d: Data, today: Iso, months: string[]): string | null {
+  const y = Number(today.slice(0, 4));
+  const day = today.slice(5);
+  const ym = day === '12-31' ? `${y + 1}-01` : day >= '01-01' && day <= '01-07' ? `${y}-01` : null;
+  if (!ym || months.includes(ym)) return null;
+  for (let x = `${ym}-01`; x <= today; x = addDays(x, 1)) if (d.status(x) === 'drinking') return null;
+  return ym;
+}
+
 /** Switch a run on (from the right start date) or off (ending today). */
 export function toggleRun(runs: Run[], on: boolean, start: Iso, today: Iso): Run[] {
   if (on === isOn(runs)) return runs;

@@ -17,7 +17,8 @@ export interface Release {
 
 /** Newest first. */
 export const RELEASES: Release[] = [
-  { version: '1.12.0', date: '2026-12-30', items: ['whatsNew.v1_12_0.challenges', 'whatsNew.v1_12_0.month', 'whatsNew.v1_12_0.review', 'whatsNew.v1_12_0.newYear'] },
+  // 1.12.0's news too, a day apart: Check-in's note leads with that, not with the January question just answered.
+  { version: '1.12.1', date: '2026-12-30', items: ['whatsNew.v1_12_0.challenges', 'whatsNew.v1_12_0.month', 'whatsNew.v1_12_0.review', 'whatsNew.v1_12_0.newYear', 'whatsNew.v1_12_1.january'] },
   { version: '1.11.0', date: '2026-12-29', items: ['whatsNew.v1_11_0.share'] },
   { version: '1.10.2', date: '2026-12-29', items: ['whatsNew.v1_10_2.nudgeName'] },
   { version: '1.10.1', date: '2026-12-10', items: ['whatsNew.v1_10_1.thisWeek'] },

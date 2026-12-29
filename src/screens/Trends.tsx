@@ -15,7 +15,7 @@ import {
   getYearsWithEntries,
   type DayOfWeekLevels,
 } from '../data/database';
-import { daysBetween, isoOf, mondayOf, todayIso, yearOf } from '../data/dates';
+import { addDays, daysBetween, isoOf, mondayOf, todayIso, yearOf } from '../data/dates';
 import { Data as Snapshot, weeksMetCount } from '../data/compute';
 import { SavingsCard } from '../components/SavingsCard';
 import { TrendsNav } from '../components/SegmentNav';
@@ -30,7 +30,7 @@ import { challengeNote, drinksChangeText, monthVsPrevious, type DrinksTrend } fr
 import { chosenMonthRanges, getChallenges } from '../data/database';
 import './Trends.css';
 import { t, type Key } from '../i18n';
-import { dayMonth, dayMonthYear, monthName, monthYear, weekdayName } from '../i18n/format';
+import { dayMonth, dayMonthLong, dayMonthYear, monthName, monthYear, weekdayName } from '../i18n/format';
 
 // Port of the native app/(tabs)/trends.tsx. Differences:
 // - The "Check-in responses" section is gone, with the check-in questions.
@@ -53,6 +53,8 @@ import { dayMonth, dayMonthYear, monthName, monthYear, weekdayName } from '../i1
 type Scope = number | 'all';
 
 const labelFor = dayMonth;
+/** Monday of a year's first week (weeks belong to their Thursday's year): 2027's is January 4. */
+const firstMonday = (year: number) => mondayOf(isoOf(year, 1, 4));
 
 interface Data {
   years: number[];
@@ -143,10 +145,12 @@ export function Trends() {
         let compare: Data['compare'] = null;
         if (r.complete && r.previous) compare = { before: r.previous.clear, label: t('report.vsYear', { year: scope - 1 }) };
         if (!r.complete) {
-          const last = sameStretchLastYear(r.start, r.end);
+          // Up to yesterday until today is logged, so an unlogged today never reads as a day behind.
+          const upTo = d.byDate.has(today) ? r.end : addDays(r.end, -1);
+          const last = sameStretchLastYear(r.start, upTo);
           const prev = summarizeRange(d, last.start, last.end);
           // As in the report: only if tracking had begun by the start of that stretch.
-          if (prev.logged > 0 && first !== null && first <= last.start) compare = { before: prev.levels.clear, label: t('trends.sameTimeLastYear') };
+          if (upTo >= r.start && prev.logged > 0 && first !== null && first <= last.start) compare = { before: prev.levels.clear, label: t('trends.sameTimeLastYear') };
         }
         glance = {
           total: r.levels.clear,
@@ -268,7 +272,7 @@ export function Trends() {
             {/* Clear days and weeks met lead; days logged is context (rc.13). */}
             <div className="tr-hero-row">
               <div><p className="tr-hero-value">{data.total}</p><p className="tr-stat-label">{t('trends.clearDays')}</p></div>
-              <div><p className="tr-hero-value">{data.weeksMet}<span className="tr-of">{t('trends.ofTotal', { total: data.weeksCounted })}</span></p><p className="tr-stat-label">{t('trends.weeksMet')}</p></div>
+              <div><p className="tr-hero-value">{data.weeksCounted ? <>{data.weeksMet}<span className="tr-of">{t('trends.ofTotal', { total: data.weeksCounted })}</span></> : '—'}</p><p className="tr-stat-label">{t('trends.weeksMet')}</p></div>
             </div>
             {data.compare && <p className="tr-compare">{comparisonText(data.total, data.compare.before, data.compare.label)}</p>}
             <p className="tr-glance-logged">{t('trends.daysLogged', { count: data.trackedDays, available: data.availableDays })}</p>
@@ -323,7 +327,9 @@ export function Trends() {
             <p className="tr-empty-text">
               {data.intentionStart && data.intentionStart.slice(0, 4) > String(alignmentYear)
                 ? t('trends.intentionLater', { date: dayMonthYear(data.intentionStart), year: alignmentYear })
-                : t('trends.noWeeks', { year: alignmentYear })}
+                : firstMonday(alignmentYear) > todayIso()
+                  ? t('trends.firstWeek', { date: dayMonthLong(firstMonday(alignmentYear)), year: alignmentYear, before: alignmentYear - 1 })
+                  : t('trends.noWeeks', { year: alignmentYear })}
             </p>
           ) : (
             <div className="card tr-card">

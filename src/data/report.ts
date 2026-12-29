@@ -6,7 +6,7 @@
 // ranges they are, and never grades.
 
 import { Data } from './compute';
-import { addDays, daysInMonth, isoOf, mondayOf, yearOf, type Iso } from './dates';
+import { addDays, daysBetween, daysInMonth, isoOf, mondayOf, yearOf, type Iso } from './dates';
 import type { DrinkAmount } from './db';
 import { monthChallenge, type ChallengeSettings } from './challenges';
 import { estimate, MIN_LOGGED_MONTH, rate, type DrinksEstimate } from './trend';
@@ -28,7 +28,9 @@ export interface Report {
   start: Iso;
   end: Iso; // the period's last day, or today if the period is still running
   complete: boolean;
-  daysInPeriod: number;
+  /** The first day counted: the period's start, or the first logged day if tracking began within it. */
+  from: Iso;
+  daysInPeriod: number; // from `from` to `end`
   logged: number;
   levels: Record<Level, number>;
   // before: completed weeks in the period from before the first intention (not measured)
@@ -89,6 +91,8 @@ export function buildReport(
 ): Report {
   const { start, endFull } = periodBounds(p);
   const end = endFull < today ? endFull : today;
+  // Days before tracking began weren't missed, so they aren't counted (1.12.0).
+  const from = d.earliest && d.earliest > start && d.earliest <= end ? d.earliest : start;
   const days: Iso[] = [];
   for (let x = start; x <= end; x = addDays(x, 1)) days.push(x);
 
@@ -199,7 +203,8 @@ export function buildReport(
     start,
     end,
     complete: endFull < today,
-    daysInPeriod: days.length,
+    from,
+    daysInPeriod: daysBetween(from, end) + 1,
     logged,
     levels,
     weeks: { counted: weeks.length, met, exceeded, unclear, before: d.completedWeeks(today).filter((w) => weekIn(w, p)).length - done },
@@ -246,6 +251,23 @@ export function milestonesInPeriod(
   return earnedMilestones(d, today, { challenges })
     .filter((m) => m.date >= start && m.date <= end)
     .map(({ title, date, kind }) => ({ title, date, kind }));
+}
+
+/** Where "this review has been opened or dismissed" is kept, for Check-in's note. */
+export const reviewSeenKey = (p: Period) => `report_seen_${p.year}${p.month ? `-${String(p.month).padStart(2, '0')}` : ''}`;
+
+/**
+ * The reviews Check-in can mention: in the first week of a month, last month's;
+ * in the first week of January, the past year's too, when it holds more than
+ * December.
+ */
+export function readyReviews(d: Data, today: Iso): Period[] {
+  if (Number(today.slice(8, 10)) > 7) return [];
+  const last = defaultPeriod(today);
+  const { start, endFull } = periodBounds(last);
+  const out: Period[] = d.anyEntryBetween(start, endFull) ? [last] : [];
+  if (last.month === 12 && d.datesAsc.some((x) => yearOf(x) === last.year && x < start)) out.push({ year: last.year, month: null });
+  return out;
 }
 
 /** The default report: the last complete month (or this one, if there's no earlier data). */

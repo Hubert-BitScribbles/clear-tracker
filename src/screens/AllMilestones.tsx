@@ -31,7 +31,7 @@ import {
 } from '../data/database';
 import './Milestones.css';
 import { t } from '../i18n';
-import { dayMonth, monthYear } from '../i18n/format';
+import { dayMonthPast, monthYear } from '../i18n/format';
 
 // Port of the native app/all-milestones.tsx. Differences:
 // - FIX: the week-streak tiers listed are the ones that can be earned
@@ -50,7 +50,7 @@ import { dayMonth, monthYear } from '../i18n/format';
 // - Consistency (week streaks) shows for everyone; native tied it to the
 //   clear-day-streak setting, but week streaks never punish a drinking day.
 
-const formatShort = dayMonth;
+const formatShort = dayMonthPast;
 
 interface Data {
   m: MilestonesData;
@@ -185,19 +185,19 @@ export function AllMilestones() {
 
       <h2 className="sub-head ms-all-sec">{t('all.comingBack')}</h2>
       <p className="ms-all-note">{t('all.comingBackNote')}</p>
-      <TierBadges size="all" mode="all" glyph="↺" tiers={BACK_ON_TRACK_TIERS}
+      <TierBadges size="all" glyph="↺" tiers={BACK_ON_TRACK_TIERS}
         earned={tiersFrom(ex.backOnTrack, BACK_ON_TRACK_TIERS)} progress={ex.backOnTrack.length}
         title={(n) => (n === 1 ? t('ms.back1') : t('ms.backN', { n }))} formatDate={formatShort} />
 
       <h2 className="sub-head ms-all-sec">{t('all.keptFew')}</h2>
       <p className="ms-all-note">{t('all.keptFewNote')}</p>
-      <TierBadges size="all" mode="all" glyph="✎" tiers={KEPT_TO_A_FEW_TIERS}
+      <TierBadges size="all" glyph="✎" tiers={KEPT_TO_A_FEW_TIERS}
         earned={tiersFrom(ex.keptToAFew, KEPT_TO_A_FEW_TIERS)} progress={ex.keptToAFew.length}
         title={(n) => (n === 1 ? t('ms.fewWeek1') : t('ms.fewWeekN', { n }))} formatDate={formatShort} />
 
       <h2 className="sub-head ms-all-sec">{t('all.honest')}</h2>
       <p className="ms-all-note">{t('all.honestNote')}</p>
-      <TierBadges size="all" mode="all" glyph="✎" tiers={HONEST_LOGGING_TIERS}
+      <TierBadges size="all" glyph="✎" tiers={HONEST_LOGGING_TIERS}
         earned={tiersFrom(ex.honest, HONEST_LOGGING_TIERS)} progress={ex.honest.length}
         title={(n) => (n === 1 ? t('ms.sameDay1') : t('ms.sameDayN', { n }))} formatDate={formatShort} />
 
@@ -217,11 +217,11 @@ export function AllMilestones() {
           <h2 className="sub-head ms-all-sec">{t('all.challenges')}</h2>
           <p className="ms-all-note">{t('all.challengesNote')}</p>
           {data.challenges.settings.weekendRuns.length > 0 && (
-            <TierBadges size="all" mode="all" glyph="◐" tiers={WEEKEND_TIERS} earned={tiersFrom(data.challenges.weekends, WEEKEND_TIERS)}
+            <TierBadges size="all" glyph="◐" tiers={WEEKEND_TIERS} earned={tiersFrom(data.challenges.weekends, WEEKEND_TIERS)}
               progress={data.challenges.weekends.length} title={(n) => (n === 1 ? t('ms.clearWeekend1') : t('ms.clearWeekendN', { n }))} formatDate={formatShort} />
           )}
           {data.challenges.settings.weekRuns.length > 0 && (
-            <TierBadges size="all" mode="all" glyph="◑" tiers={WEEK_TIERS} earned={tiersFrom(data.challenges.weeks, WEEK_TIERS)}
+            <TierBadges size="all" glyph="◑" tiers={WEEK_TIERS} earned={tiersFrom(data.challenges.weeks, WEEK_TIERS)}
               progress={data.challenges.weeks.length} title={(n) => (n === 1 ? t('ms.clearWeek1') : t('ms.clearWeekN', { n }))} formatDate={formatShort} />
           )}
           {data.challenges.months.filter((x) => x.state !== 'ended').map((x) => (
@@ -232,7 +232,7 @@ export function AllMilestones() {
 
       <h2 className="sub-head ms-all-sec">{t('all.growth')}</h2>
       <p className="ms-all-note">{t('all.growthNote')}</p>
-      <TierBadges size="all" mode="all" glyph="✦" tiers={BEYOND_TARGET_TIERS}
+      <TierBadges size="all" glyph="✦" tiers={BEYOND_TARGET_TIERS}
         earned={tiersFrom(ex.beyondTarget, BEYOND_TARGET_TIERS)} progress={ex.beyondTarget.length}
         title={(n) => (n === 1 ? t('ms.beyond1') : t('ms.beyondN', { n }))} formatDate={formatShort} />
     </main>

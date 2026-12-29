@@ -4,6 +4,30 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.12.0 — 30 December 2026
+
+- **Challenges is only challenges.** The milestone badges under Clear weekends
+  and Clear weeks are gone: the page shows what's under way and Your record.
+  The milestones challenges earn are on Milestones and All milestones, as before.
+- **A clear month can be chosen after it starts,** while every day of it logged
+  so far is clear. Logging a clear January 1 first used to rule out January.
+- **"Your December and 2026 in review are ready."** In the first week of January
+  Check-in's note offers the year's review too, unless the year holds only December.
+- **Counted from the first logged day.** "Days logged" in Reports and Trends no
+  longer counts days before tracking began ("116 of 116", not "116 of 365").
+- **Ready for the new year.** On 1 January:
+  - Trends' streak cards said "Best 0 · 2027" beside a streak still running.
+    A streak now counts in every year it ran in, at the length it had reached
+    by the end of that year, so 2026 keeps its best too when a streak runs on.
+  - The line on Check-in for a milestone dated in December opened Milestones on
+    an empty 2027; it now opens on the milestone's own year.
+  - "1 fewer clear day than the same time last year" showed before today was
+    logged; the comparison now runs to yesterday until it is.
+  - Until Monday 4 January, Trends → Week by week says when 2027's first week
+    starts, and weeks met shows a dash rather than "0 / 0" (Reports too).
+  - Dates from earlier years show the year on All milestones and in the
+    Challenges record ("Reached Nov 8, 2026").
+
 ## 1.11.0 — 29 December 2026
 
 - **Share Clear Tracker, first in Settings.** One tap opens the device's

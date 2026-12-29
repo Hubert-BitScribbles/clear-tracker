@@ -11,7 +11,12 @@ function nativeElapsed(year: number, now: Date) {
 describe('days available (Trends "X of Y")', () => {
   it('past years are whole years, leap years included', () => {
     expect(daysAvailable('2026-09-30', 2025, '2024-05-01')).toBe(365);
-    expect(daysAvailable('2026-09-30', 2024, '2024-05-01')).toBe(366);
+    expect(daysAvailable('2026-09-30', 2024, '2023-05-01')).toBe(366);
+  });
+  it('the year tracking began counts from the first logged day', () => {
+    expect(daysAvailable('2026-09-30', 2024, '2024-05-01')).toBe(245);
+    expect(daysAvailable('2027-01-01', 2026, '2026-09-07')).toBe(116);
+    expect(daysAvailable('2026-10-01', 2026, '2026-09-07')).toBe(25);
   });
   it('current year runs from 1 January to today inclusive', () => {
     expect(daysAvailable('2026-01-01', 2026, null)).toBe(1);

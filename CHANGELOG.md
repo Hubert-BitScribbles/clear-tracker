@@ -4,6 +4,13 @@ The version shows in Settings → About and in "Report a problem", so a report
 can be matched to what was live. The number lives in `package.json`; update it
 on the branch, before merging.
 
+## 1.12.1 — 30 December 2026
+
+- **"Thinking about a clear January?"** Check-in asks from 31 December to
+  7 January. "Take a look" opens Challenges with January picked in the list,
+  not yet added; it shows until January is added, a drinking day in January is
+  logged, or "Not now". The update note and backup reminder wait behind it.
+
 ## 1.12.0 — 30 December 2026
 
 - **Challenges is only challenges.** The milestone badges under Clear weekends

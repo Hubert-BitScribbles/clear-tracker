@@ -313,6 +313,15 @@ export async function setChallenges(c: CH.ChallengeSettings): Promise<void> {
   await setSetting('challenges', JSON.stringify({ ...c, months: [...new Set(c.months)].sort() }));
 }
 
+/** Where "Not now" on Check-in's January question is kept, one for each January. */
+export const januarySeenKey = (ym: string) => `january_note_${ym}`;
+/** The January to ask about on Check-in ("Thinking about a clear January?"), or null. */
+export async function getJanuaryToSuggest(today = todayIso()): Promise<string | null> {
+  const [d, c] = await Promise.all([data(), getChallenges()]);
+  const ym = CH.januaryToSuggest(d, today, c.months);
+  return ym && (await getSetting(januarySeenKey(ym), '')) === '' ? ym : null;
+}
+
 /** Take on (or stop) clear weekends or weeks; a new run starts on the right date. */
 export async function setChallengeOn(kind: 'weekend' | 'week', on: boolean, today = todayIso()): Promise<void> {
   const [d, c] = await Promise.all([data(), getChallenges()]);

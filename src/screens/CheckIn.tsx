@@ -15,10 +15,12 @@ import {
   setSetting,
   getMonthCells,
   getSetting,
+  getJanuaryToSuggest,
   getNewMilestones,
   getUnseenReviews,
   getWeekSummary,
   GLYPH,
+  januarySeenKey,
   levelOf,
   markMilestonesSeen,
   type Earned,
@@ -166,6 +168,15 @@ export function CheckIn() {
   }, [shownToday]);
   const reviewName = (p: Period) => (p.month ? monthName(p.month) : String(p.year));
 
+  // "Thinking about a clear January?", 31 December to 7 January (Hubert, 29
+  // December 2026), until January is chosen, a drinking day in it is logged, or
+  // "Not now". It opens Challenges, where the caution about stopping suddenly is.
+  const [january, setJanuary] = useState<string | null>(null);
+  const refreshJanuary = useCallback(async () => setJanuary(await getJanuaryToSuggest()), []);
+  useEffect(() => {
+    refreshJanuary();
+  }, [refreshJanuary, shownToday]);
+
   const loadId = useRef(0);
   const load = useCallback(async (y: number, m: number) => {
     const id = ++loadId.current; // ignore results from an older request
@@ -273,6 +284,7 @@ export function CheckIn() {
     setMonthMet(mMet);
     refreshChallenge();
     refreshMilestone();
+    refreshJanuary();
   }
 
   function goMonth(delta: number) {
@@ -351,6 +363,25 @@ export function CheckIn() {
         </div>
       )}
 
+      {january && (
+        <div className="card ci-note" role="note">
+          <p className="ci-note-text">{t('checkin.january', { month: monthName(1) })}</p>
+          <div className="ci-note-actions">
+            <Link className="ci-note-link" to={`/milestones/challenges?month=${january}`}>{t('checkin.januaryLook')}</Link>
+            <button
+              type="button"
+              className="ci-note-later"
+              onClick={async () => {
+                await setSetting(januarySeenKey(january), 'dismissed');
+                setJanuary(null);
+              }}
+            >
+              {t('checkin.notNow')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {reviews.length > 0 && (
         <div className="card ci-note" role="note">
           <p className="ci-note-text">
@@ -378,7 +409,7 @@ export function CheckIn() {
         </div>
       )}
 
-      {update && (
+      {update && !january && (
         <div className="card ci-note" role="note">
           <p className="ci-note-text">{t('whatsNew.noteText', { version: update.version })} {t(update.items[0])}</p>
           <div className="ci-note-actions">
@@ -388,8 +419,8 @@ export function CheckIn() {
         </div>
       )}
 
-      {/* One note at a time: the update note first, the backup reminder next time. */}
-      {nudge && !update && (
+      {/* One at a time: the January question, then the update note, then the backup reminder. */}
+      {nudge && !update && !january && (
         <div className="card ci-note" role="note">
           <p className="ci-note-text">
             {nudge.kind === 'never'

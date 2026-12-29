@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PageHead } from '../components/PageHead';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { HelpLinks } from '../components/HelpLink';
 import { MilestonesNav } from '../components/SegmentNav';
 import { getChallengeStatus, monthSettled, setChallengeOn, setChallenges, type SpanRecord } from '../data/database';
@@ -20,7 +20,8 @@ import { monthYear } from '../i18n/format';
 export function Challenges() {
   const [st, setSt] = useState<Awaited<ReturnType<typeof getChallengeStatus>> | null>(null);
   const today = todayIso();
-  const [pick, setPick] = useState('');
+  const [params] = useSearchParams();
+  const [pick, setPick] = useState(params.get('month') ?? ''); // ?month=2027-01: from Check-in's January question
 
   const load = async () => setSt(await getChallengeStatus());
   useEffect(() => {

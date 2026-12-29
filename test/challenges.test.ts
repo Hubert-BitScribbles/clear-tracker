@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { firstThreeMonths, momentumIncludes } from '../src/data/baseline';
-import { chosenMonthRanges, clearWeekends, clearWeeks, currentSpan, monthChallenge, monthOptions, monthSettled, parseChallenges, spanRecord, toggleRun, weekendStart, weekStart } from '../src/data/challenges';
+import { chosenMonthRanges, clearWeekends, clearWeeks, currentSpan, januaryToSuggest, monthChallenge, monthOptions, monthSettled, parseChallenges, spanRecord, toggleRun, weekendStart, weekStart } from '../src/data/challenges';
 import { Data } from '../src/data/compute';
 
 type Lv = 'clear' | 'a-few' | 'moderate' | 'a-lot';
@@ -122,6 +122,24 @@ describe('months that can be chosen', () => {
   it('rolls over the year', () => {
     const d = new Data({ entries: [e('2026-12-02', 'a-few')], intentions: [] });
     expect(monthOptions(d, '2026-12-05').slice(0, 2)).toEqual(['2027-01', '2027-02']);
+  });
+});
+
+describe('Check-in asking about January', () => {
+  const none = new Data({ entries: [], intentions: [] });
+  it('31 December to 7 January, for the January at hand', () => {
+    expect(januaryToSuggest(none, '2026-12-30', [])).toBe(null);
+    expect(januaryToSuggest(none, '2026-12-31', [])).toBe('2027-01');
+    expect(januaryToSuggest(none, '2027-01-01', [])).toBe('2027-01');
+    expect(januaryToSuggest(none, '2027-01-07', [])).toBe('2027-01');
+    expect(januaryToSuggest(none, '2027-01-08', [])).toBe(null);
+  });
+  it('not once it is chosen, or a drinking day in January is logged', () => {
+    expect(januaryToSuggest(none, '2026-12-31', ['2027-01'])).toBe(null);
+    expect(januaryToSuggest(none, '2026-12-31', ['2026-01', '2026-12'])).toBe('2027-01');
+    const d = (lv: 'clear' | 'a-few') => new Data({ entries: [e('2026-12-31', 'a-lot'), e('2027-01-01', lv)], intentions: [] });
+    expect(januaryToSuggest(d('clear'), '2027-01-02', [])).toBe('2027-01');
+    expect(januaryToSuggest(d('a-few'), '2027-01-02', [])).toBe(null);
   });
 });
 
